@@ -11,10 +11,10 @@
   <!-- Open Graph (OG) Meta Tags for WhatsApp & Facebook Link Previews -->
   <meta property="og:title" content="Kids Writing Notebook — English, हिन्दी & मराठी (Ages 2–4)" />
   <meta property="og:description" content="Gentle real-notebook single-line dotted writing app for ages 2–4 with personalized child-name voice praise & Printable A4 PDF Workbooks. Try first 5 letters free!" />
-  <meta property="og:url" content="https://kids-writing-0500.web.app/" />
+  <meta property="og:url" content="https://kids-writings.vercel.app/" />
   <meta property="og:type" content="website" />
 
-  <!-- Google Analytics 4 (GA4) Setup — Replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
+  <!-- Google Analytics 4 (GA4) Setup -->
   <script>
     window.GA_MEASUREMENT_ID = 'G-S7S7DF67X3';
     window.dataLayer = window.dataLayer || [];
@@ -308,7 +308,7 @@
       font-weight: 700;
       color: #64748b;
       letter-spacing: 0.02em;
-      padding: 2px 0 0;
+      padding: 1px 0 0;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
@@ -374,22 +374,22 @@
     }
 
     /* ===================================================================== */
-    /* MAIN APP LAYOUT                                                       */
+    /* MAIN APP LAYOUT (MAXIMIZED CANVAS FOR AGES 2-4)                       */
     /* ===================================================================== */
     .app-shell {
       width: 100%;
-      max-width: 680px;
+      max-width: 740px;
       margin: 0 auto;
-      padding-left: 10px;
-      padding-right: 10px;
+      padding-left: 8px;
+      padding-right: 8px;
     }
 
     header.app-header {
-      padding-top: 7px;
-      padding-bottom: 3px;
+      padding-top: max(5px, env(safe-area-inset-top));
+      padding-bottom: 2px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -426,7 +426,7 @@
       background: #fce7f3;
       border: 1.5px solid #f9a8d4;
       color: #9d174d;
-      padding: 5px 9px;
+      padding: 4px 9px;
       border-radius: 9999px;
       font-size: 11.5px;
       max-width: 128px;
@@ -468,8 +468,8 @@
       gap: 6px;
     }
     .tab-btn {
-      padding: 6px 4px;
-      border-radius: 13px;
+      padding: 5px 4px;
+      border-radius: 12px;
       font-size: 13px;
       color: #ffffff;
     }
@@ -482,8 +482,8 @@
     /* Subject Prompt Strip */
     .prompt-strip {
       background: var(--card-bg);
-      border-radius: 16px;
-      padding: 5px 10px;
+      border-radius: 15px;
+      padding: 4px 9px;
       border: 2px solid #ffffff;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
       display: flex;
@@ -507,13 +507,13 @@
     }
 
     .prompt-icon {
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1;
       flex-shrink: 0;
     }
     .prompt-text-wrap { min-width: 0; }
     .prompt-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #3730a3;
       white-space: nowrap;
@@ -526,24 +526,25 @@
       color: #0284c7;
     }
     .stroke-status.done { color: #059669; }
+    .stroke-status.hint { color: #ea580c; }
 
     .speak-btn {
       background: #fbbf24;
       color: #78350f;
-      padding: 6px 11px;
-      border-radius: 12px;
-      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      font-size: 12px;
       flex-shrink: 0;
     }
 
     #countStrip {
       background: rgba(255, 255, 255, 0.88);
       border: 1.5px solid #a7f3d0;
-      border-radius: 12px;
-      padding: 3px 8px;
+      border-radius: 10px;
+      padding: 2px 6px;
       text-align: center;
-      font-size: 14px;
-      line-height: 1.3;
+      font-size: 13px;
+      line-height: 1.25;
       letter-spacing: 1px;
     }
 
@@ -555,8 +556,8 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      padding-top: 3px;
-      padding-bottom: 3px;
+      padding-top: 2px;
+      padding-bottom: 2px;
       position: relative;
     }
 
@@ -564,10 +565,10 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 170px;
+      min-height: 220px;
       background: #fffdf7;
       border-radius: 22px;
-      border: 4px solid #ffffff;
+      border: 3px solid #ffffff;
       box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.14), inset 0 2px 6px rgba(15, 23, 42, 0.04);
       overflow: hidden;
       touch-action: none;
@@ -620,18 +621,18 @@
     /* BOTTOM TOOLBAR & CREDIT                                               */
     /* ===================================================================== */
     footer.app-footer {
-      padding-top: 3px;
-      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding-top: 2px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .crayon-row {
       background: var(--card-bg);
-      border-radius: 15px;
-      padding: 5px 10px;
+      border-radius: 14px;
+      padding: 4px 9px;
       border: 2px solid #ffffff;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
       display: flex;
@@ -649,8 +650,8 @@
     }
 
     .crayon-btn {
-      width: 29px;
-      height: 29px;
+      width: 28px;
+      height: 28px;
       border-radius: 9999px;
       border: 3px solid #ffffff;
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
@@ -680,7 +681,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-    .nav-btn { padding: 8px 4px; border-radius: 14px; font-size: 13px; }
+    .nav-btn { padding: 8px 4px; border-radius: 13px; font-size: 13px; }
     .nav-prev { background: #ffffff; color: #4338ca; border: 2px solid #e0e7ff; }
     .nav-demo { background: #e0f2fe; color: #0c4a6e; }
     .nav-clear { background: #f1f5f9; color: #334155; }
@@ -1306,8 +1307,8 @@
       }
       .print-cells {
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 5px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
       }
       .print-cell {
         border: 1px solid #cbd5e1;
@@ -1897,7 +1898,7 @@
       }
 
       // =======================================================================
-      // 4. MONOLINE STROKE DEFINITIONS (EN A-Z, a-z, 0-9, DEVANAGARI ०-९ & LETTERS)
+      // 4. MONOLINE STROKE DEFINITIONS (PRESERVED VERBATIM FROM index_2.html)
       // =======================================================================
       const EN_CAP = {
         A: ['M 50 10 L 24 64', 'M 50 10 L 76 64', 'M 33 45 L 67 45'],
@@ -2059,7 +2060,7 @@
       };
 
       // =======================================================================
-      // 5. FULL 3-LANGUAGE CURRICULUM (MATCHING UPLOADED SCHOOL CHARTS)
+      // 5. FULL 3-LANGUAGE CURRICULUM (PRESERVED VERBATIM FROM index_2.html)
       // =======================================================================
       const EN_PHONICS = [
         ['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],
@@ -2358,10 +2359,15 @@
       let activeStrokeIdx = 0;
       let isLetterComplete = false;
       let isDrawing = false;
+      let strokeArmed = false;
+      let lastPointerPt = null;
       let activePointerId = null;
       let demoAnimating = false;
       let demoDotPos = null;
       let demoFrameId = null;
+      let badgePulseUntil = 0;
+      let badgePulseRaf = null;
+      let hintStatusTimer = null;
 
       // =======================================================================
       // 8. WEB AUDIO (SOFT XYLOPHONE MUSIC + SFX) & TUNED INDIAN TTS
@@ -2637,10 +2643,25 @@
       }
 
       // =======================================================================
-      // 9. GEOMETRY, RESAMPLING & NOTEBOOK STROKE BUILDER
+      // 9. GEOMETRY, BIG TODDLER-FRIENDLY SCALING & RESAMPLING
       // =======================================================================
-      function resamplePolyline(points, spacing) {
+      function polylineLength(pts) {
+        let len = 0;
+        for (let i = 1; i < pts.length; i++) {
+          len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        }
+        return len;
+      }
+
+      function resamplePolyline(points, spacing, minDots) {
         if (!points || points.length <= 1) return points ? points.slice() : [];
+        const total = polylineLength(points);
+        let effSpacing = spacing;
+        const targetMin = minDots || 6;
+        if (total > 0 && total / effSpacing < targetMin - 1) {
+          effSpacing = Math.max(4, total / (targetMin - 1));
+        }
+
         const out = [points[0]];
         let carry = 0;
         for (let i = 1; i < points.length; i++) {
@@ -2648,8 +2669,8 @@
           let dx = p1.x - p0.x, dy = p1.y - p0.y;
           let segLen = Math.hypot(dx, dy);
           if (segLen < 0.001) continue;
-          while (carry + segLen >= spacing) {
-            const t = (spacing - carry) / segLen;
+          while (carry + segLen >= effSpacing) {
+            const t = (effSpacing - carry) / segLen;
             const nx = p0.x + dx * t;
             const ny = p0.y + dy * t;
             out.push({ x: nx, y: ny });
@@ -2663,7 +2684,7 @@
         }
         const last = points[points.length - 1];
         const prev = out[out.length - 1];
-        if (Math.hypot(last.x - prev.x, last.y - prev.y) > spacing * 0.35) {
+        if (Math.hypot(last.x - prev.x, last.y - prev.y) > effSpacing * 0.25) {
           out.push(last);
         }
         return out;
@@ -2677,31 +2698,131 @@
         return DEV_STROKES[ch] || DEV_STROKES['अ'];
       }
 
+      // Unified large-scale Maths square boxes (big single digit & tall side-by-side 2-digit boxes)
       function getMathsBoxes(numChars, w, h) {
-        const padX = w * 0.08;
-        const padY = h * 0.10;
+        const padX = Math.max(10, w * 0.035);
+        const padY = Math.max(12, h * 0.045);
         const availW = w - padX * 2;
         const availH = h - padY * 2;
         if (numChars === 1) {
-          const s = Math.min(availW * 0.78, availH * 0.88);
-          return [{ x: (w - s) / 2, y: (h - s) / 2, size: s }];
+          const s = Math.min(availW * 0.94, availH * 0.96);
+          return [{ x: (w - s) / 2, y: (h - s) / 2, w: s, h: s }];
         }
-        const gap = Math.min(18, w * 0.03);
-        const s = Math.min((availW - gap) / 2, availH * 0.84);
-        const totalW = s * 2 + gap;
+        const gap = Math.max(8, Math.min(14, w * 0.025));
+        const bw = Math.min((availW - gap) / 2, availH * 0.88);
+        const bh = Math.min(availH * 0.92, bw * 1.32);
+        const totalW = bw * 2 + gap;
         const sx = (w - totalW) / 2;
-        const sy = (h - s) / 2;
+        const sy = (h - bh) / 2;
         return [
-          { x: sx, y: sy, size: s },
-          { x: sx + s + gap, y: sy, size: s }
+          { x: sx, y: sy, w: bw, h: bh },
+          { x: sx + bw + gap, y: sy, w: bw, h: bh }
         ];
+      }
+
+      // Unified notebook layout so lines and letters stay HUGE and aligned across all phones & desktops
+      function getNotebookLayout(lang, tab, w, h) {
+        if (tab === 'ABC') {
+          // Capital letters sit inside y: 10..64; scale 4-line block to fill ~86% of canvas height
+          const s = Math.min((w - 24) / 0.68, (h * 0.86) / 0.81);
+          const totalH = 0.81 * s;
+          const topY = (h - totalH) / 2;
+          return {
+            kind: '4line-cap',
+            s: s,
+            ox: (w - s) / 2,
+            oy: topY - 0.10 * s,
+            lines: [
+              { y: topY, color: '#f87171', lw: 2.6 },
+              { y: topY + 0.27 * s, color: '#60a5fa', lw: 2.2 },
+              { y: topY + 0.54 * s, color: '#3b82f6', lw: 2.4 },
+              { y: topY + 0.81 * s, color: '#f87171', lw: 2.2 }
+            ]
+          };
+        }
+
+        if (tab === 'abc') {
+          // Nursery 4-line layout: roomy middle x-height band (27u) with 1:1 round aspect ratio!
+          // Ascender (10..37) -> 20u, x-height (37..64) -> 27u, descender (64..91) -> 20u => 67u total
+          const unit = Math.min((w - 28) / 56.0, (h * 0.88) / 67.0);
+          const ascH = 20 * unit;
+          const xhH = 27 * unit;
+          const descH = 20 * unit;
+          const totalH = ascH + xhH + descH;
+          const topY = (h - totalH) / 2;
+          const mid1Y = topY + ascH;
+          const mid2Y = mid1Y + xhH;
+          const botY = mid2Y + descH;
+          return {
+            kind: '4line-small',
+            unit: unit,
+            cx: w / 2,
+            topY: topY,
+            mid1Y: mid1Y,
+            mid2Y: mid2Y,
+            botY: botY,
+            ascH: ascH,
+            xhH: xhH,
+            descH: descH,
+            lines: [
+              { y: topY, color: '#f87171', lw: 2.4 },
+              { y: mid1Y, color: '#60a5fa', lw: 2.2 },
+              { y: mid2Y, color: '#3b82f6', lw: 2.4 },
+              { y: botY, color: '#f87171', lw: 2.2 }
+            ]
+          };
+        }
+
+        // Hindi & Marathi 2-line Devanagari school notebook (x: 18..88 center 53, y: 10..86 center 48)
+        const s = Math.min((w - 24) / 0.72, (h - 20) / 0.78);
+        const ox = w / 2 - 0.53 * s;
+        const oy = h / 2 - 0.48 * s;
+        return {
+          kind: '2line-dev',
+          s: s,
+          ox: ox,
+          oy: oy,
+          topY: oy + 0.28 * s,
+          botY: oy + 0.76 * s,
+          matraY: oy + 0.88 * s
+        };
+      }
+
+      function mapPointToLayout(p, lay) {
+        if (lay.kind === '4line-small') {
+          let py;
+          if (p.y <= 37) {
+            py = lay.topY + ((p.y - 10) / 27) * lay.ascH;
+          } else if (p.y <= 64) {
+            py = lay.mid1Y + ((p.y - 37) / 27) * lay.xhH;
+          } else {
+            py = lay.mid2Y + ((p.y - 64) / 27) * lay.descH;
+          }
+          return {
+            x: lay.cx + (p.x - 50) * lay.unit,
+            y: py
+          };
+        }
+        return {
+          x: lay.ox + (p.x / 100) * lay.s,
+          y: lay.oy + (p.y / 100) * lay.s
+        };
+      }
+
+      function mapDigitPoint(p, box) {
+        // Uniform zoom inside box so digit fills ~82% of box width/height without distortion
+        const scale = Math.min((box.w * 0.84) / 56, (box.h * 0.84) / 68);
+        return {
+          x: box.x + box.w / 2 + (p.x - 50) * scale,
+          y: box.y + box.h / 2 + (p.y - 50) * scale
+        };
       }
 
       function buildPixelStrokes() {
         const item = getActiveItem();
         if (!item) { pixelStrokes = []; return; }
         const built = [];
-        const spacing = Math.max(10, Math.min(canvasW, canvasH) * 0.036);
+        const spacing = Math.max(10, Math.min(canvasW, canvasH) * 0.032);
 
         if (isNumberTab()) {
           const chars = Array.from(item.char);
@@ -2711,14 +2832,14 @@
             const rawList = getRawStrokesForChar(ch, currentLang, currentTab);
             rawList.forEach(function (d) {
               const parsed = parsePathString(d);
-              const pxPts = parsed.points.map(function (p) {
-                return { x: box.x + (p.x / 100) * box.size, y: box.y + (p.y / 100) * box.size };
-              });
-              const dots = parsed.isDot ? pxPts : resamplePolyline(pxPts, spacing);
+              const pxPts = parsed.points.map(function (p) { return mapDigitPoint(p, box); });
+              const dots = parsed.isDot ? pxPts : resamplePolyline(pxPts, spacing, 6);
               built.push({
                 isDot: parsed.isDot,
                 points: pxPts,
                 dots: dots,
+                totalLen: parsed.isDot ? 0 : polylineLength(pxPts),
+                dragDist: 0,
                 hitFlags: new Array(dots.length).fill(false),
                 completed: false,
                 color: currentColor
@@ -2726,21 +2847,18 @@
             });
           });
         } else {
-          // 4-line English or 2-line Hindi/Marathi notebook coordinate mapping
-          const s = Math.min(canvasW * 0.84, canvasH * 0.86);
-          const ox = (canvasW - s) / 2;
-          const oy = (canvasH - s) / 2;
+          const lay = getNotebookLayout(currentLang, currentTab, canvasW, canvasH);
           const rawList = getRawStrokesForChar(item.char, currentLang, currentTab);
           rawList.forEach(function (d) {
             const parsed = parsePathString(d);
-            const pxPts = parsed.points.map(function (p) {
-              return { x: ox + (p.x / 100) * s, y: oy + (p.y / 100) * s };
-            });
-            const dots = parsed.isDot ? pxPts : resamplePolyline(pxPts, spacing);
+            const pxPts = parsed.points.map(function (p) { return mapPointToLayout(p, lay); });
+            const dots = parsed.isDot ? pxPts : resamplePolyline(pxPts, spacing, 6);
             built.push({
               isDot: parsed.isDot,
               points: pxPts,
               dots: dots,
+              totalLen: parsed.isDot ? 0 : polylineLength(pxPts),
+              dragDist: 0,
               hitFlags: new Array(dots.length).fill(false),
               completed: false,
               color: currentColor
@@ -2751,11 +2869,15 @@
         pixelStrokes = built;
         activeStrokeIdx = 0;
         isLetterComplete = false;
+        isDrawing = false;
+        strokeArmed = false;
+        lastPointerPt = null;
+        activePointerId = null;
         updateStrokeStatus();
       }
 
       // =======================================================================
-      // 10. CANVAS RENDERING (NOTEBOOK RULINGS, DOTS, BADGES, COMPLETED STROKES)
+      // 10. CANVAS RENDERING (NOTEBOOK RULINGS, BIG DOTS, START & END MARKERS)
       // =======================================================================
       function drawNotebookRulings() {
         ctx.clearRect(0, 0, canvasW, canvasH);
@@ -2781,32 +2903,24 @@
           const chars = Array.from(item ? item.char : '1');
           const boxes = getMathsBoxes(chars.length, canvasW, canvasH);
           boxes.forEach(function (box) {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
             ctx.strokeStyle = '#60a5fa';
-            ctx.lineWidth = 2.5;
+            ctx.lineWidth = 2.6;
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(box.x, box.y, box.size, box.size, 14);
-            else ctx.rect(box.x, box.y, box.size, box.size);
+            if (ctx.roundRect) ctx.roundRect(box.x, box.y, box.w, box.h, 16);
+            else ctx.rect(box.x, box.y, box.w, box.h);
             ctx.fill();
             ctx.stroke();
           });
           return;
         }
 
-        const s = Math.min(canvasW * 0.84, canvasH * 0.86);
-        const oy = (canvasH - s) / 2;
+        const lay = getNotebookLayout(currentLang, currentTab, canvasW, canvasH);
 
         if (currentLang === 'en') {
-          // Authentic 4-Line English School Notebook (Red, Blue, Blue, Red)
-          const lines = [
-            { y: oy + 0.10 * s, color: '#f87171', w: 2.2 }, // Top Red
-            { y: oy + 0.37 * s, color: '#60a5fa', w: 2.0 }, // Upper Blue
-            { y: oy + 0.64 * s, color: '#60a5fa', w: 2.0 }, // Baseline Blue
-            { y: oy + 0.91 * s, color: '#f87171', w: 2.2 }  // Bottom Red
-          ];
-          lines.forEach(function (ln) {
+          lay.lines.forEach(function (ln) {
             ctx.strokeStyle = ln.color;
-            ctx.lineWidth = ln.w;
+            ctx.lineWidth = ln.lw;
             ctx.beginPath();
             ctx.moveTo(0, ln.y);
             ctx.lineTo(canvasW, ln.y);
@@ -2814,13 +2928,11 @@
           });
         } else {
           // Authentic 2-Line Hindi / Marathi Devanagari School Notebook
-          const topY = oy + 0.28 * s;
-          const botY = oy + 0.76 * s;
           ctx.strokeStyle = '#60a5fa';
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.5;
           ctx.beginPath();
-          ctx.moveTo(0, topY); ctx.lineTo(canvasW, topY);
-          ctx.moveTo(0, botY); ctx.lineTo(canvasW, botY);
+          ctx.moveTo(0, lay.topY); ctx.lineTo(canvasW, lay.topY);
+          ctx.moveTo(0, lay.botY); ctx.lineTo(canvasW, lay.botY);
           ctx.stroke();
 
           // Subtle dashed guide below for matras/ukars
@@ -2829,8 +2941,8 @@
           ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(0, oy + 0.88 * s);
-          ctx.lineTo(canvasW, oy + 0.88 * s);
+          ctx.moveTo(0, lay.matraY);
+          ctx.lineTo(canvasW, lay.matraY);
           ctx.stroke();
           ctx.restore();
         }
@@ -2846,23 +2958,30 @@
         ctx.stroke();
       }
 
+      function getNextUnhitIndex(st) {
+        for (let i = 0; i < st.hitFlags.length; i++) {
+          if (!st.hitFlags[i]) return i;
+        }
+        return st.dots.length - 1;
+      }
+
       function renderCanvas() {
         if (!ctx) return;
         drawNotebookRulings();
 
-        const strokeWidth = Math.max(12, Math.min(canvasW, canvasH) * 0.044);
-        const dotRadius = Math.max(4.2, Math.min(canvasW, canvasH) * 0.0155);
+        const strokeWidth = Math.max(15, Math.min(26, Math.min(canvasW, canvasH) * 0.056));
+        const dotRadius = Math.max(5.0, Math.min(7.5, Math.min(canvasW, canvasH) * 0.019));
 
         // 1. Optional 'Light' mode ultra-light solid reference stroke beneath dots
         if (guideStyle === 'light') {
           ctx.save();
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
           ctx.lineWidth = strokeWidth * 1.1;
           pixelStrokes.forEach(function (st) {
             if (st.isDot) {
-              ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+              ctx.fillStyle = 'rgba(148, 163, 184, 0.30)';
               ctx.beginPath();
               ctx.arc(st.points[0].x, st.points[0].y, strokeWidth * 0.55, 0, Math.PI * 2);
               ctx.fill();
@@ -2911,11 +3030,11 @@
             const isHit = st.hitFlags[dIdx];
             ctx.beginPath();
             if (isHit) {
-              ctx.fillStyle = st.color === 'rainbow' ? ('hsl(' + ((dIdx * 18 + rainbowHue) % 360) + ', 90%, 52%)') : currentColor;
+              ctx.fillStyle = currentColor === 'rainbow' ? ('hsl(' + ((dIdx * 18 + rainbowHue) % 360) + ', 90%, 52%)') : currentColor;
               ctx.arc(pt.x, pt.y, strokeWidth * 0.48, 0, Math.PI * 2);
             } else {
               ctx.fillStyle = isActive ? '#0284c7' : '#94a3b8';
-              ctx.arc(pt.x, pt.y, isActive ? dotRadius * 1.12 : dotRadius * 0.92, 0, Math.PI * 2);
+              ctx.arc(pt.x, pt.y, isActive ? dotRadius * 1.12 : dotRadius * 0.88, 0, Math.PI * 2);
             }
             ctx.fill();
           });
@@ -2941,56 +3060,77 @@
               ctx.restore();
             }
 
-            // Subtle directional arrow near 35% of active stroke
-            if (st.dots.length >= 4) {
-              const midIdx = Math.min(st.dots.length - 2, Math.max(1, Math.floor(st.dots.length * 0.35)));
-              const pA = st.dots[midIdx];
-              const pB = st.dots[midIdx + 1];
-              const ang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
+            // Directional chevron arrows along unhit portion of active stroke
+            if (st.dots.length >= 6) {
+              const positions = [0.32, 0.68];
+              positions.forEach(function (frac) {
+                const midIdx = Math.min(st.dots.length - 2, Math.max(1, Math.floor(st.dots.length * frac)));
+                if (midIdx <= maxHit) return;
+                const pA = st.dots[midIdx];
+                const pB = st.dots[midIdx + 1];
+                const ang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
+                ctx.save();
+                ctx.translate(pA.x, pA.y);
+                ctx.rotate(ang);
+                ctx.strokeStyle = '#0369a1';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-7, -6);
+                ctx.lineTo(3, 0);
+                ctx.lineTo(-7, 6);
+                ctx.stroke();
+                ctx.restore();
+              });
+            }
+
+            // Small star target at end dot when stroke is long enough
+            const sPt = st.dots[0];
+            const ePt = st.dots[st.dots.length - 1];
+            if (Math.hypot(ePt.x - sPt.x, ePt.y - sPt.y) > 40) {
               ctx.save();
-              ctx.translate(pA.x, pA.y);
-              ctx.rotate(ang);
-              ctx.strokeStyle = '#0284c7';
-              ctx.lineWidth = 2.6;
-              ctx.lineCap = 'round';
-              ctx.lineJoin = 'round';
-              ctx.beginPath();
-              ctx.moveTo(-6, -5);
-              ctx.lineTo(2, 0);
-              ctx.lineTo(-6, 5);
-              ctx.stroke();
+              ctx.font = '18px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('⭐', ePt.x, ePt.y);
               ctx.restore();
             }
           }
         });
 
-        // 3. Draw numbered green start badge on the active stroke
+        // 3. Draw numbered green start badge at start (or resume dot) of active stroke
         if (!isLetterComplete && pixelStrokes[activeStrokeIdx]) {
           const st = pixelStrokes[activeStrokeIdx];
-          const startPt = st.dots[0];
-          const badgeR = Math.max(14, Math.min(canvasW, canvasH) * 0.044);
+          const nextIdx = getNextUnhitIndex(st);
+          const badgePt = st.dots[nextIdx] || st.dots[0];
+          const badgeR = Math.max(17, Math.min(24, Math.min(canvasW, canvasH) * 0.054));
+          const now = Date.now();
+          const pulseScale = now < badgePulseUntil
+            ? 1.25 + 0.35 * Math.sin(now / 55)
+            : 1.0;
 
           // Soft halo
           ctx.beginPath();
-          ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
-          ctx.arc(startPt.x, startPt.y, badgeR * 1.45, 0, Math.PI * 2);
+          ctx.fillStyle = now < badgePulseUntil ? 'rgba(249, 115, 22, 0.32)' : 'rgba(34, 197, 94, 0.24)';
+          ctx.arc(badgePt.x, badgePt.y, badgeR * 1.48 * pulseScale, 0, Math.PI * 2);
           ctx.fill();
 
           // Green circle
           ctx.beginPath();
-          ctx.fillStyle = '#22c55e';
+          ctx.fillStyle = now < badgePulseUntil ? '#f97316' : '#22c55e';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 3;
-          ctx.arc(startPt.x, startPt.y, badgeR, 0, Math.PI * 2);
+          ctx.arc(badgePt.x, badgePt.y, badgeR, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
           // Stroke number
           ctx.fillStyle = '#ffffff';
-          ctx.font = '800 ' + Math.round(badgeR * 1.05) + 'px system-ui, sans-serif';
+          ctx.font = '800 ' + Math.round(badgeR * 1.02) + 'px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(String(activeStrokeIdx + 1), startPt.x, startPt.y + 1);
+          ctx.fillText(String(activeStrokeIdx + 1), badgePt.x, badgePt.y + 1);
         }
 
         // 4. Draw animated Demo pointer if active
@@ -2998,13 +3138,13 @@
           ctx.save();
           ctx.beginPath();
           ctx.fillStyle = 'rgba(236, 72, 153, 0.28)';
-          ctx.arc(demoDotPos.x, demoDotPos.y, 24, 0, Math.PI * 2);
+          ctx.arc(demoDotPos.x, demoDotPos.y, 26, 0, Math.PI * 2);
           ctx.fill();
           ctx.beginPath();
           ctx.fillStyle = '#ec4899';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 3;
-          ctx.arc(demoDotPos.x, demoDotPos.y, 13, 0, Math.PI * 2);
+          ctx.arc(demoDotPos.x, demoDotPos.y, 14, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.restore();
@@ -3012,7 +3152,7 @@
       }
 
       // =======================================================================
-      // 11. TODDLER-FRIENDLY POINTER TRACING ENGINE (AGES 2-4)
+      // 11. STRICT SEQUENTIAL TRACING ENGINE (ZERO AUTO-COMPLETE!)
       // =======================================================================
       function getCanvasPoint(e) {
         const rect = canvas.getBoundingClientRect();
@@ -3022,38 +3162,127 @@
         };
       }
 
-      function processTracePoint(pt) {
+      function getTraceRadii() {
+        // Tight enough that one tap NEVER covers an entire letter or jumps strokes!
+        const hitRadius = Math.max(20, Math.min(32, Math.min(canvasW, canvasH) * 0.068));
+        const startRadius = Math.max(28, hitRadius * 1.42);
+        return { hitRadius: hitRadius, startRadius: startRadius };
+      }
+
+      function triggerStartBadgeHint() {
+        badgePulseUntil = Date.now() + 750;
+        const stEl = document.getElementById('strokeStatus');
+        if (stEl && !isLetterComplete) {
+          stEl.textContent = 'Start on green circle ' + (activeStrokeIdx + 1) + '!';
+          stEl.classList.add('hint');
+          clearTimeout(hintStatusTimer);
+          hintStatusTimer = setTimeout(function () {
+            if (!isLetterComplete) updateStrokeStatus();
+          }, 950);
+        }
+        if (badgePulseRaf) cancelAnimationFrame(badgePulseRaf);
+        function pulseTick() {
+          renderCanvas();
+          if (Date.now() < badgePulseUntil && !isLetterComplete) {
+            badgePulseRaf = requestAnimationFrame(pulseTick);
+          } else {
+            badgePulseRaf = null;
+            renderCanvas();
+          }
+        }
+        badgePulseRaf = requestAnimationFrame(pulseTick);
+      }
+
+      function finishActiveStroke(st) {
+        // Fill any remaining single dot cleanly for crisp visual stroke
+        for (let k = 0; k < st.hitFlags.length; k++) st.hitFlags[k] = true;
+        st.completed = true;
+        st.color = currentColor;
+
+        // CRITICAL: require user to lift finger before starting the next stroke!
+        // Prevents finger held down from stroke 1 auto-completing strokes 2 & 3.
+        isDrawing = false;
+        strokeArmed = false;
+        lastPointerPt = null;
+        activePointerId = null;
+
+        activeStrokeIdx++;
+        if (activeStrokeIdx >= pixelStrokes.length) {
+          handleLetterCompleted();
+        } else {
+          playStrokePop();
+          updateStrokeStatus();
+        }
+        renderCanvas();
+      }
+
+      function handleTraceDown(pt, pointerId) {
         if (isLetterComplete || !pixelStrokes[activeStrokeIdx]) return;
         const st = pixelStrokes[activeStrokeIdx];
-        // Generous hit radius for toddler fingers (ages 2-4)
-        const hitRadius = Math.max(36, Math.min(canvasW, canvasH) * 0.13);
+        const radii = getTraceRadii();
 
-        let newlyHit = false;
+        if (st.isDot) {
+          const dDot = Math.hypot(pt.x - st.dots[0].x, pt.y - st.dots[0].y);
+          if (dDot <= radii.startRadius * 1.25) {
+            playSparkle();
+            finishActiveStroke(st);
+          } else {
+            triggerStartBadgeHint();
+          }
+          return;
+        }
+
+        // Only arm tracing when finger starts near the green numbered start / resume dot
+        const nextIdx = getNextUnhitIndex(st);
+        const anchorPt = st.dots[nextIdx] || st.dots[0];
+        const distAnchor = Math.hypot(pt.x - anchorPt.x, pt.y - anchorPt.y);
+        const distStart = Math.hypot(pt.x - st.dots[0].x, pt.y - st.dots[0].y);
+
+        if (distAnchor <= radii.startRadius || (nextIdx <= 1 && distStart <= radii.startRadius)) {
+          isDrawing = true;
+          strokeArmed = true;
+          activePointerId = pointerId;
+          lastPointerPt = pt;
+          if (!st.hitFlags[nextIdx] && distAnchor <= radii.startRadius) {
+            st.hitFlags[nextIdx] = true;
+            playSparkle();
+          }
+          renderCanvas();
+        } else {
+          triggerStartBadgeHint();
+        }
+      }
+
+      function handleTraceMove(pt) {
+        if (!isDrawing || !strokeArmed || isLetterComplete || !pixelStrokes[activeStrokeIdx]) return;
+        const st = pixelStrokes[activeStrokeIdx];
+        if (st.isDot) return;
+
+        if (lastPointerPt) {
+          st.dragDist += Math.hypot(pt.x - lastPointerPt.x, pt.y - lastPointerPt.y);
+        }
+        lastPointerPt = pt;
+
+        const radii = getTraceRadii();
         let highestHit = -1;
         for (let i = 0; i < st.hitFlags.length; i++) {
           if (st.hitFlags[i]) highestHit = i;
         }
 
-        if (st.isDot) {
-          const d = Math.hypot(pt.x - st.dots[0].x, pt.y - st.dots[0].y);
-          if (d <= hitRadius * 1.2) {
-            st.hitFlags[0] = true;
-            newlyHit = true;
-          }
-        } else {
-          // Allow forgiving forward progression along the active stroke
-          const maxReach = Math.min(st.dots.length - 1, Math.max(5, highestHit + 6));
-          for (let i = 0; i <= maxReach; i++) {
-            if (st.hitFlags[i]) continue;
-            const d = Math.hypot(pt.x - st.dots[i].x, pt.y - st.dots[i].y);
-            if (d <= hitRadius) {
-              // Fill small gaps behind the finger for smooth toddler feedback
-              for (let j = Math.max(0, highestHit + 1); j <= i; j++) {
-                st.hitFlags[j] = true;
-              }
-              highestHit = Math.max(highestHit, i);
-              newlyHit = true;
+        // Strictly sequential: look at most 3 dots ahead to prevent jumping curves or crossing shortcuts
+        const startLook = highestHit + 1;
+        const maxLook = Math.min(st.dots.length - 1, highestHit + 3);
+        let newlyHit = false;
+
+        for (let i = startLook; i <= maxLook; i++) {
+          const d = Math.hypot(pt.x - st.dots[i].x, pt.y - st.dots[i].y);
+          if (d <= radii.hitRadius) {
+            for (let j = startLook; j <= i; j++) {
+              st.hitFlags[j] = true;
             }
+            highestHit = i;
+            newlyHit = true;
+            break;
           }
         }
 
@@ -3061,22 +3290,17 @@
           rainbowHue = (rainbowHue + 10) % 360;
           playSparkle();
 
-          // Check if active stroke is complete (>= 80% dots hit or dot tapped)
           let hitCount = 0;
           for (let i = 0; i < st.hitFlags.length; i++) {
             if (st.hitFlags[i]) hitCount++;
           }
           const ratio = st.dots.length ? (hitCount / st.dots.length) : 1;
-          if (st.isDot ? hitCount >= 1 : ratio >= 0.80) {
-            st.completed = true;
-            st.color = currentColor;
-            activeStrokeIdx++;
-            if (activeStrokeIdx >= pixelStrokes.length) {
-              handleLetterCompleted();
-            } else {
-              playStrokePop();
-              updateStrokeStatus();
-            }
+          const endReached = st.hitFlags[st.dots.length - 1] || (st.dots.length >= 4 && st.hitFlags[st.dots.length - 2]);
+          const minDragNeeded = Math.max(12, st.totalLen * 0.35);
+
+          if (ratio >= 0.88 && endReached && st.dragDist >= minDragNeeded) {
+            finishActiveStroke(st);
+            return;
           }
           renderCanvas();
         }
@@ -3085,6 +3309,10 @@
       function handleLetterCompleted() {
         isLetterComplete = true;
         isDrawing = false;
+        strokeArmed = false;
+        lastPointerPt = null;
+        activePointerId = null;
+
         const item = getActiveItem();
         if (item && !completedIds.has(item.id)) {
           completedIds.add(item.id);
@@ -3121,6 +3349,7 @@
       function updateStrokeStatus() {
         const el = document.getElementById('strokeStatus');
         if (!el) return;
+        el.classList.remove('hint');
         if (isLetterComplete) {
           el.textContent = '✨ Completed!';
           el.classList.add('done');
@@ -3130,7 +3359,7 @@
         }
       }
 
-      // Demo Animation
+      // Demo Animation (read-only — NEVER mutates tracing progress!)
       function stopDemo() {
         demoAnimating = false;
         demoDotPos = null;
@@ -3296,7 +3525,7 @@
           }
         }
 
-        resizeCanvas();
+        resizeCanvas(true);
         if (shouldSpeak) speakCurrentPrompt();
       }
 
@@ -3486,7 +3715,7 @@
       }
 
       // =======================================================================
-      // 16. PRINTABLE A4 DOTTED PDF WORKBOOK GENERATOR
+      // 16. PRINTABLE A4 DOTTED WORKBOOK GENERATOR (BIGGER 5-PER-ROW CELLS)
       // =======================================================================
       let pdfLang = 'en';
       let pdfCat = 'ABC';
@@ -3537,38 +3766,45 @@
       function buildCellSvg(ch, lang, tab, isRef) {
         const isNum = tab === '123' || tab === 'num';
         let rulings = '';
+        let lay = null;
         if (isNum) {
-          rulings = '<rect x="6" y="6" width="88" height="88" rx="6" fill="none" stroke="#93c5fd" stroke-width="1.2"/>';
-        } else if (lang === 'en') {
-          rulings =
-            '<line x1="0" y1="10" x2="100" y2="10" stroke="#fca5a5" stroke-width="1.1"/>' +
-            '<line x1="0" y1="37" x2="100" y2="37" stroke="#93c5fd" stroke-width="1"/>' +
-            '<line x1="0" y1="64" x2="100" y2="64" stroke="#93c5fd" stroke-width="1"/>' +
-            '<line x1="0" y1="91" x2="100" y2="91" stroke="#fca5a5" stroke-width="1.1"/>';
+          const numBoxes = getMathsBoxes(Array.from(ch).length, 100, 100);
+          rulings = numBoxes.map(function (b) {
+            return '<rect x="' + b.x.toFixed(1) + '" y="' + b.y.toFixed(1) + '" width="' + b.w.toFixed(1) + '" height="' + b.h.toFixed(1) + '" rx="6" fill="none" stroke="#93c5fd" stroke-width="1.5"/>';
+          }).join('');
         } else {
-          rulings =
-            '<line x1="0" y1="28" x2="100" y2="28" stroke="#93c5fd" stroke-width="1.1"/>' +
-            '<line x1="0" y1="76" x2="100" y2="76" stroke="#93c5fd" stroke-width="1.1"/>';
+          lay = getNotebookLayout(lang, tab, 100, 100);
+          if (lang === 'en') {
+            rulings = lay.lines.map(function (ln) {
+              return '<line x1="0" y1="' + ln.y.toFixed(1) + '" x2="100" y2="' + ln.y.toFixed(1) + '" stroke="' + ln.color + '" stroke-width="1.15"/>';
+            }).join('');
+          } else {
+            rulings =
+              '<line x1="0" y1="' + lay.topY.toFixed(1) + '" x2="100" y2="' + lay.topY.toFixed(1) + '" stroke="#93c5fd" stroke-width="1.2"/>' +
+              '<line x1="0" y1="' + lay.botY.toFixed(1) + '" x2="100" y2="' + lay.botY.toFixed(1) + '" stroke="#93c5fd" stroke-width="1.2"/>';
+          }
         }
 
         let strokesSvg = '';
         const strokeColor = isRef ? '#1e293b' : '#64748b';
-        const dashAttr = isRef ? '' : ' stroke-dasharray="1.5 5.5"';
+        const dashAttr = isRef ? '' : ' stroke-dasharray="1.6 5.4"';
 
-        if (isNum && Array.from(ch).length === 2) {
-          const digits = Array.from(ch);
-          digits.forEach(function (dg, di) {
+        if (isNum) {
+          const chars = Array.from(ch);
+          const boxes = getMathsBoxes(chars.length, 100, 100);
+          chars.forEach(function (dg, di) {
+            const box = boxes[di];
             const rawList = getRawStrokesForChar(dg, lang, tab);
-            const tx = di === 0 ? 4 : 50;
             rawList.forEach(function (d) {
               const parsed = parsePathString(d);
+              const pts = parsed.points.map(function (p) { return mapDigitPoint(p, box); });
               if (parsed.isDot) {
-                strokesSvg += '<circle cx="' + (tx + parsed.points[0].x * 0.46) + '" cy="' + (12 + parsed.points[0].y * 0.76) + '" r="2.2" fill="' + strokeColor + '"/>';
+                strokesSvg += '<circle cx="' + pts[0].x.toFixed(1) + '" cy="' + pts[0].y.toFixed(1) + '" r="2.8" fill="' + strokeColor + '"/>';
               } else {
-                const pathD = parsed.points.map(function (p, pi) {
-                  return (pi === 0 ? 'M ' : 'L ') + (tx + p.x * 0.46).toFixed(1) + ' ' + (12 + p.y * 0.76).toFixed(1);
+                const pathD = pts.map(function (p, pi) {
+                  return (pi === 0 ? 'M ' : 'L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
                 }).join(' ');
-                strokesSvg += '<path d="' + pathD + '" fill="none" stroke="' + strokeColor + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>';
+                strokesSvg += '<path d="' + pathD + '" fill="none" stroke="' + strokeColor + '" stroke-width="' + (isRef ? '4.0' : '3.4') + '" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>';
               }
             });
           });
@@ -3576,13 +3812,14 @@
           const rawList = getRawStrokesForChar(ch, lang, tab);
           rawList.forEach(function (d) {
             const parsed = parsePathString(d);
+            const pts = parsed.points.map(function (p) { return mapPointToLayout(p, lay); });
             if (parsed.isDot) {
-              strokesSvg += '<circle cx="' + parsed.points[0].x + '" cy="' + parsed.points[0].y + '" r="2.8" fill="' + strokeColor + '"/>';
+              strokesSvg += '<circle cx="' + pts[0].x.toFixed(1) + '" cy="' + pts[0].y.toFixed(1) + '" r="3.0" fill="' + strokeColor + '"/>';
             } else {
-              const pathD = parsed.points.map(function (p, pi) {
+              const pathD = pts.map(function (p, pi) {
                 return (pi === 0 ? 'M ' : 'L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
               }).join(' ');
-              strokesSvg += '<path d="' + pathD + '" fill="none" stroke="' + strokeColor + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>';
+              strokesSvg += '<path d="' + pathD + '" fill="none" stroke="' + strokeColor + '" stroke-width="' + (isRef ? '4.2' : '3.6') + '" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>';
             }
           });
         }
@@ -3613,7 +3850,7 @@
           let rowsHtml = '';
           slice.forEach(function (it) {
             let cellsHtml = '';
-            for (let c = 0; c < 6; c++) {
+            for (let c = 0; c < 5; c++) {
               const isRef = c === 0;
               cellsHtml += '<div class="print-cell' + (isRef ? ' is-ref' : '') + '">' + buildCellSvg(it.char, pdfLang, pdfCat, isRef) + '</div>';
             }
@@ -3647,10 +3884,12 @@
       // =======================================================================
       // 17. CANVAS RESIZE & POINTER EVENT BINDINGS
       // =======================================================================
-      function resizeCanvas() {
+      function resizeCanvas(forceRebuild) {
         if (!wrap || !canvas || !ctx) return;
         const rect = wrap.getBoundingClientRect();
         if (rect.width < 10 || rect.height < 10) return;
+        const sizeChanged = Math.abs(rect.width - canvasW) >= 2 || Math.abs(rect.height - canvasH) >= 2;
+        if (!forceRebuild && !sizeChanged && pixelStrokes.length > 0) return;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvasW = rect.width;
         canvasH = rect.height;
@@ -3668,21 +3907,21 @@
           e.preventDefault();
           ensureAudioCtx();
           stopDemo();
-          isDrawing = true;
-          activePointerId = e.pointerId;
           try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-          processTracePoint(getCanvasPoint(e));
+          handleTraceDown(getCanvasPoint(e), e.pointerId);
         }, { passive: false });
 
         canvas.addEventListener('pointermove', function (e) {
-          if (!isDrawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+          if (!isDrawing || !strokeArmed || (activePointerId !== null && e.pointerId !== activePointerId)) return;
           e.preventDefault();
-          processTracePoint(getCanvasPoint(e));
+          handleTraceMove(getCanvasPoint(e));
         }, { passive: false });
 
         function endDraw(e) {
           if (activePointerId !== null && e.pointerId !== activePointerId) return;
           isDrawing = false;
+          strokeArmed = false;
+          lastPointerPt = null;
           activePointerId = null;
         }
         canvas.addEventListener('pointerup', endDraw);
@@ -3759,7 +3998,7 @@
             ensureAudioCtx();
             welcomeOverlay.classList.add('hidden');
             startMusic();
-            resizeCanvas();
+            resizeCanvas(true);
             speakCurrentPrompt();
             if (window.trackEvent) window.trackEvent('start_game', { lang: currentLang });
           });
@@ -3940,10 +4179,10 @@
         setLanguage('en', false);
 
         if ('ResizeObserver' in window && wrap) {
-          const ro = new ResizeObserver(function () { resizeCanvas(); });
+          const ro = new ResizeObserver(function () { resizeCanvas(false); });
           ro.observe(wrap);
         }
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', function () { resizeCanvas(false); });
       }
 
       if (document.readyState === 'loading') {
