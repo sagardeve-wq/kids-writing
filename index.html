@@ -1,0 +1,3957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kids Writing Notebook" />
+  <title>Kids Writing Notebook — English, हिन्दी & मराठी</title>
+
+  <!-- Open Graph (OG) Meta Tags for WhatsApp & Facebook Link Previews -->
+  <meta property="og:title" content="Kids Writing Notebook — English, हिन्दी & मराठी (Ages 2–4)" />
+  <meta property="og:description" content="Gentle real-notebook single-line dotted writing app for ages 2–4 with personalized child-name voice praise & Printable A4 PDF Workbooks. Try first 5 letters free!" />
+  <meta property="og:url" content="https://kids-writing-0500.web.app/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Analytics 4 (GA4) Setup — Replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
+  <script>
+    window.GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    if (window.GA_MEASUREMENT_ID && window.GA_MEASUREMENT_ID.indexOf('G-XXXX') !== 0) {
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.GA_MEASUREMENT_ID);
+      document.head.appendChild(gaScript);
+      gtag('js', new Date());
+      gtag('config', window.GA_MEASUREMENT_ID);
+    }
+    window.trackEvent = function (name, params) {
+      try {
+        if (window.GA_MEASUREMENT_ID && window.GA_MEASUREMENT_ID.indexOf('G-XXXX') !== 0 && typeof window.gtag === 'function') {
+          window.gtag('event', name, params || {});
+        }
+      } catch (e) {}
+    };
+  </script>
+
+  <!-- Embedded Inline SVG App Icon Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='22' y='18' width='84' height='92' rx='14' fill='%23fffdf7' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='38' y1='18' x2='38' y2='110' stroke='%23fca5a5' stroke-width='3'/%3E%3Cline x1='22' y1='42' x2='106' y2='42' stroke='%2393c5fd' stroke-width='2.5'/%3E%3Cline x1='22' y1='64' x2='106' y2='64' stroke='%2393c5fd' stroke-width='2.5'/%3E%3Cline x1='22' y1='86' x2='106' y2='86' stroke='%23fca5a5' stroke-width='2.5'/%3E%3Cpath d='M44 84 Q60 36 86 80' fill='none' stroke='%23ec4899' stroke-width='6' stroke-linecap='round' stroke-dasharray='2 11'/%3E%3Cg transform='translate(74,40) rotate(32)'%3E%3Crect x='0' y='0' width='16' height='36' rx='3' fill='%23f59e0b' stroke='%231e293b' stroke-width='2.5'/%3E%3Crect x='0' y='-8' width='16' height='10' rx='3' fill='%23f472b6' stroke='%231e293b' stroke-width='2.5'/%3E%3Cpolygon points='0,36 16,36 8,50' fill='%23fde68a' stroke='%231e293b' stroke-width='2.5'/%3E%3Cpolygon points='5,45 11,45 8,50' fill='%231e293b'/%3E%3C/g%3E%3Cpolygon points='28,28 30,33 35,33 31,36 32,41 28,38 24,41 25,36 21,33 26,33' fill='%23facc15'/%3E%3Cpolygon points='98,24 100,28 104,28 101,31 102,35 98,32 94,35 95,31 92,28 96,28' fill='%23facc15'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #fffbeb 0%, #e0f2fe 52%, #fce7f3 100%);
+      --ink-dark: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --font-main: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Quicksand', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: var(--font-main);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: var(--font-main);
+      background: var(--bg-grad);
+      color: var(--ink-dark);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Tactile 3D Buttons */
+    .btn-3d {
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-weight: 700;
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    .pill-active {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.22), 0 0 0 3px #ffffff;
+      opacity: 1 !important;
+    }
+    .pill-dim {
+      opacity: 0.78;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* ===================================================================== */
+    /* WELCOME OVERLAY                                                       */
+    /* ===================================================================== */
+    #welcomeOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+      background: linear-gradient(155deg, rgba(254, 243, 199, 0.97), rgba(224, 242, 254, 0.97), rgba(252, 231, 243, 0.97));
+      overflow-y: auto;
+    }
+
+    .welcome-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 30px;
+      padding: 18px 18px 20px;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.18);
+      border: 4px solid #ffffff;
+      margin: auto 0;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .welcome-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 8px 14px rgba(79, 70, 229, 0.22));
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    .welcome-title {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 800;
+      color: #db2777;
+      line-height: 1.2;
+    }
+
+    .welcome-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2px solid #c7d2fe;
+      background: #fffbeb;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .text-input:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.14);
+    }
+    .text-input.deva {
+      border-color: #fed7aa;
+      background: #fff7ed;
+    }
+    .text-input.deva:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+    }
+
+    .field-hint {
+      margin: 4px 0 0;
+      padding-left: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .voice-test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .voice-test-btn {
+      padding: 8px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+    .vt-en { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .vt-hi { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+    .vt-mr { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+
+    .lang-section-label {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+
+    .welcome-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .wlang-btn {
+      padding: 10px 6px;
+      border-radius: 16px;
+      font-size: 14px;
+      color: #ffffff;
+    }
+    .bg-en { background: #6366f1; }
+    .bg-hi { background: #f97316; }
+    .bg-mr { background: #059669; }
+
+    .start-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 22px;
+      background: linear-gradient(90deg, #34d399, #16a34a);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    /* Clickable Credit Line ONLY on Welcome Screen */
+    .credit-line {
+      text-align: center;
+      padding: 6px 0 0;
+    }
+
+    .credit-line-btn {
+      background: transparent;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f46e5;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-decoration-color: rgba(79, 70, 229, 0.45);
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .credit-line-btn:hover,
+    .credit-line-btn:active {
+      background: rgba(79, 70, 229, 0.10);
+      color: #3730a3;
+    }
+
+    /* Non-clickable subtle credit on Main Game Screen */
+    .credit-line-static {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.02em;
+      padding: 2px 0 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Welcome Screen Freemium & PDF Action Strip */
+    .welcome-pro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #e2e8f0;
+    }
+
+    .trial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fef3c7;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+    .trial-badge.pro-unlocked {
+      background: #d1fae5;
+      border-color: #34d399;
+      color: #065f46;
+    }
+
+    .welcome-util-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .welcome-util-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-unlock-cta {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      padding: 9px 8px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-pdf-cta {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      color: #ffffff;
+      padding: 9px 8px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* MAIN APP LAYOUT                                                       */
+    /* ===================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    header.app-header {
+      padding-top: 7px;
+      padding-bottom: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .lang-group, .util-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-app-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .lang-pill {
+      padding: 5px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      color: #ffffff;
+    }
+
+    .name-pill {
+      background: #fce7f3;
+      border: 1.5px solid #f9a8d4;
+      color: #9d174d;
+      padding: 5px 9px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      max-width: 128px;
+      overflow: hidden;
+    }
+
+    .name-pill-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      padding: 5px 7px;
+      border-radius: 11px;
+      font-size: 13px;
+    }
+    .btn-music-on { background: #fcd34d; color: #78350f; }
+    .btn-music-off { background: #e2e8f0; color: #64748b; }
+    .btn-grid { background: #bae6fd; color: #0c4a6e; }
+
+    .star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fef9c3;
+      border: 2px solid #fde047;
+      color: #92400e;
+      padding: 3px 7px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* Category Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 6px 4px;
+      border-radius: 13px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .t-rose { background: #fb7185; }
+    .t-sky { background: #38bdf8; }
+    .t-emerald { background: #10b981; }
+    .t-orange { background: #fb923c; }
+    .t-teal { background: #14b8a6; }
+
+    /* Subject Prompt Strip */
+    .prompt-strip {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 5px 10px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-main);
+    }
+
+    .prompt-icon {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .prompt-text-wrap { min-width: 0; }
+    .prompt-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #3730a3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stroke-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0284c7;
+    }
+    .stroke-status.done { color: #059669; }
+
+    .speak-btn {
+      background: #fbbf24;
+      color: #78350f;
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    #countStrip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 3px 8px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.3;
+      letter-spacing: 1px;
+    }
+
+    /* ===================================================================== */
+    /* CENTER NOTEBOOK CANVAS                                                */
+    /* ===================================================================== */
+    main.canvas-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: 3px;
+      padding-bottom: 3px;
+      position: relative;
+    }
+
+    #notebookWrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 170px;
+      background: #fffdf7;
+      border-radius: 22px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.14), inset 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #notebookCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Celebration Banner */
+    #celebrateBanner {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #fde047;
+      border-radius: 22px;
+      padding: 11px 13px;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
+      animation: slideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celeb-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .celeb-icon { font-size: 30px; flex-shrink: 0; }
+    .celeb-title { font-size: 16px; font-weight: 800; color: #db2777; line-height: 1.2; }
+    .celeb-sub { font-size: 12px; font-weight: 700; color: #3730a3; }
+
+    .celeb-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .celeb-btn-again { background: #fcd34d; color: #78350f; padding: 9px; border-radius: 14px; font-size: 14px; }
+    .celeb-btn-next { background: linear-gradient(90deg, #34d399, #16a34a); color: #ffffff; padding: 9px; border-radius: 14px; font-size: 14px; }
+
+    /* ===================================================================== */
+    /* BOTTOM TOOLBAR & CREDIT                                               */
+    /* ===================================================================== */
+    footer.app-footer {
+      padding-top: 3px;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .crayon-row {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 5px 10px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .crayon-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px;
+    }
+
+    .crayon-btn {
+      width: 29px;
+      height: 29px;
+      border-radius: 9999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      flex-shrink: 0;
+    }
+    .crayon-btn.active {
+      transform: scale(1.16) translateY(-2px);
+      box-shadow: 0 0 0 3px #1e293b, 0 5px 8px rgba(0, 0, 0, 0.18);
+    }
+    .rainbow-swatch {
+      background: conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #3b82f6, #a855f7, #ec4899, #ef4444);
+    }
+
+    .guide-toggle-btn {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-btn { padding: 8px 4px; border-radius: 14px; font-size: 13px; }
+    .nav-prev { background: #ffffff; color: #4338ca; border: 2px solid #e0e7ff; }
+    .nav-demo { background: #e0f2fe; color: #0c4a6e; }
+    .nav-clear { background: #f1f5f9; color: #334155; }
+    .nav-next { background: linear-gradient(90deg, #ec4899, #f43f5e); color: #ffffff; }
+
+    /* ===================================================================== */
+    /* GRID PICKER MODAL (WITH VARGA SECTIONS)                               */
+    /* ===================================================================== */
+    #pickerModal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .picker-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      border: 4px solid #ffffff;
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .picker-title { margin: 0; font-size: 17px; font-weight: 800; color: #3730a3; }
+    .picker-close { background: #f1f5f9; color: #334155; padding: 6px 12px; border-radius: 12px; font-size: 13px; }
+
+    #pickerBody {
+      overflow-y: auto;
+      padding: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .varga-group {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 8px;
+    }
+
+    .varga-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #4f46e5;
+      margin: 0 0 6px 2px;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .picker-item {
+      position: relative;
+      padding: 8px 4px;
+      border-radius: 13px;
+      font-size: 19px;
+      font-weight: 800;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .picker-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      opacity: 0.72;
+      line-height: 1;
+    }
+    .picker-item.is-done { background: #d1fae5; border-color: #34d399; color: #065f46; }
+    .picker-item.is-current { background: #6366f1; border-color: #4f46e5; color: #ffffff; }
+    .picker-item.is-locked { background: #fefce8; border-color: #fde047; color: #94a3b8; opacity: 0.92; }
+    .picker-star { position: absolute; top: -5px; right: -5px; font-size: 12px; }
+    .picker-lock { position: absolute; top: -6px; right: -5px; font-size: 12px; background: #fef08a; border: 1.5px solid #eab308; border-radius: 9999px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ===================================================================== */
+    /* CONTACT INFO POPUP MODAL & TOAST                                      */
+    /* ===================================================================== */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #contactModalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .contact-modal-shell {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.28);
+      border: 3px solid #ffffff;
+    }
+
+    .card-hero {
+      position: relative;
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #7c3aed 100%);
+      padding: 22px 18px 18px;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-circle {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.10);
+      pointer-events: none;
+    }
+    .hero-c1 { width: 120px; height: 120px; top: -40px; left: -30px; }
+    .hero-c2 { width: 92px; height: 92px; bottom: -30px; right: -18px; }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .avatar-badge {
+      position: relative;
+      z-index: 1;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 8px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #fde047, #f59e0b);
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #312e81;
+    }
+
+    .hero-name {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .hero-role {
+      position: relative;
+      z-index: 1;
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e0e7ff;
+    }
+
+    .card-body {
+      padding: 15px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pitch-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 100%);
+      border: 1.5px solid #e0e7ff;
+      border-radius: 16px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #312e81;
+      text-align: center;
+    }
+
+    .section-heading { font-size: 11.5px; font-weight: 800; color: #334155; margin: 0 0 6px; }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .chip-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: var(--font-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .chip-btn.selected {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .details-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #eef2f7;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .detail-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .detail-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #eef2ff;
+      color: #4f46e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .detail-meta { min-width: 0; }
+    .detail-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748b; }
+    .detail-value {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      text-decoration: none;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-btn {
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-family: var(--font-main);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .actions-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .actions-subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .action-btn {
+      text-decoration: none;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-whatsapp { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 rgba(21, 128, 61, 0.32); }
+    .btn-call     { background: linear-gradient(135deg, #3b82f6, #4f46e5); box-shadow: 0 4px 0 rgba(55, 48, 163, 0.30); }
+    .btn-email    { background: linear-gradient(135deg, #f97316, #f43f5e); box-shadow: 0 4px 0 rgba(190, 18, 60, 0.30); }
+
+    /* ===================================================================== */
+    /* UNLOCK PRO KIT & PRINTABLE PDF STUDIO MODALS                          */
+    /* ===================================================================== */
+    .overlay-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .pro-modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 54px -14px rgba(15, 23, 42, 0.32);
+      border: 3px solid #ffffff;
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pro-hero {
+      position: relative;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #db2777 100%);
+      padding: 20px 18px 16px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .pro-hero.pdf-theme {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+    }
+
+    .pro-hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .pro-hero h2 { margin: 0; font-size: 20px; font-weight: 900; }
+    .pro-hero p { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; opacity: 0.94; }
+
+    .pro-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px 12px;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .gumroad-cta-btn {
+      text-decoration: none;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 5px 0 rgba(5, 150, 105, 0.34);
+    }
+
+    .code-divider {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+      margin: 2px 0 -4px;
+    }
+
+    .code-row {
+      display: flex;
+      gap: 7px;
+    }
+    .code-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      outline: none;
+    }
+    .code-input:focus { border-color: #4f46e5; }
+    .code-submit-btn {
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .code-error {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #dc2626;
+      text-align: center;
+      margin: -4px 0 0;
+    }
+
+    .pdf-option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pdf-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pdf-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pdf-scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pdf-choice-btn {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: all 0.14s ease;
+    }
+    .pdf-choice-btn.active {
+      background: #eef2ff;
+      border-color: #4f46e5;
+      color: #3730a3;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.16);
+    }
+    .pdf-choice-btn.locked-scope {
+      background: #fefce8;
+      border-color: #facc15;
+      color: #92400e;
+    }
+    .print-now-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* PRINTABLE A4 WORKBOOK CONTAINER (HIDDEN ON SCREEN, CLEAN IN PRINT)    */
+    /* ===================================================================== */
+    #printWorkbookContainer {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body > *:not(#printWorkbookContainer) {
+        display: none !important;
+      }
+      #printWorkbookContainer {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-page {
+        width: 100%;
+        page-break-after: always;
+        break-after: page;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 270mm;
+        box-sizing: border-box;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #1e293b;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .print-title-block h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e293b;
+      }
+      .print-title-block p {
+        margin: 2px 0 0;
+        font-size: 11px;
+        font-weight: 600;
+        color: #475569;
+      }
+      .print-meta {
+        font-size: 12px;
+        font-weight: 700;
+        text-align: right;
+        line-height: 1.5;
+      }
+      .print-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .print-row {
+        border: 1.5px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 6px 8px;
+        break-inside: avoid;
+      }
+      .print-row-head {
+        font-size: 12px;
+        font-weight: 800;
+        color: #334155;
+        margin-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .print-cells {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 5px;
+      }
+      .print-cell {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+      }
+      .print-cell.is-ref {
+        border-color: #6366f1;
+        background: #f8fafc;
+      }
+      .print-cell svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .print-footer {
+        margin-top: 10px;
+        padding-top: 6px;
+        border-top: 1px dashed #cbd5e1;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        font-weight: 700;
+        color: #64748b;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+  <!-- ===================================================================== -->
+  <!-- WELCOME SCREEN OVERLAY                                                -->
+  <!-- ===================================================================== -->
+  <div id="welcomeOverlay">
+    <div class="welcome-card">
+      <div class="welcome-icon-wrap" id="welcomeAppIcon"></div>
+      <h1 id="welcomeTitle" class="welcome-title">Kids Writing Notebook</h1>
+      <p class="welcome-sub">Gentle real-notebook writing for ages 2–4 in English, हिन्दी &amp; मराठी!</p>
+
+      <!-- Input 1: Child's Name -->
+      <div class="field-group">
+        <label for="childNameInput" class="field-label">👧 Enter Child's Name (English or देवनागरी)</label>
+        <input id="childNameInput" type="text" maxlength="28" autocomplete="off" placeholder="e.g. Rutvi" class="text-input" />
+      </div>
+
+      <!-- Input 2: Devanagari Spoken Name -->
+      <div class="field-group">
+        <label for="childNameDevaInput" class="field-label">🇮🇳 Hindi &amp; Marathi Spoken Name (देवनागरी)</label>
+        <input id="childNameDevaInput" type="text" maxlength="32" autocomplete="off" placeholder="e.g. रुत्वी" class="text-input deva" />
+        <p class="field-hint">Auto-filled for clear Hindi/Marathi voice — edit if needed</p>
+      </div>
+
+      <!-- 3 Instant Voice Test Buttons -->
+      <div class="voice-test-grid">
+        <button type="button" id="vtEnBtn" class="btn-3d voice-test-btn vt-en">🔊 Test English</button>
+        <button type="button" id="vtHiBtn" class="btn-3d voice-test-btn vt-hi">🔊 सुनें (हिन्दी)</button>
+        <button type="button" id="vtMrBtn" class="btn-3d voice-test-btn vt-mr">🔊 ऐका (मराठी)</button>
+      </div>
+
+      <!-- Language Selector Pills -->
+      <p class="lang-section-label">Choose Language</p>
+      <div class="welcome-lang-grid">
+        <button type="button" id="wlang-en" class="btn-3d wlang-btn bg-en">English</button>
+        <button type="button" id="wlang-hi" class="btn-3d wlang-btn bg-hi">हिन्दी</button>
+        <button type="button" id="wlang-mr" class="btn-3d wlang-btn bg-mr">मराठी</button>
+      </div>
+
+      <button type="button" id="startAppBtn" class="btn-3d start-btn">Start Writing! ✏️</button>
+
+      <!-- Freemium Status + Printable PDF Workbook Controls -->
+      <div class="welcome-pro-bar">
+        <span id="welcomeTrialBadge" class="trial-badge">🎁 Free Trial (First 5 Free)</span>
+        <div id="welcomeUtilGrid" class="welcome-util-grid">
+          <button type="button" id="welcomeUnlockBtn" class="btn-3d btn-unlock-cta">🔓 Unlock Full Kit ($19)</button>
+          <button type="button" id="welcomePdfBtn" class="btn-3d btn-pdf-cta">📄 Printable PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clickable Credit Line ONLY on Welcome/Start Screen (Opens Contact Info Modal) -->
+    <div class="credit-line">
+      <button type="button" class="credit-line-btn" data-open-contact="1">Made by Sagar Deve</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN GAME HEADER                                                      -->
+  <!-- ===================================================================== -->
+  <header class="app-shell app-header">
+    <div class="top-bar">
+      <div class="lang-group">
+        <div id="miniAppIcon" class="mini-app-icon" title="Back to Welcome Screen"></div>
+        <button type="button" id="lang-en" class="btn-3d lang-pill bg-en">EN</button>
+        <button type="button" id="lang-hi" class="btn-3d lang-pill bg-hi">हिं</button>
+        <button type="button" id="lang-mr" class="btn-3d lang-pill bg-mr">मरा</button>
+      </div>
+
+      <button type="button" id="namePillBtn" class="btn-3d name-pill" title="Edit child's name">
+        <span>👧</span>
+        <span id="headerChildName" class="name-pill-text">Rutvi</span>
+        <span style="font-size:10px;opacity:0.75">✎</span>
+      </button>
+
+      <div class="util-group">
+        <button type="button" id="musicBtn" class="btn-3d icon-btn btn-music-on" title="Background Music">
+          <span id="musicIcon">🎵</span>
+        </button>
+        <button type="button" id="pickerBtn" class="btn-3d icon-btn btn-grid" title="Pick Letter or Number">📋</button>
+        <div class="star-badge"><span>⭐</span><span id="starCount">0</span></div>
+      </div>
+    </div>
+
+    <!-- Mode Tabs -->
+    <div id="tabBar" class="tab-bar"></div>
+
+    <!-- Subject Prompt Strip -->
+    <div class="prompt-strip">
+      <button type="button" id="promptSpeakArea" class="prompt-left">
+        <span id="itemIcon" class="prompt-icon">🍎</span>
+        <div class="prompt-text-wrap">
+          <div id="itemTitle" class="prompt-title">A • Apple</div>
+          <div id="strokeStatus" class="stroke-status">Stroke 1 of 3</div>
+        </div>
+      </button>
+      <button type="button" id="speakBtn" class="btn-3d speak-btn">🔊 Speak</button>
+    </div>
+
+    <!-- Countable Emojis Strip (Numbers Mode) -->
+    <div id="countStrip" class="hidden"></div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CENTER NOTEBOOK CANVAS                                                -->
+  <!-- ===================================================================== -->
+  <main class="app-shell canvas-area">
+    <div id="notebookWrap">
+      <canvas id="notebookCanvas"></canvas>
+    </div>
+
+    <!-- Non-Blocking Celebration Banner -->
+    <div id="celebrateBanner" class="hidden">
+      <div class="celeb-header">
+        <span id="celebIcon" class="celeb-icon">🌟</span>
+        <div style="min-width:0">
+          <div id="celebTitle" class="celeb-title">🌟 Shabash, Rutvi!</div>
+          <div id="celebSub" class="celeb-sub">You wrote Capital A!</div>
+        </div>
+      </div>
+      <div class="celeb-actions">
+        <button type="button" id="celebAgainBtn" class="btn-3d celeb-btn-again">Write Again 🔄</button>
+        <button type="button" id="celebNextBtn" class="btn-3d celeb-btn-next">Next ➡️</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM TOOLBAR & NON-CLICKABLE CREDIT                                 -->
+  <!-- ===================================================================== -->
+  <footer class="app-shell app-footer">
+    <div class="crayon-row">
+      <div class="crayon-list" id="crayonList">
+        <button type="button" class="crayon-btn active" data-color="#ef4444" style="background:#ef4444" aria-label="Red"></button>
+        <button type="button" class="crayon-btn" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+        <button type="button" class="crayon-btn" data-color="#16a34a" style="background:#16a34a" aria-label="Green"></button>
+        <button type="button" class="crayon-btn" data-color="#9333ea" style="background:#9333ea" aria-label="Purple"></button>
+        <button type="button" class="crayon-btn" data-color="#f97316" style="background:#f97316" aria-label="Orange"></button>
+        <button type="button" class="crayon-btn rainbow-swatch" data-color="rainbow" aria-label="Rainbow Magic"></button>
+      </div>
+      <button type="button" id="guideModeBtn" class="btn-3d guide-toggle-btn">Dotted</button>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" id="prevBtn" class="btn-3d nav-btn nav-prev">◀ Prev</button>
+      <button type="button" id="demoBtn" class="btn-3d nav-btn nav-demo">✍️ Demo</button>
+      <button type="button" id="clearBtn" class="btn-3d nav-btn nav-clear">↺ Clear</button>
+      <button type="button" id="nextBtn" class="btn-3d nav-btn nav-next">Next ▶</button>
+    </div>
+
+    <!-- Subtle Non-Clickable Credit on Main Game Screen (Zero accidental popups) -->
+    <div class="credit-line-static">Made by Sagar Deve</div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- GRID PICKER MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div id="pickerModal" class="hidden">
+    <div class="picker-card">
+      <div class="picker-header">
+        <h2 id="pickerTitle" class="picker-title">Pick a Letter</h2>
+        <button type="button" id="pickerCloseBtn" class="btn-3d picker-close">✕ Close</button>
+      </div>
+      <div id="pickerBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT INFO POPUP MODAL (OPENED ONLY FROM WELCOME SCREEN)            -->
+  <!-- ===================================================================== -->
+  <div id="contactModalBackdrop" class="hidden">
+    <div id="contactModalMount" class="contact-modal-shell"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UNLOCK FULL KIT ($19 NRI BUNDLE) MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="unlockModalBackdrop" class="overlay-modal-backdrop hidden">
+    <div class="pro-modal-card">
+      <div class="pro-hero">
+        <button type="button" id="unlockCloseBtn" class="modal-close-btn" aria-label="Close">✕</button>
+        <div class="pro-hero-badge">⭐ LIFETIME ACCESS • NO SUBSCRIPTION</div>
+        <h2>Unlock Full Kit + Printable PDFs (<span id="unlockPriceLabel">$19</span>)</h2>
+        <p>Complete English, हिन्दी &amp; मराठी Writing Bundle for Ages 2–4</p>
+      </div>
+      <div class="pro-body">
+        <ul class="benefit-list">
+          <li>✅ All 200+ English, Hindi &amp; Marathi Letters &amp; Numbers (1–20)</li>
+          <li>✅ Personalized Child Name Voice Praise in all 3 Languages</li>
+          <li>✅ Full Printable Single-Line Dotted A4 Workbooks (Save as PDF)</li>
+          <li>✅ One-Time Payment — Works Offline Forever on Phone, iPad &amp; PC</li>
+        </ul>
+
+        <a id="gumroadCtaLink" href="https://9240450878730.gumroad.com/l/lwsxr" target="_blank" rel="noopener noreferrer" class="btn-3d gumroad-cta-btn">
+          🛒 Get Full Kit ($19) on Gumroad
+        </a>
+
+        <button type="button" id="unlockTryPdfBtn" class="btn-3d btn-pdf-cta" style="width:100%;padding:10px;">
+          📄 Try Free Sample Printable PDF (First 5)
+        </button>
+
+        <div class="code-divider">Already purchased? Enter your Unlock Code:</div>
+        <div class="code-row">
+          <input id="unlockCodeInput" type="text" maxlength="24" autocomplete="off" placeholder="Enter your unlock code" class="code-input" />
+          <button type="button" id="unlockSubmitBtn" class="btn-3d code-submit-btn">🔓 Unlock Now</button>
+        </div>
+        <div id="unlockErrorMsg" class="code-error hidden">Invalid code. Please check your Gumroad receipt and try again.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRINTABLE A4 DOTTED WORKBOOK STUDIO MODAL                             -->
+  <!-- ===================================================================== -->
+  <div id="pdfModalBackdrop" class="overlay-modal-backdrop hidden">
+    <div class="pro-modal-card">
+      <div class="pro-hero pdf-theme">
+        <button type="button" id="pdfCloseBtn" class="modal-close-btn" aria-label="Close">✕</button>
+        <div class="pro-hero-badge">🖨️ A4 SINGLE-LINE DOTTED WORKSHEETS</div>
+        <h2>Printable PDF Workbook</h2>
+        <p>Download, print &amp; practice with pencil on real school lines</p>
+      </div>
+      <div class="pro-body">
+        <div class="pdf-option-group">
+          <div class="pdf-label">1. Select Language</div>
+          <div class="pdf-pill-grid" id="pdfLangGrid">
+            <button type="button" class="pdf-choice-btn active" data-pdf-lang="en">English</button>
+            <button type="button" class="pdf-choice-btn" data-pdf-lang="hi">हिन्दी</button>
+            <button type="button" class="pdf-choice-btn" data-pdf-lang="mr">मराठी</button>
+          </div>
+        </div>
+
+        <div class="pdf-option-group">
+          <div class="pdf-label">2. Select Category</div>
+          <div class="pdf-pill-grid" id="pdfCatGrid"></div>
+        </div>
+
+        <div class="pdf-option-group">
+          <div class="pdf-label">3. Select Workbook Pages</div>
+          <div class="pdf-scope-grid">
+            <button type="button" id="pdfScopeFreeBtn" class="pdf-choice-btn active">
+              🎁 Free Sample<br><span style="font-size:10.5px;opacity:0.8">(First 5 • 1 Page)</span>
+            </button>
+            <button type="button" id="pdfScopeFullBtn" class="pdf-choice-btn">
+              <span id="pdfFullBtnLabel">🔒 Full Workbook</span><br><span style="font-size:10.5px;opacity:0.8">(All Pages)</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="printWorkbookNowBtn" class="btn-3d print-now-btn">
+          🖨️ Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Hidden Print Mount Container (Visible Only in @media print) -->
+  <div id="printWorkbookContainer" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 0. FREEMIUM & GUMROAD CONFIGURATION (EDITABLE BY SAGAR DEVE)
+      // =======================================================================
+      const APP_CONFIG = {
+        FREE_LIMIT: 5,
+        GUMROAD_URL: 'https://9240450878730.gumroad.com/l/lwsxr',
+        // Encoded unlock digests (no plaintext codes stored in frontend source)
+        UNLOCK_DIGESTS: [
+          '11131e09686a686c',
+          '091b1d1b086b63',
+          '14081311130e',
+          '0d08130e1f0a0815',
+          '080f0e0c13686a686c'
+        ],
+        // Optional SHA-256 hex hashes for future custom codes
+        UNLOCK_HASHES: [],
+        PRICE_LABEL: '$19'
+      };
+
+      function encodeUnlockDigest(raw) {
+        const clean = String(raw || '').trim().toUpperCase();
+        let hex = '';
+        for (let i = 0; i < clean.length; i++) {
+          hex += ((clean.charCodeAt(i) ^ 0x5A) & 0xFF).toString(16).padStart(2, '0');
+        }
+        return hex;
+      }
+
+      async function verifyUnlockCode(rawInput) {
+        const clean = String(rawInput || '').trim().toUpperCase();
+        if (!clean) return false;
+        if (APP_CONFIG.UNLOCK_DIGESTS.indexOf(encodeUnlockDigest(clean)) !== -1) {
+          return true;
+        }
+        try {
+          if (APP_CONFIG.UNLOCK_HASHES.length && window.crypto && window.crypto.subtle) {
+            const buf = new TextEncoder().encode(clean);
+            const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+            const hashHex = Array.from(new Uint8Array(hashBuf))
+              .map(function (b) { return b.toString(16).padStart(2, '0'); })
+              .join('');
+            return APP_CONFIG.UNLOCK_HASHES.indexOf(hashHex) !== -1;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      // =======================================================================
+      // 1. EMBEDDED SVG APP ICON & PWA MANIFEST GENERATOR
+      // =======================================================================
+      const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" style="width:100%;height:100%;display:block">
+        <defs>
+          <linearGradient id="kwnIconGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#4f46e5"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#kwnIconGrad)"/>
+        <rect x="22" y="18" width="84" height="92" rx="14" fill="#fffdf7" stroke="#ffffff" stroke-width="4"/>
+        <line x1="38" y1="18" x2="38" y2="110" stroke="#fca5a5" stroke-width="3"/>
+        <line x1="22" y1="42" x2="106" y2="42" stroke="#93c5fd" stroke-width="2.5"/>
+        <line x1="22" y1="64" x2="106" y2="64" stroke="#93c5fd" stroke-width="2.5"/>
+        <line x1="22" y1="86" x2="106" y2="86" stroke="#fca5a5" stroke-width="2.5"/>
+        <path d="M44 84 Q60 36 86 80" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 11"/>
+        <g transform="translate(74,40) rotate(32)">
+          <rect x="0" y="0" width="16" height="36" rx="3" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="0" y="-8" width="16" height="10" rx="3" fill="#f472b6" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="0,36 16,36 8,50" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="5,45 11,45 8,50" fill="#1e293b"/>
+        </g>
+        <polygon points="28,28 30,33 35,33 31,36 32,41 28,38 24,41 25,36 21,33 26,33" fill="#facc15"/>
+        <polygon points="98,24 100,28 104,28 101,31 102,35 98,32 94,35 95,31 92,28 96,28" fill="#facc15"/>
+      </svg>`;
+
+      function setupPwaIconAndManifest() {
+        try {
+          const svgBlob = new Blob([APP_ICON_SVG], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const c = document.createElement('canvas');
+              c.width = 512;
+              c.height = 512;
+              const g = c.getContext('2d');
+              g.drawImage(img, 0, 0, 512, 512);
+              const pngDataUrl = c.toDataURL('image/png');
+              URL.revokeObjectURL(url);
+
+              const appleLink = document.createElement('link');
+              appleLink.rel = 'apple-touch-icon';
+              appleLink.href = pngDataUrl;
+              document.head.appendChild(appleLink);
+
+              const manifestObj = {
+                name: 'Kids Writing Notebook',
+                short_name: 'Kids Writing',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#fffbeb',
+                theme_color: '#4f46e5',
+                icons: [{ src: pngDataUrl, sizes: '512x512', type: 'image/png' }]
+              };
+              const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+              const mLink = document.createElement('link');
+              mLink.rel = 'manifest';
+              mLink.href = URL.createObjectURL(mBlob);
+              document.head.appendChild(mLink);
+            } catch (err) {}
+          };
+          img.onerror = function () {
+            try { URL.revokeObjectURL(url); } catch (err) {}
+          };
+          img.src = url;
+        } catch (e) {}
+      }
+
+      // =======================================================================
+      // 2. TOAST, CLIPBOARD & ENGLISH <-> DEVANAGARI NAME TRANSLITERATION
+      // =======================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function copyToClipboard(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast((label || 'Text') + ' copied!');
+        } catch (e) {
+          showToast('Copied: ' + text);
+        }
+      }
+
+      const DEVA_REGEX = /[\u0900-\u097F]/;
+
+      const INDIAN_NAME_DICT = {
+        rutvi: 'रुत्वी', aarav: 'आरव', aadhya: 'आध्या', ananya: 'अनन्या', aanya: 'आन्या',
+        aarohi: 'आरोही', advait: 'अद्वैत', aditya: 'आदित्य', arjun: 'अर्जुन', arnav: 'अर्णव',
+        atharv: 'अथर्व', avni: 'अवनी', diya: 'दिया', dev: 'देव', gargi: 'गार्गी',
+        ira: 'इरा', ishaan: 'ईशान', ishan: 'ईशान', kabir: 'कबीर', kavya: 'काव्या',
+        kiara: 'कियारा', kiaan: 'कियान', khushi: 'खुशी', krishna: 'कृष्णा', meera: 'मीरा',
+        mrunal: 'मृणाल', myra: 'मायरा', navya: 'नव्या', ojas: 'ओजस', om: 'ओम',
+        ovi: 'ओवी', pari: 'परी', pranjal: 'प्रांजल', prisha: 'प्रिशा', radha: 'राधा',
+        reyansh: 'रेयांश', riddhi: 'रिद्धी', riya: 'रिया', rohan: 'रोहन', rudra: 'रुद्र',
+        saanvi: 'सान्वी', sanvi: 'सान्वी', sai: 'साई', sara: 'सारा', shanaya: 'शनाया',
+        shaurya: 'शौर्य', shivansh: 'शिवांश', shreya: 'श्रेया', siddhi: 'सिद्धी', siya: 'सिया',
+        swara: 'स्वरा', swarali: 'स्वराली', tanvi: 'तन्वी', ved: 'वेद', vedant: 'वेदांत',
+        vihaan: 'विहान', vivaan: 'विवान', yash: 'यश', anika: 'अनिका', ayansh: 'अयांश',
+        dhruv: 'ध्रुव', krish: 'क्रिश', mahi: 'माही', nivaan: 'निवान', pihu: 'पीहू',
+        pranav: 'प्रणव', riaan: 'रियान', samaira: 'समायरा', shivay: 'शिवाय', tara: 'तारा',
+        vanya: 'वन्या', yuvi: 'युवी', yuvraj: 'युवराज', zoya: 'ज़ोया', aarya: 'आर्या'
+      };
+
+      function latinToDevanagari(input) {
+        const raw = String(input || '').trim();
+        if (!raw) return '';
+        if (DEVA_REGEX.test(raw)) return raw;
+        const lower = raw.toLowerCase();
+        if (INDIAN_NAME_DICT[lower]) return INDIAN_NAME_DICT[lower];
+
+        const cons = {
+          ksh: 'क्ष', gya: 'ज्ञ', chh: 'छ', kh: 'ख', gh: 'घ', ch: 'च', jh: 'झ',
+          th: 'थ', dh: 'ध', ph: 'फ', bh: 'भ', sh: 'श',
+          k: 'क', g: 'ग', c: 'क', j: 'ज', t: 'त', d: 'द', n: 'न',
+          p: 'प', f: 'फ', b: 'ब', m: 'म', y: 'य', r: 'र', l: 'ल',
+          v: 'व', w: 'व', s: 'स', h: 'ह', z: 'ज़'
+        };
+        const vowelsInit = { aa: 'आ', ee: 'ई', oo: 'ऊ', ai: 'ऐ', au: 'औ', a: 'अ', i: 'इ', u: 'उ', e: 'ए', o: 'ओ' };
+        const matras = { aa: 'ा', ee: 'ी', oo: 'ू', ai: 'ै', au: 'ौ', a: '', i: 'ि', u: 'ु', e: 'े', o: 'ो' };
+
+        let out = '';
+        let i = 0;
+        let lastWasCons = false;
+        while (i < lower.length) {
+          const s3 = lower.slice(i, i + 3);
+          const s2 = lower.slice(i, i + 2);
+          const s1 = lower[i];
+          if (s1 === ' ') { out += ' '; lastWasCons = false; i++; continue; }
+
+          if (cons[s3]) {
+            if (lastWasCons) out += '्';
+            out += cons[s3]; lastWasCons = true; i += 3; continue;
+          }
+          if (cons[s2]) {
+            if (lastWasCons) out += '्';
+            out += cons[s2]; lastWasCons = true; i += 2; continue;
+          }
+          if (vowelsInit[s2]) {
+            out += lastWasCons ? matras[s2] : vowelsInit[s2];
+            lastWasCons = false; i += 2; continue;
+          }
+          if (cons[s1]) {
+            if (lastWasCons) out += '्';
+            out += cons[s1]; lastWasCons = true; i += 1; continue;
+          }
+          if (vowelsInit[s1]) {
+            if (lastWasCons) {
+              if (s1 === 'a' && i === lower.length - 1) out += 'ा';
+              else if (s1 === 'i' && i === lower.length - 1) out += 'ी';
+              else out += matras[s1];
+            } else {
+              out += vowelsInit[s1];
+            }
+            lastWasCons = false; i += 1; continue;
+          }
+          i++;
+        }
+        return out || raw;
+      }
+
+      function devaToLatin(deva) {
+        const s = String(deva || '').trim();
+        for (const k in INDIAN_NAME_DICT) {
+          if (INDIAN_NAME_DICT[k] === s) {
+            return k.charAt(0).toUpperCase() + k.slice(1);
+          }
+        }
+        return s;
+      }
+
+      // =======================================================================
+      // 3. MONOLINE SVG PATH PARSER (0..100 COORDINATES)
+      // =======================================================================
+      function parsePathString(d) {
+        if (d.indexOf('DOT') === 0) {
+          const nums = d.match(/-?\d+(\.\d+)?/g).map(Number);
+          return { isDot: true, points: [{ x: nums[0], y: nums[1] }] };
+        }
+        const tokens = d.match(/[MLQC]|-?\d+(\.\d+)?/g) || [];
+        const pts = [];
+        let i = 0, cx = 0, cy = 0, cmd = 'M';
+        while (i < tokens.length) {
+          if (/^[MLQC]$/.test(tokens[i])) cmd = tokens[i++];
+          if (cmd === 'M') {
+            cx = parseFloat(tokens[i++]); cy = parseFloat(tokens[i++]);
+            pts.push({ x: cx, y: cy });
+            cmd = 'L';
+          } else if (cmd === 'L') {
+            const x2 = parseFloat(tokens[i++]), y2 = parseFloat(tokens[i++]);
+            for (let s = 1; s <= 16; s++) {
+              const t = s / 16;
+              pts.push({ x: cx + (x2 - cx) * t, y: cy + (y2 - cy) * t });
+            }
+            cx = x2; cy = y2;
+          } else if (cmd === 'Q') {
+            const qx = parseFloat(tokens[i++]), qy = parseFloat(tokens[i++]);
+            const x2 = parseFloat(tokens[i++]), y2 = parseFloat(tokens[i++]);
+            for (let s = 1; s <= 22; s++) {
+              const t = s / 22, mt = 1 - t;
+              pts.push({
+                x: mt * mt * cx + 2 * mt * t * qx + t * t * x2,
+                y: mt * mt * cy + 2 * mt * t * qy + t * t * y2
+              });
+            }
+            cx = x2; cy = y2;
+          } else if (cmd === 'C') {
+            const c1x = parseFloat(tokens[i++]), c1y = parseFloat(tokens[i++]);
+            const c2x = parseFloat(tokens[i++]), c2y = parseFloat(tokens[i++]);
+            const x2 = parseFloat(tokens[i++]), y2 = parseFloat(tokens[i++]);
+            for (let s = 1; s <= 26; s++) {
+              const t = s / 26, mt = 1 - t;
+              pts.push({
+                x: mt * mt * mt * cx + 3 * mt * mt * t * c1x + 3 * mt * t * t * c2x + t * t * t * x2,
+                y: mt * mt * mt * cy + 3 * mt * mt * t * c1y + 3 * mt * t * t * c2y + t * t * t * y2
+              });
+            }
+            cx = x2; cy = y2;
+          } else {
+            i++;
+          }
+        }
+        return { isDot: false, points: pts };
+      }
+
+      // =======================================================================
+      // 4. MONOLINE STROKE DEFINITIONS (EN A-Z, a-z, 0-9, DEVANAGARI ०-९ & LETTERS)
+      // =======================================================================
+      const EN_CAP = {
+        A: ['M 50 10 L 24 64', 'M 50 10 L 76 64', 'M 33 45 L 67 45'],
+        B: ['M 30 10 L 30 64', 'M 30 10 L 54 10 C 74 10 74 37 54 37 L 30 37', 'M 30 37 L 56 37 C 78 37 78 64 56 64 L 30 64'],
+        C: ['M 72 20 C 56 4 26 12 26 37 C 26 62 56 70 72 54'],
+        D: ['M 28 10 L 28 64', 'M 28 10 L 48 10 C 78 10 78 64 48 64 L 28 64'],
+        E: ['M 30 10 L 30 64', 'M 30 10 L 70 10', 'M 30 37 L 64 37', 'M 30 64 L 70 64'],
+        F: ['M 32 10 L 32 64', 'M 32 10 L 70 10', 'M 32 37 L 64 37'],
+        G: ['M 72 20 C 56 4 24 12 24 37 C 24 62 56 70 74 54 L 74 37 L 52 37'],
+        H: ['M 28 10 L 28 64', 'M 72 10 L 72 64', 'M 28 37 L 72 37'],
+        I: ['M 50 10 L 50 64', 'M 34 10 L 66 10', 'M 34 64 L 66 64'],
+        J: ['M 62 10 L 62 48 C 62 66 32 68 28 52', 'M 42 10 L 74 10'],
+        K: ['M 30 10 L 30 64', 'M 70 10 L 30 37', 'M 30 37 L 72 64'],
+        L: ['M 32 10 L 32 64', 'M 32 64 L 70 64'],
+        M: ['M 22 10 L 22 64', 'M 22 10 L 50 44', 'M 50 44 L 78 10', 'M 78 10 L 78 64'],
+        N: ['M 26 10 L 26 64', 'M 26 10 L 74 64', 'M 74 10 L 74 64'],
+        O: ['M 50 10 C 20 10 20 64 50 64 C 80 64 80 10 50 10'],
+        P: ['M 32 10 L 32 64', 'M 32 10 L 54 10 C 76 10 76 38 54 38 L 32 38'],
+        Q: ['M 50 10 C 20 10 20 64 50 64 C 80 64 80 10 50 10', 'M 56 48 L 76 66'],
+        R: ['M 32 10 L 32 64', 'M 32 10 L 54 10 C 76 10 76 37 54 37 L 32 37', 'M 48 37 L 72 64'],
+        S: ['M 68 18 C 56 6 28 10 28 24 C 28 38 72 36 72 50 C 72 66 42 68 28 56'],
+        T: ['M 50 10 L 50 64', 'M 24 10 L 76 10'],
+        U: ['M 28 10 L 28 44 C 28 68 72 68 72 44 L 72 10'],
+        V: ['M 24 10 L 50 64', 'M 50 64 L 76 10'],
+        W: ['M 16 10 L 32 64', 'M 32 64 L 50 32', 'M 50 32 L 68 64', 'M 68 64 L 84 10'],
+        X: ['M 26 10 L 74 64', 'M 74 10 L 26 64'],
+        Y: ['M 26 10 L 50 37', 'M 74 10 L 50 37', 'M 50 37 L 50 64'],
+        Z: ['M 26 10 L 74 10 L 26 64 L 74 64']
+      };
+
+      const EN_SMALL = {
+        a: ['M 62 44 C 54 34 32 36 32 50 C 32 65 54 66 62 56', 'M 62 37 L 62 64'],
+        b: ['M 35 10 L 35 64', 'M 35 44 C 44 34 66 36 66 50 C 66 65 44 66 35 56'],
+        c: ['M 64 43 C 54 34 34 36 34 50 C 34 65 54 66 64 58'],
+        d: ['M 64 44 C 55 34 34 36 34 50 C 34 65 55 66 64 56', 'M 64 10 L 64 64'],
+        e: ['M 35 50 L 65 50 C 66 35 35 34 35 50 C 35 65 56 66 64 59'],
+        f: ['M 64 16 C 56 8 44 10 44 24 L 44 64', 'M 32 37 L 60 37'],
+        g: ['M 63 44 C 54 34 34 36 34 50 C 34 65 54 66 63 56', 'M 63 37 L 63 78 C 63 93 38 94 34 84'],
+        h: ['M 35 10 L 35 64', 'M 35 46 C 42 34 65 34 65 48 L 65 64'],
+        i: ['M 50 37 L 50 64', 'DOT 50 24'],
+        j: ['M 54 37 L 54 78 C 54 93 34 94 32 84', 'DOT 54 24'],
+        k: ['M 35 10 L 35 64', 'M 64 37 L 35 51', 'M 35 51 L 66 64'],
+        l: ['M 50 10 L 50 64'],
+        m: ['M 22 37 L 22 64', 'M 22 46 C 28 34 50 34 50 48 L 50 64', 'M 50 46 C 56 34 78 34 78 48 L 78 64'],
+        n: ['M 35 37 L 35 64', 'M 35 46 C 42 34 65 34 65 48 L 65 64'],
+        o: ['M 50 37 C 30 37 30 64 50 64 C 70 64 70 37 50 37'],
+        p: ['M 36 37 L 36 91', 'M 36 44 C 45 34 66 36 66 50 C 66 65 45 66 36 56'],
+        q: ['M 63 44 C 54 34 34 36 34 50 C 34 65 54 66 63 56', 'M 63 37 L 63 91'],
+        r: ['M 39 37 L 39 64', 'M 39 48 C 44 37 56 36 64 40'],
+        s: ['M 62 42 C 54 35 37 36 37 44 C 37 51 63 50 63 57 C 63 65 44 66 36 59'],
+        t: ['M 48 14 L 48 56 C 48 65 60 66 64 62', 'M 35 37 L 62 37'],
+        u: ['M 35 37 L 35 54 C 35 66 64 66 64 54 L 64 37', 'M 64 37 L 64 64'],
+        v: ['M 34 37 L 50 64', 'M 50 64 L 66 37'],
+        w: ['M 22 37 L 35 64', 'M 35 64 L 50 44', 'M 50 44 L 65 64', 'M 65 64 L 78 37'],
+        x: ['M 35 37 L 65 64', 'M 65 37 L 35 64'],
+        y: ['M 34 37 L 50 64', 'M 66 37 L 38 91'],
+        z: ['M 35 37 L 65 37 L 35 64 L 65 64']
+      };
+
+      const EN_DIGITS = {
+        '0': ['M 50 16 C 22 16 22 84 50 84 C 78 84 78 16 50 16'],
+        '1': ['M 50 16 L 50 84'],
+        '2': ['M 28 32 C 28 12 72 12 72 34 C 72 50 46 66 26 84 L 74 84'],
+        '3': ['M 28 28 C 34 12 70 14 70 32 C 70 46 54 49 44 49 C 58 49 74 54 74 68 C 74 86 34 88 26 74'],
+        '4': ['M 60 16 L 24 62 L 76 62', 'M 60 16 L 60 84'],
+        '5': ['M 70 16 L 34 16 L 30 48 C 44 38 74 44 74 64 C 74 84 42 88 28 76'],
+        '6': ['M 66 16 C 32 22 26 48 26 64 C 26 86 74 86 74 64 C 74 44 34 44 26 62'],
+        '7': ['M 26 16 L 74 16 L 42 84'],
+        '8': ['M 50 48 C 28 46 28 16 50 16 C 72 16 72 46 50 48 C 24 50 24 84 50 84 C 76 84 76 50 50 48'],
+        '9': ['M 70 34 C 70 14 28 14 28 34 C 28 54 70 54 70 34', 'M 70 34 L 70 84']
+      };
+
+      // Refined Devanagari Digits ०-९ (with authentic single-stroke ribbon-loop ४)
+      const DEV_DIGITS = {
+        '०': ['M 50 22 C 24 22 24 78 50 78 C 76 78 76 22 50 22'],
+        '१': ['M 52 24 C 36 16 30 34 46 40 C 56 44 62 34 52 24 C 52 46 46 66 64 84'],
+        '२': ['M 28 32 C 30 14 70 14 70 34 C 70 52 44 62 30 58 C 24 56 26 46 36 48 C 48 50 58 68 72 84'],
+        '३': ['M 28 28 C 36 14 68 16 68 32 C 68 44 52 48 44 48 C 60 48 72 54 70 68 C 68 80 42 82 32 72 C 42 74 56 80 70 86'],
+        '४': ['M 26 18 C 32 48 64 62 62 76 C 60 88 40 88 38 76 C 36 62 68 48 74 18'],
+        '५': ['M 34 18 L 32 54 C 32 70 54 70 62 58 L 62 34', 'M 62 58 L 66 84'],
+        '६': ['M 66 26 C 58 14 28 18 28 34 C 28 46 44 48 52 48 C 34 50 26 60 28 72 C 30 86 64 86 70 70 C 74 58 56 54 52 64'],
+        '७': ['M 30 22 C 26 58 44 86 66 80 C 78 76 74 52 54 54 C 40 56 42 74 56 76'],
+        '८': ['M 66 20 C 44 36 28 54 28 70 C 28 84 48 86 58 76 C 66 68 58 56 46 60'],
+        '९': ['M 62 36 C 68 22 50 14 38 24 C 28 34 36 48 52 48 C 60 48 62 66 64 84']
+      };
+
+      const A_BODY = [
+        'M 22 40 C 26 26 50 28 50 42 C 50 52 38 54 32 54 C 48 54 54 60 52 70 C 50 80 26 80 20 68',
+        'M 50 54 L 68 54',
+        'M 68 28 L 68 76'
+      ];
+      const I_BODY = [
+        'M 54 28 L 54 38',
+        'M 54 38 C 32 38 30 50 48 54 C 66 58 64 72 42 74 C 32 74 28 66 36 64 C 44 62 56 76 66 86'
+      ];
+      const U_BODY = [
+        'M 28 40 C 34 26 62 28 62 42 C 62 52 46 54 40 54 C 58 54 66 62 64 72 C 62 82 32 82 24 68'
+      ];
+      const E_BODY = [
+        'M 34 28 L 34 54 L 54 76',
+        'M 62 28 L 62 48 C 62 56 48 58 36 54'
+      ];
+      const PA_BODY = ['M 30 28 L 30 54 C 30 68 58 68 68 54', 'M 68 28 L 68 76'];
+      const VA_BODY = ['M 64 28 L 64 76', 'M 64 46 C 46 34 24 44 26 56 C 28 68 48 70 64 58'];
+      const SHIRO_FULL = 'M 18 28 L 82 28';
+      const SHIRO_RIGHT = 'M 54 28 L 84 28';
+
+      const DEV_STROKES = {
+        'अ': [...A_BODY, SHIRO_RIGHT],
+        'आ': [...A_BODY, 'M 80 28 L 80 76', 'M 56 28 L 88 28'],
+        'इ': [...I_BODY, SHIRO_FULL],
+        'ई': [...I_BODY, 'M 54 28 C 48 12 68 8 74 18', SHIRO_FULL],
+        'उ': [...U_BODY, SHIRO_FULL],
+        'ऊ': [...U_BODY, 'M 58 54 C 74 48 84 58 76 74', SHIRO_FULL],
+        'ऋ': ['M 52 28 L 52 76', 'M 26 40 L 52 52 L 26 66', 'M 52 52 C 66 42 78 48 72 58 C 66 66 56 64 60 72 C 64 80 76 80 80 74', SHIRO_FULL],
+        'ए': [...E_BODY, SHIRO_FULL],
+        'ऐ': [...E_BODY, 'M 62 28 Q 52 10 38 12', SHIRO_FULL],
+        'ओ': [...A_BODY, 'M 80 28 L 80 76', 'M 80 28 Q 68 10 52 12', 'M 56 28 L 88 28'],
+        'औ': [...A_BODY, 'M 80 28 L 80 76', 'M 80 28 Q 66 10 48 12', 'M 80 28 Q 76 10 64 10', 'M 56 28 L 88 28'],
+        'अं': [...A_BODY, 'DOT 68 16', SHIRO_RIGHT],
+        'अः': [...A_BODY, 'DOT 82 44', 'DOT 82 62', SHIRO_RIGHT],
+        'क': ['M 50 28 L 50 76', 'M 50 48 C 34 34 20 46 22 56 C 24 68 42 68 50 54 C 60 40 78 42 78 56 C 78 68 64 70 58 64', SHIRO_FULL],
+        'ख': ['M 24 38 C 34 28 46 38 38 50 C 32 58 24 58 32 66 C 42 76 60 72 70 58', 'M 70 28 L 70 76', 'M 70 48 C 56 40 44 48 46 58 C 48 66 60 66 70 58', SHIRO_FULL],
+        'ग': ['M 40 28 L 40 60 C 40 70 24 68 24 58 C 24 50 34 50 40 56', 'M 66 28 L 66 76', SHIRO_FULL],
+        'घ': ['M 48 34 C 28 34 24 50 42 54 C 24 56 26 74 48 72 C 58 70 64 64 68 56', 'M 68 28 L 68 76', SHIRO_FULL],
+        'ङ': ['M 54 28 L 54 38', 'M 54 38 C 32 38 30 52 50 54 C 68 56 68 74 44 76 C 32 76 26 68 28 62', 'DOT 76 54', SHIRO_FULL],
+        'च': ['M 22 48 L 46 48', 'M 40 48 C 36 66 56 72 68 56', 'M 68 28 L 68 76', SHIRO_FULL],
+        'छ': ['M 52 34 C 30 34 26 50 44 54 C 26 58 28 76 52 76 C 72 76 74 56 58 56 C 48 56 48 68 58 70', 'M 60 28 L 60 44', SHIRO_FULL],
+        'ज': ['M 26 48 C 26 68 52 72 56 54 L 56 48 L 70 48', 'M 70 28 L 70 76', SHIRO_FULL],
+        'झ': ['M 44 28 L 44 36', 'M 44 36 C 24 36 24 48 40 52 C 54 56 52 70 34 72 C 26 72 24 64 30 62 C 36 60 44 72 52 80', 'M 48 54 L 72 54', 'M 72 28 L 72 76', SHIRO_FULL],
+        'ञ': ['M 26 40 C 36 32 52 38 52 52 C 52 68 34 72 24 62', 'M 52 52 L 70 52', 'M 70 28 L 70 76', SHIRO_FULL],
+        'ट': ['M 52 28 L 52 40', 'M 52 40 C 26 40 24 76 52 76 C 64 76 70 70 72 64', SHIRO_FULL],
+        'ठ': ['M 52 28 L 52 40', 'M 52 40 C 26 40 26 76 52 76 C 78 76 78 40 52 40', SHIRO_FULL],
+        'ड': ['M 54 28 L 54 38', 'M 54 38 C 30 38 30 52 50 54 C 70 56 70 76 44 76 C 32 76 26 68 28 62', SHIRO_FULL],
+        'ढ': ['M 52 28 L 52 40', 'M 52 40 C 26 40 26 76 54 76 C 72 76 74 58 60 58 C 50 58 50 70 60 72', SHIRO_FULL],
+        'ण': ['M 26 28 L 26 54 C 26 72 54 72 54 54 L 54 28', 'M 72 28 L 72 76', SHIRO_FULL],
+        'त': ['M 68 28 L 68 76', 'M 68 48 L 36 48 C 28 48 26 60 32 74', SHIRO_FULL],
+        'थ': ['M 36 42 C 26 36 32 26 42 32 C 50 38 42 48 34 54 C 28 60 36 72 54 68 C 62 66 66 60 70 54', 'M 70 28 L 70 76', SHIRO_RIGHT],
+        'द': ['M 54 28 L 54 40', 'M 54 40 C 28 40 26 72 54 70 C 66 68 68 58 58 58 C 50 58 52 74 64 86', SHIRO_FULL],
+        'ध': ['M 40 36 C 28 32 28 48 42 52 C 26 56 28 72 50 70 C 60 68 66 62 70 54', 'M 70 28 L 70 76', SHIRO_RIGHT],
+        'न': ['M 68 28 L 68 76', 'M 68 48 L 32 48 C 24 48 24 62 34 62 C 42 62 44 54 38 48', SHIRO_FULL],
+        'प': [...PA_BODY, SHIRO_FULL],
+        'फ': ['M 50 28 L 50 76', 'M 28 28 L 28 52 C 28 64 44 64 50 52 C 58 40 76 42 76 58 C 76 68 68 74 62 74', SHIRO_FULL],
+        'ब': [...VA_BODY, 'M 34 46 L 56 62', SHIRO_FULL],
+        'भ': ['M 36 36 C 26 32 32 24 40 30 L 40 64 C 40 72 26 70 26 60 C 26 54 36 54 46 54 L 68 54', 'M 68 28 L 68 76', SHIRO_RIGHT],
+        'म': ['M 36 28 L 36 64 C 36 72 22 70 22 60 C 22 54 34 54 68 54', 'M 68 28 L 68 76', SHIRO_FULL],
+        'य': ['M 32 36 C 46 32 48 48 34 56 C 26 62 38 72 56 68 C 62 66 66 62 70 56', 'M 70 28 L 70 76', SHIRO_FULL],
+        'र': ['M 36 36 C 58 30 62 56 38 58 C 32 58 30 52 36 52 C 46 52 56 66 68 78', SHIRO_FULL],
+        'ल': ['M 70 28 L 70 76', 'M 70 46 C 58 40 48 48 48 56 C 46 42 26 42 26 58 C 26 70 36 76 44 76', SHIRO_FULL],
+        'व': [...VA_BODY, SHIRO_FULL],
+        'श': ['M 36 40 C 26 34 36 24 46 32 C 56 40 48 56 32 58 C 26 58 26 52 34 52 C 42 54 50 66 56 76', 'M 70 28 L 70 76', SHIRO_RIGHT],
+        'ष': [...PA_BODY, 'M 34 40 L 64 60', SHIRO_FULL],
+        'स': ['M 28 36 C 46 30 48 52 32 56 C 26 58 26 52 32 52 C 40 54 46 66 52 76', 'M 42 54 L 70 54', 'M 70 28 L 70 76', SHIRO_FULL],
+        'ह': ['M 52 28 L 52 38', 'M 52 38 C 32 38 30 50 48 54 C 62 56 64 66 54 68', 'M 46 54 C 28 58 30 78 58 78', SHIRO_FULL],
+        'ळ': ['M 50 28 L 50 42', 'M 50 46 C 36 38 22 48 26 62 C 30 74 44 74 50 60 C 56 44 74 44 76 60 C 78 72 68 78 60 76', SHIRO_FULL],
+        'क्ष': ['M 34 40 C 24 34 32 24 42 30 C 50 36 42 46 32 52 C 22 58 24 72 40 72 C 50 72 52 62 44 62 C 38 62 40 74 48 82', 'M 44 48 L 70 48', 'M 70 28 L 70 76', SHIRO_RIGHT],
+        'त्र': ['M 64 28 L 64 76', 'M 32 44 L 64 52 L 32 74', SHIRO_FULL],
+        'ज्ञ': ['M 70 28 L 70 76', 'M 70 48 L 36 48', 'M 42 48 C 54 54 50 70 34 72 C 26 72 24 64 32 64 C 40 64 46 74 54 84', SHIRO_FULL]
+      };
+
+      // =======================================================================
+      // 5. FULL 3-LANGUAGE CURRICULUM (MATCHING UPLOADED SCHOOL CHARTS)
+      // =======================================================================
+      const EN_PHONICS = [
+        ['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],
+        ['F','Fish','🐟'],['G','Grapes','🍇'],['H','Hat','👒'],['I','Ice Cream','🍦'],['J','Jug','🏺'],
+        ['K','Kite','🪁'],['L','Lion','🦁'],['M','Mango','🥭'],['N','Nest','🪺'],['O','Orange','🍊'],
+        ['P','Parrot','🦜'],['Q','Queen','👑'],['R','Rabbit','🐰'],['S','Sun','☀️'],['T','Tiger','🐯'],
+        ['U','Umbrella','☂️'],['V','Van','🚐'],['W','Watch','⌚'],['X','Xylophone','🎵'],['Y','Yak','🐃'],['Z','Zebra','🦓']
+      ];
+
+      const HI_SWAR_RAW = [
+        ['अ','अनार','🍎','a'],['आ','आम','🥭','aa'],['इ','इमली','🫘','i'],['ई','ईख','🎋','ee'],['उ','उल्लू','🦉','u'],
+        ['ऊ','ऊन','🧶','oo'],['ऋ','ऋषि','🧘','ri'],['ए','एड़ी','🦶','e'],['ऐ','ऐनक','👓','ai'],['ओ','ओखली','🥣','o'],
+        ['औ','औषधि','💊','au'],['अं','अंगूर','🍇','am'],['अः','अः नमः','🙏','ah']
+      ];
+
+      const HI_VYANJAN_RAW = [
+        ['क','कमल','🪷','ka','क वर्ग'],['ख','खरगोश','🐇','kha','क वर्ग'],['ग','गाय','🐄','ga','क वर्ग'],['घ','घड़ी','⏰','gha','क वर्ग'],['ङ','ङ','✨','ṅa','क वर्ग'],
+        ['च','चरखा','🎡','cha','च वर्ग'],['छ','छतरी','☂️','chha','च वर्ग'],['ज','जहाज','⛵','ja','च वर्ग'],['झ','झंडा','🇮🇳','jha','च वर्ग'],['ञ','ञ','✨','ña','च वर्ग'],
+        ['ट','टमाटर','🍅','ṭa','ट वर्ग'],['ठ','ठप्पा','💮','ṭha','ट वर्ग'],['ड','डमरू','🥁','ḍa','ट वर्ग'],['ढ','ढोल','🥁','ḍha','ट वर्ग'],['ण','बाण','🏹','ṇa','ट वर्ग'],
+        ['त','तरबूज','🍉','ta','त वर्ग'],['थ','थर्मस','🧴','tha','त वर्ग'],['द','दवात','🖋️','da','त वर्ग'],['ध','धनुष','🏹','dha','त वर्ग'],['न','नल','🚰','na','त वर्ग'],
+        ['प','पतंग','🪁','pa','प वर्ग'],['फ','फल','🧺','pha','प वर्ग'],['ब','बतख','🦆','ba','प वर्ग'],['भ','भवन','🏠','bha','प वर्ग'],['म','मछली','🐟','ma','प वर्ग'],
+        ['य','यज्ञ','🔥','ya','अंतःस्थ'],['र','रेल','🚂','ra','अंतःस्थ'],['ल','लट्टू','🪀','la','अंतःस्थ'],['व','वर्षा','🌧️','va','अंतःस्थ'],
+        ['श','शंख','🐚','sha','ऊष्म'],['ष','षट्कोण','⬡','ṣa','ऊष्म'],['स','साबुन','🧼','sa','ऊष्म'],['ह','हिरण','🦌','ha','ऊष्म'],
+        ['क्ष','क्षत्रिय','🛡️','kṣa','संयुक्त अक्षर'],['त्र','त्रिशूल','🔱','tra','संयुक्त अक्षर'],['ज्ञ','ज्ञानी','📚','gya','संयुक्त अक्षर']
+      ];
+
+      const HI_NUM_WORDS = [
+        'एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस',
+        'ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस'
+      ];
+
+      const MR_SWAR_RAW = [
+        ['अ','अननस','🍍','a'],['आ','आई','👩','aa'],['इ','इमारत','🏢','i'],['ई','ईडलिंबू','🍋','ee'],
+        ['उ','उखळ','🥣','u'],['ऊ','ऊस','🎋','oo'],['ए','एडका','🐏','e'],['ऐ','ऐरावत','🐘','ai'],
+        ['ओ','ओझेवाला','🎒','o'],['औ','औषध','💊','au'],['अं','अंगठी','💍','am'],['अः','अः','✨','ah'],['ऋ','ऋषी','🧘','ri']
+      ];
+
+      const MR_VYANJAN_RAW = [
+        ['क','कमळ','🪷','ka','क वर्ग'],['ख','खरबूज','🍈','kha','क वर्ग'],['ग','गणपती','🐘','ga','क वर्ग'],['घ','घड्याळ','⏰','gha','क वर्ग'],['ङ','ङ','✨','ṅa','क वर्ग'],
+        ['च','चमचा','🥄','cha','च वर्ग'],['छ','छत्री','☂️','chha','च वर्ग'],['ज','जहाज','🚢','ja','च वर्ग'],['झ','झबले','👗','jha','च वर्ग'],['ञ','ञ','✨','ña','च वर्ग'],
+        ['ट','टरबूज','🍉','ṭa','ट वर्ग'],['ठ','ठसा','💮','ṭha','ट वर्ग'],['ड','डमरू','🥁','ḍa','ट वर्ग'],['ढ','ढग','☁️','ḍha','ट वर्ग'],['ण','बाण','🏹','ṇa','ट वर्ग'],
+        ['त','तलवार','⚔️','ta','त वर्ग'],['थ','थवा','🐦','tha','त वर्ग'],['द','दरवाजा','🚪','da','त वर्ग'],['ध','धबधबा','🌊','dha','त वर्ग'],['न','नळ','🚰','na','त वर्ग'],
+        ['प','पतंग','🪁','pa','प वर्ग'],['फ','फळे','🧺','pha','प वर्ग'],['ब','बरणी','🫙','ba','प वर्ग'],['भ','भटजी','🙏','bha','प वर्ग'],['म','मका','🌽','ma','प वर्ग'],
+        ['य','यज्ञ','🔥','ya','अंतःस्थ'],['र','रथ','🛞','ra','अंतःस्थ'],['ल','लसूण','🧄','la','अंतःस्थ'],['व','वजन','🏋️','va','अंतःस्थ'],
+        ['श','शहामृग','🦩','sha','ऊष्म'],['ष','षट्कोन','⬡','ṣa','ऊष्म'],['स','ससा','🐇','sa','ऊष्म'],['ह','हत्ती','🐘','ha','ऊष्म'],
+        ['ळ','बाळ','👶','ḷa','विशेष व संयुक्त'],['क्ष','क्षत्रिय','🛡️','kṣa','विशेष व संयुक्त'],['ज्ञ','ज्ञानेश्वर','📘','dnya','विशेष व संयुक्त']
+      ];
+
+      const MR_NUM_WORDS = [
+        'एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ','दहा',
+        'अकरा','बारा','तेरा','चौदा','पंधरा','सोळा','सतरा','अठरा','एकोणीस','वीस'
+      ];
+
+      const DEV_DIGIT_MAP = ['०','१','२','३','४','५','६','७','८','९'];
+      const COUNT_ICONS = ['🍎','⭐','🌸','🎈','🦋','🍓','🐥','🚗','🧁','🐟'];
+      function toDevNum(n) {
+        return String(n).split('').map(function (d) { return DEV_DIGIT_MAP[Number(d)]; }).join('');
+      }
+
+      const CURRICULUM = {
+        en: {
+          name: 'English',
+          tabs: [
+            { key: 'ABC', label: 'ABC', cls: 't-rose' },
+            { key: 'abc', label: 'abc', cls: 't-sky' },
+            { key: '123', label: '123', cls: 't-emerald' }
+          ],
+          items: {
+            ABC: EN_PHONICS.map(function (p) {
+              return {
+                id: 'en-ABC-' + p[0], char: p[0], icon: p[2],
+                title: p[0] + ' • ' + p[1],
+                spokenLabel: 'Capital ' + p[0],
+                extraPhrase: p[0] + ' for ' + p[1],
+                promptSpeech: 'Write Capital ' + p[0] + '! ' + p[0] + ' for ' + p[1] + '!'
+              };
+            }),
+            abc: EN_PHONICS.map(function (p) {
+              const lc = p[0].toLowerCase();
+              return {
+                id: 'en-abc-' + lc, char: lc, icon: p[2],
+                title: lc + ' • ' + p[1],
+                spokenLabel: 'Small ' + lc,
+                extraPhrase: lc + ' for ' + p[1],
+                promptSpeech: 'Write Small ' + lc + '! ' + lc + ' for ' + p[1] + '!'
+              };
+            }),
+            '123': Array.from({ length: 20 }, function (_, i) {
+              const n = i + 1, icon = COUNT_ICONS[i % COUNT_ICONS.length];
+              return {
+                id: 'en-123-' + n, char: String(n), num: n, icon: icon,
+                title: 'Number ' + n,
+                spokenLabel: 'Number ' + n,
+                promptSpeech: 'Write number ' + n + '!'
+              };
+            })
+          }
+        },
+        hi: {
+          name: 'हिन्दी',
+          tabs: [
+            { key: 'swar', label: 'स्वर', cls: 't-orange' },
+            { key: 'vyanjan', label: 'व्यंजन', cls: 't-rose' },
+            { key: 'num', label: '१२३', cls: 't-emerald' }
+          ],
+          items: {
+            swar: HI_SWAR_RAW.map(function (r) {
+              return {
+                id: 'hi-swar-' + r[0], char: r[0], icon: r[2], hint: r[3],
+                title: r[0] + ' • ' + r[1] + ' (' + r[3] + ')',
+                spokenLabel: r[0],
+                extraPhrase: r[0] === 'अः' ? 'अः नमः' : (r[0] + ' से ' + r[1]),
+                promptSpeech: r[0] === 'अः' ? 'अः नमः' : (r[0] + ' से ' + r[1])
+              };
+            }),
+            vyanjan: HI_VYANJAN_RAW.map(function (r) {
+              const isBlank = r[0] === r[1];
+              return {
+                id: 'hi-vyanjan-' + r[0], char: r[0], icon: r[2], hint: r[3], varga: r[4],
+                title: isBlank ? (r[0] + ' (' + r[3] + ')') : (r[0] + ' • ' + r[1] + ' (' + r[3] + ')'),
+                spokenLabel: r[0],
+                extraPhrase: isBlank ? r[0] : (r[0] + ' से ' + r[1]),
+                promptSpeech: isBlank ? r[0] : (r[0] + ' से ' + r[1])
+              };
+            }),
+            num: HI_NUM_WORDS.map(function (word, i) {
+              const n = i + 1, dev = toDevNum(n), icon = COUNT_ICONS[i % COUNT_ICONS.length];
+              return {
+                id: 'hi-num-' + n, char: dev, num: n, icon: icon, hint: word,
+                title: dev + ' • ' + word,
+                spokenLabel: word,
+                promptSpeech: word
+              };
+            })
+          }
+        },
+        mr: {
+          name: 'मराठी',
+          tabs: [
+            { key: 'swar', label: 'स्वर', cls: 't-emerald' },
+            { key: 'vyanjan', label: 'व्यंजने', cls: 't-teal' },
+            { key: 'num', label: '१२३', cls: 't-sky' }
+          ],
+          items: {
+            swar: MR_SWAR_RAW.map(function (r) {
+              const isBlank = r[0] === r[1];
+              return {
+                id: 'mr-swar-' + r[0], char: r[0], icon: r[2], hint: r[3],
+                title: isBlank ? (r[0] + ' (' + r[3] + ')') : (r[0] + ' • ' + r[1] + ' (' + r[3] + ')'),
+                spokenLabel: r[0],
+                extraPhrase: isBlank ? r[0] : (r[0] + ' ' + r[1]),
+                promptSpeech: isBlank ? r[0] : (r[0] + ' ' + r[1])
+              };
+            }),
+            vyanjan: MR_VYANJAN_RAW.map(function (r) {
+              const isBlank = r[0] === r[1];
+              return {
+                id: 'mr-vyanjan-' + r[0], char: r[0], icon: r[2], hint: r[3], varga: r[4],
+                title: isBlank ? (r[0] + ' (' + r[3] + ')') : (r[0] + ' • ' + r[1] + ' (' + r[3] + ')'),
+                spokenLabel: r[0],
+                extraPhrase: isBlank ? r[0] : (r[0] + ' ' + r[1]),
+                promptSpeech: isBlank ? r[0] : (r[0] + ' ' + r[1])
+              };
+            }),
+            num: MR_NUM_WORDS.map(function (word, i) {
+              const n = i + 1, dev = toDevNum(n), icon = COUNT_ICONS[i % COUNT_ICONS.length];
+              return {
+                id: 'mr-num-' + n, char: dev, num: n, icon: icon, hint: word,
+                title: dev + ' • ' + word,
+                spokenLabel: word,
+                promptSpeech: word
+              };
+            })
+          }
+        }
+      };
+
+      // =======================================================================
+      // 6. APP STATE, PERSISTENCE & FREEMIUM HELPERS
+      // =======================================================================
+      let currentLang = 'en';
+      let currentTab = 'ABC';
+      let currentIndex = 0;
+      let currentColor = '#ef4444';
+      let rainbowHue = 0;
+      let guideStyle = 'dotted'; // 'dotted' | 'light'
+      let musicOn = true;
+
+      let childNameEn = 'Rutvi';
+      let childNameDeva = 'रुत्वी';
+      let devaManuallyEdited = false;
+      let totalStars = 0;
+      let completedIds = new Set();
+      let isProUnlocked = false;
+      let praiseCounter = 0;
+
+      try {
+        const sEn = localStorage.getItem('kwn_name_en');
+        const sDv = localStorage.getItem('kwn_name_deva');
+        if (sEn !== null) childNameEn = sEn;
+        if (sDv !== null) childNameDeva = sDv;
+        totalStars = parseInt(localStorage.getItem('kwn_stars') || '0', 10) || 0;
+        const doneArr = JSON.parse(localStorage.getItem('kwn_done') || '[]');
+        if (Array.isArray(doneArr)) completedIds = new Set(doneArr);
+        isProUnlocked = localStorage.getItem('kwn_pro_unlocked') === '1';
+      } catch (e) {}
+
+      function saveProgress() {
+        try {
+          localStorage.setItem('kwn_name_en', childNameEn);
+          localStorage.setItem('kwn_name_deva', childNameDeva);
+          localStorage.setItem('kwn_stars', String(totalStars));
+          localStorage.setItem('kwn_done', JSON.stringify(Array.from(completedIds)));
+          localStorage.setItem('kwn_pro_unlocked', isProUnlocked ? '1' : '0');
+        } catch (e) {}
+      }
+
+      function getSpokenEnName() {
+        return (childNameEn || '').trim() || 'Champ';
+      }
+
+      function getSpokenDevaName(lang) {
+        const dv = (childNameDeva || '').trim();
+        if (dv) return dv;
+        return lang === 'mr' ? 'बाळा' : 'बेटा';
+      }
+
+      function getDisplayName(lang) {
+        if (lang === 'en') return getSpokenEnName();
+        return getSpokenDevaName(lang);
+      }
+
+      function getActiveList() {
+        return (CURRICULUM[currentLang] && CURRICULUM[currentLang].items[currentTab]) || [];
+      }
+
+      function getActiveItem() {
+        const list = getActiveList();
+        return list[currentIndex] || list[0] || null;
+      }
+
+      function isNumberTab() {
+        return currentTab === '123' || currentTab === 'num';
+      }
+
+      function isItemLocked(idx) {
+        if (isProUnlocked) return false;
+        return idx >= APP_CONFIG.FREE_LIMIT;
+      }
+
+      function updateProUI() {
+        const badge = document.getElementById('welcomeTrialBadge');
+        const utilGrid = document.getElementById('welcomeUtilGrid');
+        const unlockBtn = document.getElementById('welcomeUnlockBtn');
+        const priceLbl = document.getElementById('unlockPriceLabel');
+        const gumroadLink = document.getElementById('gumroadCtaLink');
+        const pdfFullLbl = document.getElementById('pdfFullBtnLabel');
+        const pdfFullBtn = document.getElementById('pdfScopeFullBtn');
+
+        if (priceLbl) priceLbl.textContent = APP_CONFIG.PRICE_LABEL;
+        if (gumroadLink) {
+          gumroadLink.href = APP_CONFIG.GUMROAD_URL;
+          gumroadLink.textContent = '🛒 Get Full Kit (' + APP_CONFIG.PRICE_LABEL + ') on Gumroad';
+        }
+        if (badge) {
+          if (isProUnlocked) {
+            badge.textContent = '⭐ Full Kit Unlocked (Lifetime Access)';
+            badge.classList.add('pro-unlocked');
+          } else {
+            badge.textContent = '🎁 Free Trial (First ' + APP_CONFIG.FREE_LIMIT + ' Free)';
+            badge.classList.remove('pro-unlocked');
+          }
+        }
+        if (unlockBtn) {
+          unlockBtn.textContent = '🔓 Unlock Full Kit (' + APP_CONFIG.PRICE_LABEL + ')';
+          unlockBtn.classList.toggle('hidden', isProUnlocked);
+        }
+        if (utilGrid) utilGrid.classList.toggle('single-col', isProUnlocked);
+        if (pdfFullLbl) pdfFullLbl.textContent = isProUnlocked ? '⭐ Full Workbook' : '🔒 Full Workbook';
+        if (pdfFullBtn) pdfFullBtn.classList.toggle('locked-scope', !isProUnlocked);
+      }
+
+      // =======================================================================
+      // 7. CANVAS & TRACING STATE DECLARATIONS
+      // =======================================================================
+      const wrap = document.getElementById('notebookWrap');
+      const canvas = document.getElementById('notebookCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+
+      let canvasW = 320;
+      let canvasH = 320;
+      let dpr = 1;
+      let pixelStrokes = [];
+      let activeStrokeIdx = 0;
+      let isLetterComplete = false;
+      let isDrawing = false;
+      let activePointerId = null;
+      let demoAnimating = false;
+      let demoDotPos = null;
+      let demoFrameId = null;
+
+      // =======================================================================
+      // 8. WEB AUDIO (SOFT XYLOPHONE MUSIC + SFX) & TUNED INDIAN TTS
+      // =======================================================================
+      let audioCtx = null;
+      let musicTimer = null;
+      let musicStep = 0;
+      let lastSparkleAt = 0;
+      let isSpeaking = false;
+      let speechTimer = null;
+      let speechDuckFallback = null;
+      let cachedVoices = [];
+
+      const MELODY = [
+        523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 0,
+        523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 0
+      ];
+
+      function ensureAudioCtx() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+        return audioCtx;
+      }
+
+      function playNote(freq, dur, vol, type, delay) {
+        try {
+          const ac = ensureAudioCtx();
+          if (!ac || !freq) return;
+          const t0 = ac.currentTime + (delay || 0);
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(vol || 0.04, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.25));
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t0);
+          osc.stop(t0 + (dur || 0.25) + 0.03);
+        } catch (e) {}
+      }
+
+      function startMusic() {
+        stopMusic();
+        if (!musicOn) return;
+        musicTimer = setInterval(function () {
+          if (!musicOn) return;
+          const f = MELODY[musicStep % MELODY.length];
+          if (f > 0) {
+            const vol = isSpeaking ? 0.006 : 0.022;
+            playNote(f, 0.42, vol, 'sine', 0);
+          }
+          musicStep++;
+        }, 560);
+      }
+
+      function stopMusic() {
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      function toggleMusic() {
+        musicOn = !musicOn;
+        const icon = document.getElementById('musicIcon');
+        const btn = document.getElementById('musicBtn');
+        if (icon) icon.textContent = musicOn ? '🎵' : '🔇';
+        if (btn) {
+          btn.classList.toggle('btn-music-on', musicOn);
+          btn.classList.toggle('btn-music-off', !musicOn);
+        }
+        if (musicOn) startMusic(); else stopMusic();
+      }
+
+      function playSparkle() {
+        const now = Date.now();
+        if (now - lastSparkleAt < 140) return;
+        lastSparkleAt = now;
+        const pool = [659.25, 783.99, 880.0, 1046.5];
+        playNote(pool[Math.floor(Math.random() * pool.length)], 0.12, 0.04, 'triangle', 0);
+      }
+
+      function playStrokePop() {
+        playNote(659.25, 0.14, 0.09, 'triangle', 0);
+        playNote(880.0, 0.22, 0.09, 'triangle', 0.08);
+      }
+
+      function playFanfare() {
+        playNote(523.25, 0.16, 0.11, 'triangle', 0);
+        playNote(659.25, 0.16, 0.11, 'triangle', 0.11);
+        playNote(783.99, 0.16, 0.11, 'triangle', 0.22);
+        playNote(1046.5, 0.48, 0.13, 'triangle', 0.34);
+      }
+
+      function loadVoices() {
+        try {
+          if ('speechSynthesis' in window) {
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+          }
+        } catch (e) {}
+      }
+
+      // =======================================================================
+      // 15. UNLOCK FULL KIT MODAL & MAGIC AUTO-UNLOCK LINK
+      // =======================================================================
+      function openUnlockModal() {
+        const backdrop = document.getElementById('unlockModalBackdrop');
+        const err = document.getElementById('unlockErrorMsg');
+        const inp = document.getElementById('unlockCodeInput');
+        if (err) err.classList.add('hidden');
+        if (inp) inp.value = '';
+        updateProUI();
+        if (backdrop) backdrop.classList.remove('hidden');
+        if (window.trackEvent) window.trackEvent('unlock_modal_open', { lang: currentLang, tab: currentTab });
+      }
+
+      async function tryUnlockCode() {
+        const inp = document.getElementById('unlockCodeInput');
+        const err = document.getElementById('unlockErrorMsg');
+        const backdrop = document.getElementById('unlockModalBackdrop');
+        if (!inp) return;
+        const ok = await verifyUnlockCode(inp.value);
+        if (ok) {
+          isProUnlocked = true;
+          saveProgress();
+          updateProUI();
+          if (backdrop) backdrop.classList.add('hidden');
+          playFanfare();
+          launchConfetti();
+          if (window.trackEvent) window.trackEvent('unlock_success', { method: 'manual_code' });
+          showToast('🎉 Full Kit Unlocked! All 200+ letters, numbers & Printable PDFs are ready.');
+        } else {
+          if (err) err.classList.remove('hidden');
+        }
+      }
+
+      async function checkMagicAutoUnlock() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const candidate = params.get('unlock') || params.get('code');
+          if (!candidate) return;
+          const ok = await verifyUnlockCode(candidate);
+          if (ok) {
+            isProUnlocked = true;
+            saveProgress();
+            updateProUI();
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            playFanfare();
+            launchConfetti();
+            if (window.trackEvent) window.trackEvent('unlock_success', { method: 'magic_link' });
+            showToast('🎉 Full Kit Unlocked! All 200+ letters, numbers & Printable PDFs are ready.');
+          }
+        } catch (e) {}
+      }
+      try {
+        if ('speechSynthesis' in window) {
+          loadVoices();
+          window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+      } catch (e) {}
+
+      function pickVoiceForLang(lang) {
+        if (!cachedVoices.length) loadVoices();
+        if (lang === 'mr') {
+          return (
+            cachedVoices.find(function (v) { return /^mr(-IN)?/i.test(v.lang); }) ||
+            cachedVoices.find(function (v) { return /^hi(-IN)?/i.test(v.lang); }) ||
+            cachedVoices[0]
+          );
+        }
+        if (lang === 'hi') {
+          return (
+            cachedVoices.find(function (v) { return /^hi(-IN)?/i.test(v.lang); }) ||
+            cachedVoices[0]
+          );
+        }
+        return (
+          cachedVoices.find(function (v) { return /en-IN/i.test(v.lang); }) ||
+          cachedVoices.find(function (v) { return /en-(US|GB)/i.test(v.lang); }) ||
+          cachedVoices.find(function (v) { return /^en/i.test(v.lang); }) ||
+          cachedVoices[0]
+        );
+      }
+
+      function speak(text, lang) {
+        try {
+          if (!('speechSynthesis' in window) || !text) return;
+          const targetLang = lang || currentLang;
+          clearTimeout(speechTimer);
+          clearTimeout(speechDuckFallback);
+          window.speechSynthesis.cancel();
+          isSpeaking = false;
+
+          // 80ms debounce after cancel() prevents Android Chrome TTS wobble/glitches
+          speechTimer = setTimeout(function () {
+            try {
+              const u = new SpeechSynthesisUtterance(text);
+              const v = pickVoiceForLang(targetLang);
+              if (v) u.voice = v;
+              u.lang = targetLang === 'mr' ? 'mr-IN' : targetLang === 'hi' ? 'hi-IN' : 'en-IN';
+              // Strictly 1.0 pitch prevents Android DSP pitch-shifting warble
+              u.pitch = 1.0;
+              u.rate = targetLang === 'en' ? 0.95 : 0.92;
+
+              // Prevent garbage collection mid-speech
+              window.__activeUtterance = u;
+
+              isSpeaking = true;
+              const restoreMusic = function () {
+                isSpeaking = false;
+                clearTimeout(speechDuckFallback);
+              };
+              u.onend = restoreMusic;
+              u.onerror = restoreMusic;
+              speechDuckFallback = setTimeout(restoreMusic, 6500);
+
+              window.speechSynthesis.speak(u);
+            } catch (err) {
+              isSpeaking = false;
+            }
+          }, 80);
+        } catch (e) {
+          isSpeaking = false;
+        }
+      }
+
+      function speakCurrentPrompt() {
+        const item = getActiveItem();
+        if (!item) return;
+        speak(item.promptSpeech, currentLang);
+      }
+
+      function speakPraise(item) {
+        const idx = praiseCounter++ % 3;
+        let msg = '';
+        if (currentLang === 'en') {
+          const nm = getSpokenEnName();
+          const lines = [
+            'Shabash ' + nm + '! You wrote ' + item.spokenLabel + '!',
+            'Very good ' + nm + '! Awesome ' + item.spokenLabel + '!',
+            'Well done ' + nm + '! ' + (item.extraPhrase || item.spokenLabel) + '!'
+          ];
+          msg = lines[idx];
+        } else if (currentLang === 'hi') {
+          const nm = getSpokenDevaName('hi');
+          const lines = [
+            'शाबाश ' + nm + '! बहुत बढ़िया ' + item.spokenLabel + ' लिखा!',
+            'वाह ' + nm + '! ' + (item.extraPhrase || item.spokenLabel) + '!',
+            'बहुत अच्छे ' + nm + '! शाबाश!'
+          ];
+          msg = lines[idx];
+        } else {
+          const nm = getSpokenDevaName('mr');
+          const lines = [
+            'शाब्बास ' + nm + '! खूप छान ' + item.spokenLabel + ' लिहिला!',
+            'वाह ' + nm + '! ' + (item.extraPhrase || item.spokenLabel) + '!',
+            'खूप छान ' + nm + '! शाब्बास!'
+          ];
+          msg = lines[idx];
+        }
+        speak(msg, currentLang);
+      }
+
+      // =======================================================================
+      // 9. GEOMETRY, RESAMPLING & NOTEBOOK STROKE BUILDER
+      // =======================================================================
+      function resamplePolyline(points, spacing) {
+        if (!points || points.length <= 1) return points ? points.slice() : [];
+        const out = [points[0]];
+        let carry = 0;
+        for (let i = 1; i < points.length; i++) {
+          let p0 = points[i - 1], p1 = points[i];
+          let dx = p1.x - p0.x, dy = p1.y - p0.y;
+          let segLen = Math.hypot(dx, dy);
+          if (segLen < 0.001) continue;
+          while (carry + segLen >= spacing) {
+            const t = (spacing - carry) / segLen;
+            const nx = p0.x + dx * t;
+            const ny = p0.y + dy * t;
+            out.push({ x: nx, y: ny });
+            p0 = { x: nx, y: ny };
+            dx = p1.x - p0.x;
+            dy = p1.y - p0.y;
+            segLen = Math.hypot(dx, dy);
+            carry = 0;
+          }
+          carry += segLen;
+        }
+        const last = points[points.length - 1];
+        const prev = out[out.length - 1];
+        if (Math.hypot(last.x - prev.x, last.y - prev.y) > spacing * 0.35) {
+          out.push(last);
+        }
+        return out;
+      }
+
+      function getRawStrokesForChar(ch, lang, tab) {
+        if (tab === 'ABC') return EN_CAP[ch] || EN_CAP.A;
+        if (tab === 'abc') return EN_SMALL[ch] || EN_SMALL.a;
+        if (tab === '123') return EN_DIGITS[ch] || EN_DIGITS['1'];
+        if (tab === 'num') return DEV_DIGITS[ch] || DEV_DIGITS['१'];
+        return DEV_STROKES[ch] || DEV_STROKES['अ'];
+      }
+
+      function getMathsBoxes(numChars, w, h) {
+        const padX = w * 0.08;
+        const padY = h * 0.10;
+        const availW = w - padX * 2;
+        const availH = h - padY * 2;
+        if (numChars === 1) {
+          const s = Math.min(availW * 0.78, availH * 0.88);
+          return [{ x: (w - s) / 2, y: (h - s) / 2, size: s }];
+        }
+        const gap = Math.min(18, w * 0.03);
+        const s = Math.min((availW - gap) / 2, availH * 0.84);
+        const totalW = s * 2 + gap;
+        const sx = (w - totalW) / 2;
+        const sy = (h - s) / 2;
+        return [
+          { x: sx, y: sy, size: s },
+          { x: sx + s + gap, y: sy, size: s }
+        ];
+      }
+
+      function buildPixelStrokes() {
+        const item = getActiveItem();
+        if (!item) { pixelStrokes = []; return; }
+        const built = [];
+        const spacing = Math.max(10, Math.min(canvasW, canvasH) * 0.036);
+
+        if (isNumberTab()) {
+          const chars = Array.from(item.char);
+          const boxes = getMathsBoxes(chars.length, canvasW, canvasH);
+          chars.forEach(function (ch, idx) {
+            const box = boxes[idx];
+            const rawList = getRawStrokesForChar(ch, currentLang, currentTab);
+            rawList.forEach(function (d) {
+              const parsed = parsePathString(d);
+              const pxPts = parsed.points.map(function (p) {
+                return { x: box.x + (p.x / 100) * box.size, y: box.y + (p.y / 100) * box.size };
+              });
+              const dots = parsed.isDot ? pxPts : resamplePolyline(pxPts, spacing);
+              built.push({
+                isDot: parsed.isDot,
+                points: pxPts,
+                dots: dots,
+                hitFlags: new Array(dots.length).fill(false),
+                completed: false,
+                color: currentColor
+              });
+            });
+          });
+        } else {
+          // 4-line English or 2-line Hindi/Marathi notebook coordinate mapping
+          const s = Math.min(canvasW * 0.84, canvasH * 0.86);
+          const ox = (canvasW - s) / 2;
+          const oy = (canvasH - s) / 2;
+          const rawList = getRawStrokesForChar(item.char, currentLang, currentTab);
+          rawList.forEach(function (d) {
+            const parsed = parsePathString(d);
+            const pxPts = parsed.points.map(function (p) {
+              return { x: ox + (p.x / 100) * s, y: oy + (p.y / 100) * s };
+            });
+            const dots = parsed.isDot ? pxPts : resamplePolyline(pxPts, spacing);
+            built.push({
+              isDot: parsed.isDot,
+              points: pxPts,
+              dots: dots,
+              hitFlags: new Array(dots.length).fill(false),
+              completed: false,
+              color: currentColor
+            });
+          });
+        }
+
+        pixelStrokes = built;
+        activeStrokeIdx = 0;
+        isLetterComplete = false;
+        updateStrokeStatus();
+      }
+
+      // =======================================================================
+      // 10. CANVAS RENDERING (NOTEBOOK RULINGS, DOTS, BADGES, COMPLETED STROKES)
+      // =======================================================================
+      function drawNotebookRulings() {
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        ctx.fillStyle = '#fffdf7';
+        ctx.fillRect(0, 0, canvasW, canvasH);
+
+        if (isNumberTab()) {
+          // Maths Square-Box Notebook Background Grid
+          const gridStep = Math.max(28, Math.min(canvasW, canvasH) / 9);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let x = gridStep; x < canvasW; x += gridStep) {
+            ctx.moveTo(x, 0); ctx.lineTo(x, canvasH);
+          }
+          for (let y = gridStep; y < canvasH; y += gridStep) {
+            ctx.moveTo(0, y); ctx.lineTo(canvasW, y);
+          }
+          ctx.stroke();
+
+          // Highlighted Digit Square Boxes
+          const item = getActiveItem();
+          const chars = Array.from(item ? item.char : '1');
+          const boxes = getMathsBoxes(chars.length, canvasW, canvasH);
+          boxes.forEach(function (box) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.strokeStyle = '#60a5fa';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(box.x, box.y, box.size, box.size, 14);
+            else ctx.rect(box.x, box.y, box.size, box.size);
+            ctx.fill();
+            ctx.stroke();
+          });
+          return;
+        }
+
+        const s = Math.min(canvasW * 0.84, canvasH * 0.86);
+        const oy = (canvasH - s) / 2;
+
+        if (currentLang === 'en') {
+          // Authentic 4-Line English School Notebook (Red, Blue, Blue, Red)
+          const lines = [
+            { y: oy + 0.10 * s, color: '#f87171', w: 2.2 }, // Top Red
+            { y: oy + 0.37 * s, color: '#60a5fa', w: 2.0 }, // Upper Blue
+            { y: oy + 0.64 * s, color: '#60a5fa', w: 2.0 }, // Baseline Blue
+            { y: oy + 0.91 * s, color: '#f87171', w: 2.2 }  // Bottom Red
+          ];
+          lines.forEach(function (ln) {
+            ctx.strokeStyle = ln.color;
+            ctx.lineWidth = ln.w;
+            ctx.beginPath();
+            ctx.moveTo(0, ln.y);
+            ctx.lineTo(canvasW, ln.y);
+            ctx.stroke();
+          });
+        } else {
+          // Authentic 2-Line Hindi / Marathi Devanagari School Notebook
+          const topY = oy + 0.28 * s;
+          const botY = oy + 0.76 * s;
+          ctx.strokeStyle = '#60a5fa';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, topY); ctx.lineTo(canvasW, topY);
+          ctx.moveTo(0, botY); ctx.lineTo(canvasW, botY);
+          ctx.stroke();
+
+          // Subtle dashed guide below for matras/ukars
+          ctx.save();
+          ctx.setLineDash([6, 6]);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, oy + 0.88 * s);
+          ctx.lineTo(canvasW, oy + 0.88 * s);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function drawSmoothPath(pts) {
+        if (!pts || pts.length === 0) return;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.stroke();
+      }
+
+      function renderCanvas() {
+        if (!ctx) return;
+        drawNotebookRulings();
+
+        const strokeWidth = Math.max(12, Math.min(canvasW, canvasH) * 0.044);
+        const dotRadius = Math.max(4.2, Math.min(canvasW, canvasH) * 0.0155);
+
+        // 1. Optional 'Light' mode ultra-light solid reference stroke beneath dots
+        if (guideStyle === 'light') {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+          ctx.lineWidth = strokeWidth * 1.1;
+          pixelStrokes.forEach(function (st) {
+            if (st.isDot) {
+              ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+              ctx.beginPath();
+              ctx.arc(st.points[0].x, st.points[0].y, strokeWidth * 0.55, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              drawSmoothPath(st.points);
+            }
+          });
+          ctx.restore();
+        }
+
+        // 2. Draw all strokes (completed, active, upcoming)
+        pixelStrokes.forEach(function (st, idx) {
+          if (st.completed) {
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (st.color === 'rainbow') {
+              const grad = ctx.createLinearGradient(0, 0, canvasW, canvasH);
+              grad.addColorStop(0, '#ef4444');
+              grad.addColorStop(0.25, '#f59e0b');
+              grad.addColorStop(0.5, '#16a34a');
+              grad.addColorStop(0.75, '#2563eb');
+              grad.addColorStop(1, '#9333ea');
+              ctx.strokeStyle = grad;
+              ctx.fillStyle = grad;
+            } else {
+              ctx.strokeStyle = st.color;
+              ctx.fillStyle = st.color;
+            }
+            ctx.lineWidth = strokeWidth;
+            if (st.isDot) {
+              ctx.beginPath();
+              ctx.arc(st.points[0].x, st.points[0].y, strokeWidth * 0.55, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              drawSmoothPath(st.points);
+            }
+            ctx.restore();
+            return;
+          }
+
+          const isActive = idx === activeStrokeIdx && !isLetterComplete;
+
+          // Draw dotted guide points
+          st.dots.forEach(function (pt, dIdx) {
+            const isHit = st.hitFlags[dIdx];
+            ctx.beginPath();
+            if (isHit) {
+              ctx.fillStyle = st.color === 'rainbow' ? ('hsl(' + ((dIdx * 18 + rainbowHue) % 360) + ', 90%, 52%)') : currentColor;
+              ctx.arc(pt.x, pt.y, strokeWidth * 0.48, 0, Math.PI * 2);
+            } else {
+              ctx.fillStyle = isActive ? '#0284c7' : '#94a3b8';
+              ctx.arc(pt.x, pt.y, isActive ? dotRadius * 1.12 : dotRadius * 0.92, 0, Math.PI * 2);
+            }
+            ctx.fill();
+          });
+
+          // Draw connected traced progress along active stroke
+          if (isActive && !st.isDot) {
+            let maxHit = -1;
+            for (let k = 0; k < st.hitFlags.length; k++) {
+              if (st.hitFlags[k]) maxHit = k;
+            }
+            if (maxHit >= 1) {
+              ctx.save();
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.lineWidth = strokeWidth;
+              ctx.strokeStyle = currentColor === 'rainbow' ? ('hsl(' + (rainbowHue % 360) + ', 90%, 52%)') : currentColor;
+              ctx.beginPath();
+              ctx.moveTo(st.dots[0].x, st.dots[0].y);
+              for (let k = 1; k <= maxHit; k++) {
+                ctx.lineTo(st.dots[k].x, st.dots[k].y);
+              }
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // Subtle directional arrow near 35% of active stroke
+            if (st.dots.length >= 4) {
+              const midIdx = Math.min(st.dots.length - 2, Math.max(1, Math.floor(st.dots.length * 0.35)));
+              const pA = st.dots[midIdx];
+              const pB = st.dots[midIdx + 1];
+              const ang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
+              ctx.save();
+              ctx.translate(pA.x, pA.y);
+              ctx.rotate(ang);
+              ctx.strokeStyle = '#0284c7';
+              ctx.lineWidth = 2.6;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.beginPath();
+              ctx.moveTo(-6, -5);
+              ctx.lineTo(2, 0);
+              ctx.lineTo(-6, 5);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        });
+
+        // 3. Draw numbered green start badge on the active stroke
+        if (!isLetterComplete && pixelStrokes[activeStrokeIdx]) {
+          const st = pixelStrokes[activeStrokeIdx];
+          const startPt = st.dots[0];
+          const badgeR = Math.max(14, Math.min(canvasW, canvasH) * 0.044);
+
+          // Soft halo
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
+          ctx.arc(startPt.x, startPt.y, badgeR * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Green circle
+          ctx.beginPath();
+          ctx.fillStyle = '#22c55e';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.arc(startPt.x, startPt.y, badgeR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Stroke number
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 ' + Math.round(badgeR * 1.05) + 'px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(activeStrokeIdx + 1), startPt.x, startPt.y + 1);
+        }
+
+        // 4. Draw animated Demo pointer if active
+        if (demoAnimating && demoDotPos) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(236, 72, 153, 0.28)';
+          ctx.arc(demoDotPos.x, demoDotPos.y, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.fillStyle = '#ec4899';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.arc(demoDotPos.x, demoDotPos.y, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // =======================================================================
+      // 11. TODDLER-FRIENDLY POINTER TRACING ENGINE (AGES 2-4)
+      // =======================================================================
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function processTracePoint(pt) {
+        if (isLetterComplete || !pixelStrokes[activeStrokeIdx]) return;
+        const st = pixelStrokes[activeStrokeIdx];
+        // Generous hit radius for toddler fingers (ages 2-4)
+        const hitRadius = Math.max(36, Math.min(canvasW, canvasH) * 0.13);
+
+        let newlyHit = false;
+        let highestHit = -1;
+        for (let i = 0; i < st.hitFlags.length; i++) {
+          if (st.hitFlags[i]) highestHit = i;
+        }
+
+        if (st.isDot) {
+          const d = Math.hypot(pt.x - st.dots[0].x, pt.y - st.dots[0].y);
+          if (d <= hitRadius * 1.2) {
+            st.hitFlags[0] = true;
+            newlyHit = true;
+          }
+        } else {
+          // Allow forgiving forward progression along the active stroke
+          const maxReach = Math.min(st.dots.length - 1, Math.max(5, highestHit + 6));
+          for (let i = 0; i <= maxReach; i++) {
+            if (st.hitFlags[i]) continue;
+            const d = Math.hypot(pt.x - st.dots[i].x, pt.y - st.dots[i].y);
+            if (d <= hitRadius) {
+              // Fill small gaps behind the finger for smooth toddler feedback
+              for (let j = Math.max(0, highestHit + 1); j <= i; j++) {
+                st.hitFlags[j] = true;
+              }
+              highestHit = Math.max(highestHit, i);
+              newlyHit = true;
+            }
+          }
+        }
+
+        if (newlyHit) {
+          rainbowHue = (rainbowHue + 10) % 360;
+          playSparkle();
+
+          // Check if active stroke is complete (>= 80% dots hit or dot tapped)
+          let hitCount = 0;
+          for (let i = 0; i < st.hitFlags.length; i++) {
+            if (st.hitFlags[i]) hitCount++;
+          }
+          const ratio = st.dots.length ? (hitCount / st.dots.length) : 1;
+          if (st.isDot ? hitCount >= 1 : ratio >= 0.80) {
+            st.completed = true;
+            st.color = currentColor;
+            activeStrokeIdx++;
+            if (activeStrokeIdx >= pixelStrokes.length) {
+              handleLetterCompleted();
+            } else {
+              playStrokePop();
+              updateStrokeStatus();
+            }
+          }
+          renderCanvas();
+        }
+      }
+
+      function handleLetterCompleted() {
+        isLetterComplete = true;
+        isDrawing = false;
+        const item = getActiveItem();
+        if (item && !completedIds.has(item.id)) {
+          completedIds.add(item.id);
+          totalStars++;
+          saveProgress();
+        }
+        const starEl = document.getElementById('starCount');
+        if (starEl) starEl.textContent = String(totalStars);
+        updateStrokeStatus();
+        playFanfare();
+        launchConfetti();
+        if (item) speakPraise(item);
+
+        // Show non-blocking celebration banner
+        const banner = document.getElementById('celebrateBanner');
+        const cIcon = document.getElementById('celebIcon');
+        const cTitle = document.getElementById('celebTitle');
+        const cSub = document.getElementById('celebSub');
+        if (cIcon && item) cIcon.textContent = item.icon || '🌟';
+        if (cTitle) {
+          const nm = getDisplayName(currentLang);
+          cTitle.textContent = currentLang === 'en'
+            ? ('🌟 Shabash, ' + nm + '!')
+            : (currentLang === 'hi' ? ('🌟 शाबाश, ' + nm + '!') : ('🌟 शाब्बास, ' + nm + '!'));
+        }
+        if (cSub && item) {
+          cSub.textContent = currentLang === 'en'
+            ? ('You wrote ' + item.spokenLabel + '!')
+            : (item.title);
+        }
+        if (banner) banner.classList.remove('hidden');
+      }
+
+      function updateStrokeStatus() {
+        const el = document.getElementById('strokeStatus');
+        if (!el) return;
+        if (isLetterComplete) {
+          el.textContent = '✨ Completed!';
+          el.classList.add('done');
+        } else {
+          el.textContent = 'Stroke ' + (activeStrokeIdx + 1) + ' of ' + Math.max(1, pixelStrokes.length);
+          el.classList.remove('done');
+        }
+      }
+
+      // Demo Animation
+      function stopDemo() {
+        demoAnimating = false;
+        demoDotPos = null;
+        if (demoFrameId) {
+          cancelAnimationFrame(demoFrameId);
+          demoFrameId = null;
+        }
+      }
+
+      function playDemoAnimation() {
+        stopDemo();
+        if (!pixelStrokes.length) return;
+        demoAnimating = true;
+        let sIdx = 0;
+        let pIdx = 0;
+        let lastTime = 0;
+
+        function step(ts) {
+          if (!demoAnimating) return;
+          if (!lastTime) lastTime = ts;
+          if (ts - lastTime >= 35) {
+            lastTime = ts;
+            const st = pixelStrokes[sIdx];
+            if (!st) {
+              stopDemo();
+              renderCanvas();
+              return;
+            }
+            demoDotPos = st.dots[pIdx] || st.dots[0];
+            renderCanvas();
+            pIdx++;
+            if (pIdx >= st.dots.length) {
+              pIdx = 0;
+              sIdx++;
+            }
+          }
+          demoFrameId = requestAnimationFrame(step);
+        }
+        demoFrameId = requestAnimationFrame(step);
+      }
+
+      // =======================================================================
+      // 12. CONFETTI CELEBRATION ENGINE
+      // =======================================================================
+      let confettiParts = [];
+      let confettiRaf = null;
+
+      function launchConfetti() {
+        if (!confettiCanvas || !confettiCtx) return;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#a855f7'];
+        confettiParts = [];
+        for (let i = 0; i < 65; i++) {
+          confettiParts.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 4,
+            vy: 3 + Math.random() * 4.5,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.2
+          });
+        }
+        if (confettiRaf) cancelAnimationFrame(confettiRaf);
+        function tick() {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          let alive = false;
+          confettiParts.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y < confettiCanvas.height + 20) alive = true;
+            confettiCtx.save();
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            confettiCtx.restore();
+          });
+          if (alive) confettiRaf = requestAnimationFrame(tick);
+          else confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+        confettiRaf = requestAnimationFrame(tick);
+      }
+
+      // =======================================================================
+      // 13. UI RENDERING: LANGUAGE, TABS, ITEMS, GRID PICKER
+      // =======================================================================
+      function updateHeaderName() {
+        const el = document.getElementById('headerChildName');
+        if (el) el.textContent = getDisplayName(currentLang);
+      }
+
+      function renderTabs() {
+        const bar = document.getElementById('tabBar');
+        if (!bar) return;
+        bar.innerHTML = '';
+        const tabs = CURRICULUM[currentLang].tabs;
+        tabs.forEach(function (t) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-3d tab-btn ' + t.cls + (t.key === currentTab ? ' pill-active' : ' pill-dim');
+          btn.textContent = t.label;
+          btn.addEventListener('click', function () {
+            ensureAudioCtx();
+            currentTab = t.key;
+            currentIndex = 0;
+            renderTabs();
+            loadCurrentItem(true);
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function updateLangButtons() {
+        ['en', 'hi', 'mr'].forEach(function (l) {
+          const b1 = document.getElementById('lang-' + l);
+          const b2 = document.getElementById('wlang-' + l);
+          if (b1) {
+            b1.classList.toggle('pill-active', l === currentLang);
+            b1.classList.toggle('pill-dim', l !== currentLang);
+          }
+          if (b2) {
+            b2.classList.toggle('pill-active', l === currentLang);
+            b2.classList.toggle('pill-dim', l !== currentLang);
+          }
+        });
+      }
+
+      function setLanguage(lang, shouldSpeak) {
+        currentLang = lang;
+        currentTab = CURRICULUM[lang].tabs[0].key;
+        currentIndex = 0;
+        updateLangButtons();
+        updateHeaderName();
+        renderTabs();
+        loadCurrentItem(!!shouldSpeak);
+      }
+
+      function loadCurrentItem(shouldSpeak) {
+        stopDemo();
+        const banner = document.getElementById('celebrateBanner');
+        if (banner) banner.classList.add('hidden');
+
+        const item = getActiveItem();
+        if (!item) return;
+
+        const iconEl = document.getElementById('itemIcon');
+        const titleEl = document.getElementById('itemTitle');
+        const countEl = document.getElementById('countStrip');
+
+        if (iconEl) iconEl.textContent = item.icon || '✏️';
+        if (titleEl) titleEl.textContent = item.title;
+
+        if (countEl) {
+          if (isNumberTab() && item.num) {
+            countEl.textContent = item.icon.repeat(Math.min(20, item.num));
+            countEl.classList.remove('hidden');
+          } else {
+            countEl.classList.add('hidden');
+          }
+        }
+
+        resizeCanvas();
+        if (shouldSpeak) speakCurrentPrompt();
+      }
+
+      function openPickerModal() {
+        const modal = document.getElementById('pickerModal');
+        const title = document.getElementById('pickerTitle');
+        const body = document.getElementById('pickerBody');
+        if (!modal || !body) return;
+
+        const list = getActiveList();
+        const tabObj = CURRICULUM[currentLang].tabs.find(function (t) { return t.key === currentTab; });
+        if (title) title.textContent = CURRICULUM[currentLang].name + ' • ' + (tabObj ? tabObj.label : currentTab);
+
+        body.innerHTML = '';
+
+        // Group by Varga if items have varga labels (Hindi & Marathi Vyanjan)
+        const hasVarga = list.some(function (it) { return !!it.varga; });
+        if (hasVarga) {
+          const groups = [];
+          const map = {};
+          list.forEach(function (it, idx) {
+            const g = it.varga || 'अन्य';
+            if (!map[g]) {
+              map[g] = [];
+              groups.push({ label: g, items: map[g] });
+            }
+            map[g].push({ item: it, idx: idx });
+          });
+
+          groups.forEach(function (grp) {
+            const box = document.createElement('div');
+            box.className = 'varga-group';
+            const lbl = document.createElement('div');
+            lbl.className = 'varga-label';
+            lbl.textContent = grp.label;
+            box.appendChild(lbl);
+
+            const grid = document.createElement('div');
+            grid.className = 'picker-grid';
+            grp.items.forEach(function (entry) {
+              grid.appendChild(createPickerButton(entry.item, entry.idx));
+            });
+            box.appendChild(grid);
+            body.appendChild(box);
+          });
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'picker-grid';
+          list.forEach(function (it, idx) {
+            grid.appendChild(createPickerButton(it, idx));
+          });
+          body.appendChild(grid);
+        }
+
+        modal.classList.remove('hidden');
+      }
+
+      function createPickerButton(it, idx) {
+        const locked = isItemLocked(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-3d picker-item';
+        if (idx === currentIndex) btn.classList.add('is-current');
+        else if (locked) btn.classList.add('is-locked');
+        else if (completedIds.has(it.id)) btn.classList.add('is-done');
+
+        btn.innerHTML = '<span>' + it.char + '</span>' + (it.hint ? '<span class="picker-sub">' + it.hint + '</span>' : '');
+        if (locked) {
+          btn.innerHTML += '<span class="picker-lock">🔒</span>';
+        } else if (completedIds.has(it.id)) {
+          btn.innerHTML += '<span class="picker-star">⭐</span>';
+        }
+
+        btn.addEventListener('click', function () {
+          const modal = document.getElementById('pickerModal');
+          if (modal) modal.classList.add('hidden');
+          if (locked) {
+            openUnlockModal();
+            return;
+          }
+          currentIndex = idx;
+          loadCurrentItem(true);
+        });
+        return btn;
+      }
+
+      // =======================================================================
+      // 14. CONTACT INFO MODAL (WELCOME SCREEN ONLY)
+      // =======================================================================
+      const CONTACT_INFO = {
+        name: 'Sagar Deve',
+        phoneDisplay: '+91 9850539500',
+        phoneRaw: '919850539500',
+        email: 'sagardeve@gmail.com'
+      };
+      let selectedProjectChip = 'Kids Educational Game';
+
+      function openContactModal() {
+        const backdrop = document.getElementById('contactModalBackdrop');
+        const mount = document.getElementById('contactModalMount');
+        if (!backdrop || !mount) return;
+
+        const chips = ['Kids Educational Game', 'School White-Label App', 'Business Website', 'Custom Web App'];
+        const chipsHtml = chips.map(function (c) {
+          return '<button type="button" class="chip-btn' + (c === selectedProjectChip ? ' selected' : '') + '" data-chip="' + c + '">' + c + '</button>';
+        }).join('');
+
+        mount.innerHTML = `
+          <div class="contact-card">
+            <div class="card-hero">
+              <div class="hero-circle hero-c1"></div>
+              <div class="hero-circle hero-c2"></div>
+              <button type="button" id="contactCloseBtn" class="modal-close-btn" aria-label="Close">✕</button>
+              <div class="avatar-badge">SD</div>
+              <h2 class="hero-name">${CONTACT_INFO.name}</h2>
+              <p class="hero-role">Kids Educational App &amp; Web Developer</p>
+            </div>
+            <div class="card-body">
+              <div class="pitch-box">
+                Want a custom kids learning game, school-branded writing app, or modern website? Let's connect!
+              </div>
+              <div>
+                <p class="section-heading">Select Project Interest</p>
+                <div class="chips-wrap" id="contactChipsWrap">${chipsHtml}</div>
+              </div>
+              <div class="details-card">
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <div class="detail-icon">📞</div>
+                    <div class="detail-meta">
+                      <div class="detail-label">Phone / WhatsApp</div>
+                      <div class="detail-value">${CONTACT_INFO.phoneDisplay}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-btn" id="copyPhoneBtn">Copy</button>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-left">
+                    <div class="detail-icon">✉️</div>
+                    <div class="detail-meta">
+                      <div class="detail-label">Email</div>
+                      <div class="detail-value">${CONTACT_INFO.email}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+                </div>
+              </div>
+              <div class="actions-grid">
+                <a id="waActionLink" href="#" target="_blank" rel="noopener noreferrer" class="action-btn btn-whatsapp">💬 Message on WhatsApp</a>
+                <div class="actions-subrow">
+                  <a href="tel:+${CONTACT_INFO.phoneRaw}" class="action-btn btn-call">📞 Call Now</a>
+                  <a id="mailActionLink" href="#" class="action-btn btn-email">✉️ Send Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        function syncContactLinks() {
+          const msg = 'Hi Sagar Deve, I am interested in: ' + selectedProjectChip + ' (from Kids Writing Notebook).';
+          const wa = document.getElementById('waActionLink');
+          const ml = document.getElementById('mailActionLink');
+          if (wa) wa.href = 'https://wa.me/' + CONTACT_INFO.phoneRaw + '?text=' + encodeURIComponent(msg);
+          if (ml) ml.href = 'mailto:' + CONTACT_INFO.email + '?subject=' + encodeURIComponent(selectedProjectChip + ' Inquiry') + '&body=' + encodeURIComponent(msg);
+        }
+        syncContactLinks();
+
+        const closeBtn = document.getElementById('contactCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', function () { backdrop.classList.add('hidden'); });
+
+        const cpPhone = document.getElementById('copyPhoneBtn');
+        if (cpPhone) cpPhone.addEventListener('click', function () { copyToClipboard(CONTACT_INFO.phoneDisplay, 'Phone'); });
+
+        const cpEmail = document.getElementById('copyEmailBtn');
+        if (cpEmail) cpEmail.addEventListener('click', function () { copyToClipboard(CONTACT_INFO.email, 'Email'); });
+
+        mount.querySelectorAll('.chip-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedProjectChip = btn.getAttribute('data-chip') || selectedProjectChip;
+            mount.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            syncContactLinks();
+          });
+        });
+
+        backdrop.classList.remove('hidden');
+      }
+
+      // =======================================================================
+      // 16. PRINTABLE A4 DOTTED PDF WORKBOOK GENERATOR
+      // =======================================================================
+      let pdfLang = 'en';
+      let pdfCat = 'ABC';
+      let pdfScope = 'free'; // 'free' | 'full'
+
+      function renderPdfCatButtons() {
+        const grid = document.getElementById('pdfCatGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        const tabs = CURRICULUM[pdfLang].tabs;
+        if (!tabs.some(function (t) { return t.key === pdfCat; })) {
+          pdfCat = tabs[0].key;
+        }
+        tabs.forEach(function (t) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pdf-choice-btn' + (t.key === pdfCat ? ' active' : '');
+          btn.textContent = t.label;
+          btn.addEventListener('click', function () {
+            pdfCat = t.key;
+            renderPdfCatButtons();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function openPdfModal() {
+        pdfLang = currentLang;
+        pdfCat = currentTab;
+        pdfScope = isProUnlocked ? 'full' : 'free';
+        document.querySelectorAll('#pdfLangGrid .pdf-choice-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-pdf-lang') === pdfLang);
+        });
+        renderPdfCatButtons();
+        updatePdfScopeButtons();
+        updateProUI();
+        const modal = document.getElementById('pdfModalBackdrop');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function updatePdfScopeButtons() {
+        const fBtn = document.getElementById('pdfScopeFreeBtn');
+        const allBtn = document.getElementById('pdfScopeFullBtn');
+        if (fBtn) fBtn.classList.toggle('active', pdfScope === 'free');
+        if (allBtn) allBtn.classList.toggle('active', pdfScope === 'full');
+      }
+
+      function buildCellSvg(ch, lang, tab, isRef) {
+        const isNum = tab === '123' || tab === 'num';
+        let rulings = '';
+        if (isNum) {
+          rulings = '<rect x="6" y="6" width="88" height="88" rx="6" fill="none" stroke="#93c5fd" stroke-width="1.2"/>';
+        } else if (lang === 'en') {
+          rulings =
+            '<line x1="0" y1="10" x2="100" y2="10" stroke="#fca5a5" stroke-width="1.1"/>' +
+            '<line x1="0" y1="37" x2="100" y2="37" stroke="#93c5fd" stroke-width="1"/>' +
+            '<line x1="0" y1="64" x2="100" y2="64" stroke="#93c5fd" stroke-width="1"/>' +
+            '<line x1="0" y1="91" x2="100" y2="91" stroke="#fca5a5" stroke-width="1.1"/>';
+        } else {
+          rulings =
+            '<line x1="0" y1="28" x2="100" y2="28" stroke="#93c5fd" stroke-width="1.1"/>' +
+            '<line x1="0" y1="76" x2="100" y2="76" stroke="#93c5fd" stroke-width="1.1"/>';
+        }
+
+        let strokesSvg = '';
+        const strokeColor = isRef ? '#1e293b' : '#64748b';
+        const dashAttr = isRef ? '' : ' stroke-dasharray="1.5 5.5"';
+
+        if (isNum && Array.from(ch).length === 2) {
+          const digits = Array.from(ch);
+          digits.forEach(function (dg, di) {
+            const rawList = getRawStrokesForChar(dg, lang, tab);
+            const tx = di === 0 ? 4 : 50;
+            rawList.forEach(function (d) {
+              const parsed = parsePathString(d);
+              if (parsed.isDot) {
+                strokesSvg += '<circle cx="' + (tx + parsed.points[0].x * 0.46) + '" cy="' + (12 + parsed.points[0].y * 0.76) + '" r="2.2" fill="' + strokeColor + '"/>';
+              } else {
+                const pathD = parsed.points.map(function (p, pi) {
+                  return (pi === 0 ? 'M ' : 'L ') + (tx + p.x * 0.46).toFixed(1) + ' ' + (12 + p.y * 0.76).toFixed(1);
+                }).join(' ');
+                strokesSvg += '<path d="' + pathD + '" fill="none" stroke="' + strokeColor + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>';
+              }
+            });
+          });
+        } else {
+          const rawList = getRawStrokesForChar(ch, lang, tab);
+          rawList.forEach(function (d) {
+            const parsed = parsePathString(d);
+            if (parsed.isDot) {
+              strokesSvg += '<circle cx="' + parsed.points[0].x + '" cy="' + parsed.points[0].y + '" r="2.8" fill="' + strokeColor + '"/>';
+            } else {
+              const pathD = parsed.points.map(function (p, pi) {
+                return (pi === 0 ? 'M ' : 'L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+              }).join(' ');
+              strokesSvg += '<path d="' + pathD + '" fill="none" stroke="' + strokeColor + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>';
+            }
+          });
+        }
+
+        return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + rulings + strokesSvg + '</svg>';
+      }
+
+      function generateAndPrintWorkbook() {
+        const container = document.getElementById('printWorkbookContainer');
+        if (!container) return;
+        const allItems = CURRICULUM[pdfLang].items[pdfCat] || [];
+        const itemsToPrint = (pdfScope === 'full' && isProUnlocked)
+          ? allItems
+          : allItems.slice(0, APP_CONFIG.FREE_LIMIT);
+
+        const tabObj = CURRICULUM[pdfLang].tabs.find(function (t) { return t.key === pdfCat; });
+        const catTitle = CURRICULUM[pdfLang].name + ' — ' + (tabObj ? tabObj.label : pdfCat);
+        const childLabel = getDisplayName(pdfLang);
+        const todayStr = new Date().toLocaleDateString();
+
+        const rowsPerPage = 5;
+        let html = '';
+        for (let p = 0; p < itemsToPrint.length; p += rowsPerPage) {
+          const slice = itemsToPrint.slice(p, p + rowsPerPage);
+          const pageNum = Math.floor(p / rowsPerPage) + 1;
+          const totalPages = Math.ceil(itemsToPrint.length / rowsPerPage);
+
+          let rowsHtml = '';
+          slice.forEach(function (it) {
+            let cellsHtml = '';
+            for (let c = 0; c < 6; c++) {
+              const isRef = c === 0;
+              cellsHtml += '<div class="print-cell' + (isRef ? ' is-ref' : '') + '">' + buildCellSvg(it.char, pdfLang, pdfCat, isRef) + '</div>';
+            }
+            rowsHtml +=
+              '<div class="print-row">' +
+                '<div class="print-row-head"><span>' + it.icon + ' ' + it.title + '</span><span>Trace carefully ✏️</span></div>' +
+                '<div class="print-cells">' + cellsHtml + '</div>' +
+              '</div>';
+          });
+
+          html +=
+            '<section class="print-page">' +
+              '<div class="print-header">' +
+                '<div class="print-title-block"><h1>Kids Writing Notebook</h1><p>' + catTitle + ' • Single-Line Dotted Practice Sheet</p></div>' +
+                '<div class="print-meta"><div>Name: ' + childLabel + '</div><div>Date: ' + todayStr + '</div></div>' +
+              '</div>' +
+              '<div class="print-rows">' + rowsHtml + '</div>' +
+              '<div class="print-footer"><span>Made by Sagar Deve • Kids Writing Notebook</span><span>Page ' + pageNum + ' of ' + totalPages + '</span></div>' +
+            '</section>';
+        }
+
+        container.innerHTML = html;
+        const pdfModal = document.getElementById('pdfModalBackdrop');
+        if (pdfModal) pdfModal.classList.add('hidden');
+        if (window.trackEvent) window.trackEvent('pdf_print', { lang: pdfLang, category: pdfCat, scope: pdfScope });
+        setTimeout(function () {
+          window.print();
+        }, 120);
+      }
+
+      // =======================================================================
+      // 17. CANVAS RESIZE & POINTER EVENT BINDINGS
+      // =======================================================================
+      function resizeCanvas() {
+        if (!wrap || !canvas || !ctx) return;
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = rect.width;
+        canvasH = rect.height;
+        canvas.width = Math.round(canvasW * dpr);
+        canvas.height = Math.round(canvasH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildPixelStrokes();
+        renderCanvas();
+      }
+
+      function bindCanvasEvents() {
+        if (!canvas) return;
+
+        canvas.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          ensureAudioCtx();
+          stopDemo();
+          isDrawing = true;
+          activePointerId = e.pointerId;
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+          processTracePoint(getCanvasPoint(e));
+        }, { passive: false });
+
+        canvas.addEventListener('pointermove', function (e) {
+          if (!isDrawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+          e.preventDefault();
+          processTracePoint(getCanvasPoint(e));
+        }, { passive: false });
+
+        function endDraw(e) {
+          if (activePointerId !== null && e.pointerId !== activePointerId) return;
+          isDrawing = false;
+          activePointerId = null;
+        }
+        canvas.addEventListener('pointerup', endDraw);
+        canvas.addEventListener('pointercancel', endDraw);
+      }
+
+      // =======================================================================
+      // 18. APP INITIALIZATION
+      // =======================================================================
+      function initApp() {
+        setupPwaIconAndManifest();
+
+        // Mount inline SVG App Icons
+        const wIcon = document.getElementById('welcomeAppIcon');
+        const mIcon = document.getElementById('miniAppIcon');
+        if (wIcon) wIcon.innerHTML = APP_ICON_SVG;
+        if (mIcon) mIcon.innerHTML = APP_ICON_SVG;
+
+        // Populate child name inputs
+        const nameInp = document.getElementById('childNameInput');
+        const devaInp = document.getElementById('childNameDevaInput');
+        if (nameInp) nameInp.value = childNameEn;
+        if (devaInp) devaInp.value = childNameDeva;
+
+        if (nameInp) {
+          nameInp.addEventListener('input', function () {
+            const val = nameInp.value.trim();
+            if (DEVA_REGEX.test(val)) {
+              childNameDeva = val;
+              childNameEn = devaToLatin(val);
+              if (devaInp) devaInp.value = childNameDeva;
+            } else {
+              childNameEn = val;
+              if (!devaManuallyEdited) {
+                childNameDeva = latinToDevanagari(val);
+                if (devaInp) devaInp.value = childNameDeva;
+              }
+            }
+            saveProgress();
+            updateHeaderName();
+          });
+        }
+
+        if (devaInp) {
+          devaInp.addEventListener('input', function () {
+            devaManuallyEdited = true;
+            childNameDeva = devaInp.value.trim();
+            saveProgress();
+            updateHeaderName();
+          });
+        }
+
+        // Welcome Voice Test Buttons
+        const vtEn = document.getElementById('vtEnBtn');
+        const vtHi = document.getElementById('vtHiBtn');
+        const vtMr = document.getElementById('vtMrBtn');
+        if (vtEn) vtEn.addEventListener('click', function () { ensureAudioCtx(); speak('Shabash ' + getSpokenEnName() + '! Let us write!', 'en'); });
+        if (vtHi) vtHi.addEventListener('click', function () { ensureAudioCtx(); speak('शाबाश ' + getSpokenDevaName('hi') + '! चलो लिखते हैं!', 'hi'); });
+        if (vtMr) vtMr.addEventListener('click', function () { ensureAudioCtx(); speak('शाब्बास ' + getSpokenDevaName('mr') + '! चला लिहूया!', 'mr'); });
+
+        // Welcome & Header Language Buttons
+        ['en', 'hi', 'mr'].forEach(function (l) {
+          const wb = document.getElementById('wlang-' + l);
+          const hb = document.getElementById('lang-' + l);
+          if (wb) wb.addEventListener('click', function () { ensureAudioCtx(); setLanguage(l, false); });
+          if (hb) hb.addEventListener('click', function () { ensureAudioCtx(); setLanguage(l, true); });
+        });
+
+        // Start Writing Button
+        const startBtn = document.getElementById('startAppBtn');
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        if (startBtn && welcomeOverlay) {
+          startBtn.addEventListener('click', function () {
+            ensureAudioCtx();
+            welcomeOverlay.classList.add('hidden');
+            startMusic();
+            resizeCanvas();
+            speakCurrentPrompt();
+            if (window.trackEvent) window.trackEvent('start_game', { lang: currentLang });
+          });
+        }
+
+        // Re-open Welcome Screen from Name Pill or Mini App Icon
+        const namePill = document.getElementById('namePillBtn');
+        if (namePill && welcomeOverlay) {
+          namePill.addEventListener('click', function () { welcomeOverlay.classList.remove('hidden'); });
+        }
+        if (mIcon && welcomeOverlay) {
+          mIcon.addEventListener('click', function () { welcomeOverlay.classList.remove('hidden'); });
+        }
+
+        // Welcome Screen Contact Button (ONLY on Welcome Screen)
+        document.querySelectorAll('[data-open-contact="1"]').forEach(function (btn) {
+          btn.addEventListener('click', openContactModal);
+        });
+
+        // Welcome Unlock & PDF Buttons
+        const wUnlock = document.getElementById('welcomeUnlockBtn');
+        const wPdf = document.getElementById('welcomePdfBtn');
+        if (wUnlock) wUnlock.addEventListener('click', openUnlockModal);
+        if (wPdf) wPdf.addEventListener('click', openPdfModal);
+
+        // Unlock Modal Events
+        const uClose = document.getElementById('unlockCloseBtn');
+        const uBackdrop = document.getElementById('unlockModalBackdrop');
+        const uSubmit = document.getElementById('unlockSubmitBtn');
+        const uInput = document.getElementById('unlockCodeInput');
+        const uTryPdf = document.getElementById('unlockTryPdfBtn');
+        const gumroadLink = document.getElementById('gumroadCtaLink');
+        if (uClose && uBackdrop) uClose.addEventListener('click', function () { uBackdrop.classList.add('hidden'); });
+        if (uSubmit) uSubmit.addEventListener('click', tryUnlockCode);
+        if (uInput) uInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlockCode(); });
+        if (gumroadLink) {
+          gumroadLink.addEventListener('click', function () {
+            if (window.trackEvent) window.trackEvent('gumroad_click', { lang: currentLang });
+          });
+        }
+        if (uTryPdf && uBackdrop) {
+          uTryPdf.addEventListener('click', function () {
+            uBackdrop.classList.add('hidden');
+            openPdfModal();
+          });
+        }
+
+        // PDF Modal Events
+        const pClose = document.getElementById('pdfCloseBtn');
+        const pBackdrop = document.getElementById('pdfModalBackdrop');
+        const pScopeFree = document.getElementById('pdfScopeFreeBtn');
+        const pScopeFull = document.getElementById('pdfScopeFullBtn');
+        const pPrintNow = document.getElementById('printWorkbookNowBtn');
+        if (pClose && pBackdrop) pClose.addEventListener('click', function () { pBackdrop.classList.add('hidden'); });
+
+        document.querySelectorAll('#pdfLangGrid .pdf-choice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            pdfLang = btn.getAttribute('data-pdf-lang') || 'en';
+            document.querySelectorAll('#pdfLangGrid .pdf-choice-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            renderPdfCatButtons();
+          });
+        });
+
+        if (pScopeFree) {
+          pScopeFree.addEventListener('click', function () {
+            pdfScope = 'free';
+            updatePdfScopeButtons();
+          });
+        }
+        if (pScopeFull) {
+          pScopeFull.addEventListener('click', function () {
+            if (!isProUnlocked) {
+              if (pBackdrop) pBackdrop.classList.add('hidden');
+              openUnlockModal();
+              return;
+            }
+            pdfScope = 'full';
+            updatePdfScopeButtons();
+          });
+        }
+        if (pPrintNow) pPrintNow.addEventListener('click', generateAndPrintWorkbook);
+
+        // Backdrop click & Escape key to close modals
+        [
+          document.getElementById('pickerModal'),
+          document.getElementById('contactModalBackdrop'),
+          document.getElementById('unlockModalBackdrop'),
+          document.getElementById('pdfModalBackdrop')
+        ].forEach(function (m) {
+          if (!m) return;
+          m.addEventListener('click', function (e) {
+            if (e.target === m) m.classList.add('hidden');
+          });
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop'].forEach(function (id) {
+              const el = document.getElementById(id);
+              if (el) el.classList.add('hidden');
+            });
+          }
+        });
+
+        // Header & Toolbar Controls
+        const musicBtn = document.getElementById('musicBtn');
+        const pickerBtn = document.getElementById('pickerBtn');
+        const pickerClose = document.getElementById('pickerCloseBtn');
+        const speakBtn = document.getElementById('speakBtn');
+        const promptArea = document.getElementById('promptSpeakArea');
+        const guideBtn = document.getElementById('guideModeBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const demoBtn = document.getElementById('demoBtn');
+        const celebAgain = document.getElementById('celebAgainBtn');
+        const celebNext = document.getElementById('celebNextBtn');
+
+        if (musicBtn) musicBtn.addEventListener('click', function () { ensureAudioCtx(); toggleMusic(); });
+        if (pickerBtn) pickerBtn.addEventListener('click', openPickerModal);
+        if (pickerClose) pickerClose.addEventListener('click', function () {
+          const pm = document.getElementById('pickerModal');
+          if (pm) pm.classList.add('hidden');
+        });
+        if (speakBtn) speakBtn.addEventListener('click', function () { ensureAudioCtx(); speakCurrentPrompt(); });
+        if (promptArea) promptArea.addEventListener('click', function () { ensureAudioCtx(); speakCurrentPrompt(); });
+
+        if (guideBtn) {
+          guideBtn.addEventListener('click', function () {
+            guideStyle = guideStyle === 'dotted' ? 'light' : 'dotted';
+            guideBtn.textContent = guideStyle === 'dotted' ? 'Dotted' : 'Light';
+            renderCanvas();
+          });
+        }
+
+        // Crayon Color Buttons
+        document.querySelectorAll('.crayon-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentColor = btn.getAttribute('data-color') || '#ef4444';
+            document.querySelectorAll('.crayon-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            renderCanvas();
+          });
+        });
+
+        function goPrev() {
+          const list = getActiveList();
+          if (!list.length) return;
+          const nextIdx = (currentIndex - 1 + list.length) % list.length;
+          if (isItemLocked(nextIdx)) { openUnlockModal(); return; }
+          currentIndex = nextIdx;
+          loadCurrentItem(true);
+        }
+
+        function goNext() {
+          const list = getActiveList();
+          if (!list.length) return;
+          const nextIdx = (currentIndex + 1) % list.length;
+          if (isItemLocked(nextIdx)) { openUnlockModal(); return; }
+          currentIndex = nextIdx;
+          loadCurrentItem(true);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { ensureAudioCtx(); goPrev(); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { ensureAudioCtx(); goNext(); });
+        if (celebNext) celebNext.addEventListener('click', function () { ensureAudioCtx(); goNext(); });
+        if (clearBtn) clearBtn.addEventListener('click', function () { ensureAudioCtx(); loadCurrentItem(false); });
+        if (celebAgain) celebAgain.addEventListener('click', function () { ensureAudioCtx(); loadCurrentItem(false); });
+        if (demoBtn) demoBtn.addEventListener('click', function () { ensureAudioCtx(); playDemoAnimation(); });
+
+        // Initialize Stars, Pro UI, Canvas & ResizeObserver
+        const starEl = document.getElementById('starCount');
+        if (starEl) starEl.textContent = String(totalStars);
+        updateProUI();
+        checkMagicAutoUnlock();
+        bindCanvasEvents();
+        setLanguage('en', false);
+
+        if ('ResizeObserver' in window && wrap) {
+          const ro = new ResizeObserver(function () { resizeCanvas(); });
+          ro.observe(wrap);
+        }
+        window.addEventListener('resize', resizeCanvas);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
