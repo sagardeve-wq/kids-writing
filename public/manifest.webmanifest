@@ -1,0 +1,18 @@
+{
+  "name": "Bharat Kids Notebook — Learn & Write",
+  "short_name": "Bharat Kids",
+  "description": "Ad-free multilingual Learn & Write notebook for ages 2–4 across English and 12 Indian languages.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8eb",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

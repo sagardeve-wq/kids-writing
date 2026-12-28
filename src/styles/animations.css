@@ -1,0 +1,95 @@
+/* Playful toddler-friendly SVG & UI animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.86); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-10px) scale(1.04); }
+  70% { transform: translateY(-3px) scale(0.99); }
+}
+
+@keyframes gentleWiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes gentleZoom {
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes softBlink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.12); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sparkleBurst {
+  0% { transform: scale(0.3); opacity: 0; }
+  45% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes countPop {
+  0% { transform: scale(0.35); opacity: 0; }
+  65% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.anim-bounce { animation: gentleBounce 2.2s ease-in-out infinite; }
+.anim-wiggle { animation: gentleWiggle 2.4s ease-in-out infinite; transform-origin: center; }
+.anim-float { animation: floatSlow 2.8s ease-in-out infinite; }
+.anim-zoom { animation: gentleZoom 2.6s ease-in-out infinite; }
+.anim-spin { animation: spinSlow 9s linear infinite; transform-origin: 50% 50%; }
+.anim-blink { animation: softBlink 3.6s ease-in-out infinite; transform-origin: center; }
+
+.svg-tap-pop {
+  animation: gentleBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sparkle-layer {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sparkle-dot {
+  position: absolute;
+  font-size: 20px;
+  animation: sparkleBurst 0.65s ease-out forwards;
+}
+
+.count-enter {
+  animation: countPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bounce,
+  .anim-wiggle,
+  .anim-float,
+  .anim-zoom,
+  .anim-spin,
+  .anim-blink,
+  .welcome-icon-wrap {
+    animation: none !important;
+  }
+}
