@@ -1,22 +1,25 @@
 import { APP_CONFIG, APP_ICON_SVG } from '../config.js';
 import { DEVA_REGEX, latinToDevanagari, devaToLatin } from '../utils/transliterate.js';
-import { LANGUAGES } from '../data/languages/index.js';
+import { LANGUAGES, POPULAR_LANG_CODES, MORE_LANG_CODES } from '../data/languages/index.js';
 
 export function renderWelcomeView(container, state, handlers) {
   const activeLang = LANGUAGES[state.lang] || LANGUAGES.en;
   const letterTabs = activeLang.tabs.filter((t) => !t.isNumber);
   const numberTabs = activeLang.tabs.filter((t) => t.isNumber);
 
-  const langCardsHtml = Object.values(LANGUAGES)
-    .map(
-      (cfg) => `
+  const renderLangGroup = (codes) =>
+    codes
+      .map((code) => LANGUAGES[code])
+      .filter(Boolean)
+      .map(
+        (cfg) => `
       <button type="button" class="wlang-card${cfg.code === state.lang ? ' active' : ''}" data-wlang="${cfg.code}" style="background:${cfg.color}">
         <span class="wlang-native ${cfg.code === 'ur' ? 'script-ur' : ''}">${cfg.name}</span>
         <span class="wlang-english">${cfg.englishName}</span>
       </button>
     `
-    )
-    .join('');
+      )
+      .join('');
 
   const letterPillsHtml = letterTabs
     .map(
@@ -40,7 +43,7 @@ export function renderWelcomeView(container, state, handlers) {
         <div class="welcome-icon-wrap">${APP_ICON_SVG}</div>
         <div>
           <h1 class="welcome-title">${APP_CONFIG.APP_NAME}</h1>
-          <p class="welcome-sub">Ad-free Learn &amp; Write in 13 languages (Ages 2–4)</p>
+          <p class="welcome-sub">Ad-free 10-language Learn &amp; Write (Ages 2–4)</p>
         </div>
       </div>
 
@@ -70,25 +73,28 @@ export function renderWelcomeView(container, state, handlers) {
             ${state.mode === 'learn' ? '<span class="mode-check">✓</span>' : ''}
             <span class="mode-emoji">👀</span>
             <div>
-              <div class="mode-title">Learn Mode</div>
-              <div class="mode-desc">Animated pictures &amp; voice-over • Zero dots</div>
+              <div class="mode-title">Learn &amp; Remember</div>
+              <div class="mode-desc">Pictures + stroke-memory pencil movie + chants</div>
             </div>
           </button>
           <button type="button" id="modeWriteCard" class="mode-card write-theme${state.mode === 'write' ? ' selected' : ''}">
             ${state.mode === 'write' ? '<span class="mode-check">✓</span>' : ''}
             <span class="mode-emoji">✍️</span>
             <div>
-              <div class="mode-title">Write Mode</div>
+              <div class="mode-title">Write Practice</div>
               <div class="mode-desc">Real school rulings &amp; dotted tracing</div>
             </div>
           </button>
         </div>
       </div>
 
-      <!-- Step 2: Choose Language -->
+      <!-- Step 2: Choose Language (10 languages: Popular + More) -->
       <div class="step-block">
-        <p class="step-heading"><span class="step-num">2</span> Choose Language (${Object.keys(LANGUAGES).length})</p>
-        <div class="welcome-lang-grid">${langCardsHtml}</div>
+        <p class="step-heading"><span class="step-num">2</span> Choose Language (10)</p>
+        <div class="lang-tier-label">Popular</div>
+        <div class="welcome-lang-grid">${renderLangGroup(POPULAR_LANG_CODES)}</div>
+        <div class="lang-tier-label" style="margin-top:8px;">More</div>
+        <div class="welcome-lang-grid more-tier">${renderLangGroup(MORE_LANG_CODES)}</div>
       </div>
 
       <!-- Step 3: Choose Category -->
@@ -125,7 +131,6 @@ export function renderWelcomeView(container, state, handlers) {
     </div>
   `;
 
-  // Name inputs with live auto-transliteration
   const nameInp = container.querySelector('#childNameInput');
   const devaInp = container.querySelector('#childNameDevaInput');
   if (nameInp) {

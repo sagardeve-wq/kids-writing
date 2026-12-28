@@ -31,7 +31,6 @@ const state = {
   inWelcome: true
 };
 
-// Initialize tab from selected language
 state.tab = LANGUAGES[state.lang].tabs[0].key;
 
 let toastTimer = null;
@@ -101,7 +100,6 @@ function setupPwaIconAndManifest() {
         g.drawImage(img, 0, 0, 512, 512);
         const pngDataUrl = c.toDataURL('image/png');
         URL.revokeObjectURL(url);
-
         const appleLink = document.createElement('link');
         appleLink.rel = 'apple-touch-icon';
         appleLink.href = pngDataUrl;
@@ -109,9 +107,7 @@ function setupPwaIconAndManifest() {
       } catch (_err) {}
     };
     img.onerror = () => {
-      try {
-        URL.revokeObjectURL(url);
-      } catch (_err) {}
+      try { URL.revokeObjectURL(url); } catch (_err) {}
     };
     img.src = url;
   } catch (_err) {}
@@ -126,7 +122,7 @@ function handleUnlockSuccess(method) {
   launchConfetti();
   audioEngine.playFanfare();
   trackEvent('unlock_success', { method });
-  showToast('🎉 Full Kit Unlocked! All 13 languages, 1–50 & Printable PDFs are ready.');
+  showToast('🎉 Full Kit Unlocked! All 10 languages, 1–50 & Printable PDFs are ready.');
   if (state.inWelcome) refreshWelcome();
 }
 
@@ -149,6 +145,15 @@ function speakItem(item, { allowPraise = false, onEnd = null } = {}) {
   });
 }
 
+function speakCueText(cueText, onEnd) {
+  const cfg = getLangCfg();
+  const cueLang = ['hi', 'mr', 'ur'].includes(cfg.code) ? cfg.code : 'en';
+  ttsEngine.speak(cueText, cueLang, {
+    fallbackText: cueText,
+    onEnd
+  });
+}
+
 function speakWritePraise(item) {
   const cfg = getLangCfg();
   const nm = getDisplayName(cfg.code);
@@ -158,27 +163,24 @@ function speakWritePraise(item) {
   ttsEngine.speak(msg, cfg.code, { fallbackText: `Great job ${getSpokenEnName()}!` });
 }
 
-function scheduleNextSlide() {
+function advanceSlideshow() {
   if (!learnCtrl || !learnCtrl.isPlayingSlide || state.mode !== 'learn' || state.inWelcome) return;
-  clearTimeout(learnCtrl.slidePauseTimer);
-  learnCtrl.slidePauseTimer = setTimeout(() => {
-    if (!learnCtrl || !learnCtrl.isPlayingSlide || state.mode !== 'learn' || state.inWelcome) return;
-    const list = getActiveList();
-    if (!list.length) return;
-    const nextIdx = (state.index + 1) % list.length;
-    if (isItemLocked(nextIdx)) {
-      learnCtrl.stopSlideshow();
-      renderFooter();
-      openUnlock();
-      return;
-    }
-    state.index = nextIdx;
-    renderActiveStage(true, true);
-  }, 2500);
+  const list = getActiveList();
+  if (!list.length) return;
+  const nextIdx = (state.index + 1) % list.length;
+  if (isItemLocked(nextIdx)) {
+    learnCtrl.stopSlideshow();
+    renderFooter();
+    openUnlock();
+    return;
+  }
+  state.index = nextIdx;
+  renderActiveStage(true, true);
 }
 
 function openUnlock() {
   learnCtrl?.stopSlideshow();
+  ttsEngine.cancel();
   const backdrop = document.getElementById('unlockModalBackdrop');
   if (!backdrop) return;
   openUnlockModal(backdrop, {
@@ -191,6 +193,7 @@ function openUnlock() {
 
 function openPdf() {
   learnCtrl?.stopSlideshow();
+  ttsEngine.cancel();
   const backdrop = document.getElementById('pdfModalBackdrop');
   if (!backdrop) return;
   openPdfModal(backdrop, {
@@ -220,11 +223,22 @@ function openPicker() {
 }
 
 function openContact() {
-  // Creator contact modal is intentionally Welcome-screen only
   if (!state.inWelcome) return;
   const backdrop = document.getElementById('contactModalBackdrop');
   if (!backdrop) return;
   openContactModal(backdrop, showToast);
+}
+
+function switchToWriteSameItem() {
+  audioEngine.ensureCtx();
+  learnCtrl?.stopSlideshow();
+  ttsEngine.cancel();
+  state.mode = 'write';
+  saveState(state);
+  trackEvent('mode_select', { mode: 'write', lang: state.lang });
+  renderHeader();
+  renderFooter();
+  renderActiveStage(true, false);
 }
 
 function goPrev() {
@@ -292,6 +306,7 @@ function renderHeader() {
   header.querySelector('#modeSwitchBtn')?.addEventListener('click', () => {
     audioEngine.ensureCtx();
     learnCtrl?.stopSlideshow();
+    ttsEngine.cancel();
     state.mode = state.mode === 'learn' ? 'write' : 'learn';
     saveState(state);
     trackEvent('mode_select', { mode: state.mode, lang: state.lang });
@@ -311,6 +326,7 @@ function renderHeader() {
     btn.addEventListener('click', () => {
       audioEngine.ensureCtx();
       learnCtrl?.stopSlideshow();
+      ttsEngine.cancel();
       state.tab = btn.getAttribute('data-tab');
       state.index = 0;
       renderHeader();
@@ -322,27 +338,40 @@ function renderHeader() {
 function renderFooter() {
   const footer = document.getElementById('appFooter');
   if (!footer) return;
-  const list = getActiveList();
 
   if (state.mode === 'learn') {
     const playing = !!(learnCtrl && learnCtrl.isPlayingSlide);
+    const viewMode = learnCtrl ? learnCtrl.learnViewMode : 'both';
     footer.innerHTML = `
       <div class="learn-sub-row">
-        <div class="speed-toggle" role="group" aria-label="Speech speed">
+        <div class="speed-toggle" role="group" aria-label="Learn view filter">
+          <button type="button" class="speed-btn${viewMode === 'both' ? ' active' : ''}" data-lvm="both">Both</button>
+          <button type="button" class="speed-btn${viewMode === 'picture' ? ' active' : ''}" data-lvm="picture">Picture</button>
+          <button type="button" class="speed-btn${viewMode === 'movie' ? ' active' : ''}" data-lvm="movie">Movie</button>
+        </div>
+        <div class="speed-toggle" role="group" aria-label="Speech and pencil speed">
           <button type="button" id="speedNormalBtn" class="speed-btn${!state.slowMode ? ' active' : ''}">Normal</button>
           <button type="button" id="speedSlowBtn" class="speed-btn${state.slowMode ? ' active' : ''}">Slow 🐢</button>
         </div>
-        <span class="learn-progress-text">${state.index + 1} / ${list.length}</span>
       </div>
-      <div class="learn-controls-row">
+      <div class="learn-controls-row five-cols">
         <button type="button" id="learnPrevBtn" class="btn-3d nav-btn nav-prev">◀ Prev</button>
-        <button type="button" id="learnPlayBtn" class="btn-3d nav-btn btn-play-slide${playing ? ' playing' : ''}">${playing ? '⏸ Pause' : '▶ Auto-Play'}</button>
-        <button type="button" id="learnRepeatBtn" class="btn-3d nav-btn btn-repeat">🔊 Repeat</button>
+        <button type="button" id="learnPlayBtn" class="btn-3d nav-btn btn-play-slide${playing ? ' playing' : ''}">${playing ? '⏸ Pause' : '▶ Auto'}</button>
+        <button type="button" id="learnWatchBtn" class="btn-3d nav-btn nav-demo">🔄 Stroke</button>
+        <button type="button" id="learnRepeatBtn" class="btn-3d nav-btn btn-repeat">🔊 Voice</button>
         <button type="button" id="learnNextBtn" class="btn-3d nav-btn nav-next">Next ▶</button>
       </div>
       <div class="credit-line-static">Made by Sagar Deve</div>
     `;
 
+    footer.querySelectorAll('[data-lvm]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vm = btn.getAttribute('data-lvm');
+        learnCtrl?.setViewMode(vm);
+        learnCtrl?.stopSlideshow();
+        renderActiveStage(true, false);
+      });
+    });
     footer.querySelector('#speedNormalBtn')?.addEventListener('click', () => {
       state.slowMode = false;
       ttsEngine.setSlowMode(false);
@@ -359,20 +388,25 @@ function renderFooter() {
       audioEngine.ensureCtx();
       learnCtrl?.stopSlideshow();
       goPrev();
-      renderFooter();
     });
     footer.querySelector('#learnNextBtn')?.addEventListener('click', () => {
       audioEngine.ensureCtx();
       learnCtrl?.stopSlideshow();
       goNext();
+    });
+    footer.querySelector('#learnWatchBtn')?.addEventListener('click', () => {
+      audioEngine.ensureCtx();
+      learnCtrl?.stopSlideshow();
       renderFooter();
+      learnCtrl?.runMemorySequence({
+        slowMode: state.slowMode,
+        childName: getDisplayName(state.lang),
+        autoAdvance: false
+      });
     });
     footer.querySelector('#learnRepeatBtn')?.addEventListener('click', () => {
       audioEngine.ensureCtx();
-      const item = getActiveItem();
-      if (item && item.num) learnCtrl?.playCountSequence(item);
-      else learnCtrl?.triggerSparkle();
-      speakItem(item);
+      speakItem(getActiveItem());
     });
     footer.querySelector('#learnPlayBtn')?.addEventListener('click', () => {
       audioEngine.ensureCtx();
@@ -384,10 +418,12 @@ function renderFooter() {
       } else {
         learnCtrl.isPlayingSlide = true;
         renderFooter();
-        const item = getActiveItem();
-        if (item && item.num) learnCtrl.playCountSequence(item);
-        else learnCtrl.triggerSparkle();
-        speakItem(item, { allowPraise: true, onEnd: scheduleNextSlide });
+        learnCtrl.runMemorySequence({
+          slowMode: state.slowMode,
+          childName: getDisplayName(state.lang),
+          autoAdvance: true,
+          onSlideshowComplete: advanceSlideshow
+        });
       }
     });
     return;
@@ -445,7 +481,7 @@ function renderFooter() {
   });
 }
 
-function renderActiveStage(shouldSpeak = true, fromSlideshow = false) {
+function renderActiveStage(shouldStart = true, fromSlideshow = false) {
   applyDocumentLocale();
   const cfg = getLangCfg();
   const list = getActiveList();
@@ -463,13 +499,12 @@ function renderActiveStage(shouldSpeak = true, fromSlideshow = false) {
     learnCtrl?.render(item, cfg, state.tab, state.index, list.length);
     renderFooter();
     trackEvent('learn_item_view', { lang: cfg.code, tab: state.tab, id: item.id });
-    if (shouldSpeak) {
-      if (fromSlideshow && item.num) {
-        learnCtrl?.playCountSequence(item);
-      }
-      speakItem(item, {
-        allowPraise: true,
-        onEnd: fromSlideshow ? scheduleNextSlide : null
+    if (shouldStart) {
+      learnCtrl?.runMemorySequence({
+        slowMode: state.slowMode,
+        childName: getDisplayName(cfg.code),
+        autoAdvance: fromSlideshow,
+        onSlideshowComplete: advanceSlideshow
       });
     }
   } else {
@@ -477,7 +512,7 @@ function renderActiveStage(shouldSpeak = true, fromSlideshow = false) {
     learnSection?.classList.add('hidden');
     writeSection?.classList.remove('hidden');
     writeCtrl?.loadItem(item, cfg, state.tab);
-    if (shouldSpeak) {
+    if (shouldStart) {
       speakItem(item);
     }
   }
@@ -561,7 +596,18 @@ function initApp() {
   const writeEl = document.getElementById('writeNotebookView');
 
   learnCtrl = new LearnStageController(learnEl, {
-    onSpeak: (item) => speakItem(item, { allowPraise: false })
+    speakItem: (item, onEnd) => speakItem(item, { allowPraise: true, onEnd }),
+    speakCue: (cueText, onEnd) => speakCueText(cueText, onEnd),
+    onReplayMemory: () => {
+      learnCtrl?.stopSlideshow();
+      renderFooter();
+      learnCtrl?.runMemorySequence({
+        slowMode: state.slowMode,
+        childName: getDisplayName(state.lang),
+        autoAdvance: false
+      });
+    },
+    onSwitchToWrite: switchToWriteSameItem
   });
 
   writeCtrl = new WriteNotebookController(writeEl, {
@@ -583,7 +629,6 @@ function initApp() {
     }
   });
 
-  // Modal backdrop click & Escape dismissal
   ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop'].forEach((id) => {
     const el = document.getElementById(id);
     el?.addEventListener('click', (e) => {

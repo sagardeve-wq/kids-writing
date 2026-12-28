@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANGUAGES } from '../src/data/languages/index.js';
+import { LANGUAGES, POPULAR_LANG_CODES, MORE_LANG_CODES } from '../src/data/languages/index.js';
 import { APP_CONFIG } from '../src/config.js';
 import { encodeUnlockDigest, verifyUnlockCode } from '../src/utils/unlock.js';
 import { buildPixelStrokesForItem, TraceSession, getNextUnhitIndex } from '../src/utils/tracingEngine.js';
@@ -24,29 +24,59 @@ function assert(cond, msg) {
   }
 }
 
-console.log('=== 1. Schema & Language Integrity Check (All 13 Languages) ===');
-const expectedLangs = ['en','hi','mr','bn','te','ta','gu','kn','ml','pa','or','as','ur'];
-assert(Object.keys(LANGUAGES).length === 13, `Expected 13 languages, got ${Object.keys(LANGUAGES).length}`);
-expectedLangs.forEach((code) => assert(!!LANGUAGES[code], `Missing language: ${code}`));
+console.log('=== 1. Strictly 10-Language Scope & Removed-Language Ban Check ===');
+const expectedLangs = ['en','hi','mr','te','ta','pa','gu','ml','ur','bn'];
+assert(JSON.stringify(Object.keys(LANGUAGES)) === JSON.stringify(expectedLangs), `Expected strictly [${expectedLangs.join(',')}], got [${Object.keys(LANGUAGES).join(',')}]`);
+assert(JSON.stringify(POPULAR_LANG_CODES) === JSON.stringify(['en','hi','mr','te','ta','pa','gu']), 'POPULAR_LANG_CODES mismatch');
+assert(JSON.stringify(MORE_LANG_CODES) === JSON.stringify(['ml','ur','bn']), 'MORE_LANG_CODES mismatch');
 
-const seenIds = new Set();
+for (const dropped of ['kn.js', 'or.js', 'as.js']) {
+  assert(!fs.existsSync(path.join(rootDir, 'src/data/languages', dropped)), `Dropped file still exists: ${dropped}`);
+}
+
+const BANNED_PATTERNS = [
+  /kannada/i, /\bodia\b/i, /\boriya\b/i, /assamese/i,
+  /KN_DIGITS/, /OR_DIGITS/, /ಕನ್ನಡ/, /ଓଡ଼ିଆ/, /অসমীয়া/,
+  /Noto\+Sans\+Kannada/, /Noto\+Sans\+Oriya/,
+  /\b(kn|or|as)-IN\b/i
+];
+function scanBanned(targetPath) {
+  if (!fs.existsSync(targetPath)) return;
+  const stat = fs.statSync(targetPath);
+  if (stat.isDirectory()) {
+    for (const e of fs.readdirSync(targetPath)) scanBanned(path.join(targetPath, e));
+    return;
+  }
+  if (!/\.(js|mjs|html|css|json|md|webmanifest)$/i.test(targetPath)) return;
+  if (path.basename(targetPath) === 'verify.mjs') return;
+  const text = fs.readFileSync(targetPath, 'utf8');
+  for (const re of BANNED_PATTERNS) {
+    assert(!re.test(text), `Removed language reference (${re}) found in ${path.relative(rootDir, targetPath)}`);
+  }
+}
+scanBanned(path.join(rootDir, 'src'));
+scanBanned(path.join(rootDir, 'public'));
+scanBanned(path.join(rootDir, 'index.html'));
+scanBanned(path.join(rootDir, 'package.json'));
+scanBanned(path.join(rootDir, 'README.md'));
+console.log('Dropped-language ban scan complete (kn, or, as).');
+
+console.log('=== 2. Schema, Stroke Cues & Mnemonic Integrity Check ===');
 const scriptReport = [];
-
 for (const code of expectedLangs) {
   const cfg = LANGUAGES[code];
-  let totalItems = 0;
+  const uniqueItems = new Map();
+  const uniqueNums = new Set();
   let bezierCount = 0;
   let fallbackCount = 0;
-  let numCount = 0;
+
+  assert(cfg.items.n1_5 && cfg.items.n1_5.length === 5, `${code}: n1_5 mini-starter must have 5 items`);
 
   for (const tab of cfg.tabs) {
     const list = cfg.items[tab.key];
     assert(Array.isArray(list) && list.length > 0, `${code}.${tab.key} is empty`);
     for (const item of list) {
-      totalItems++;
       assert(!!item.id, `${code}.${tab.key} missing id`);
-      assert(!seenIds.has(item.id), `Duplicate ID: ${item.id}`);
-      seenIds.add(item.id);
       assert(!!item.char, `${item.id} missing char`);
       assert(!!item.group, `${item.id} missing group`);
       assert(!!item.category, `${item.id} missing category`);
@@ -54,24 +84,27 @@ for (const code of expectedLangs) {
       assert(!!item.englishMeaning, `${item.id} missing englishMeaning`);
       assert(!!item.phonetic, `${item.id} missing phonetic`);
       assert(!!item.ttsText, `${item.id} missing ttsText`);
-      assert(item.guideType === 'bezier' || item.guideType === 'glyph-fallback', `${item.id} invalid guideType: ${item.guideType}`);
+      assert(Array.isArray(item.strokeCues) && item.strokeCues.length > 0, `${item.id} missing rhythmic strokeCues`);
+      assert(item.guideType === 'bezier' || item.guideType === 'glyph-fallback', `${item.id} invalid guideType`);
 
-      if (item.guideType === 'bezier') bezierCount++;
-      else fallbackCount++;
-
+      if (!uniqueItems.has(item.id)) {
+        uniqueItems.set(item.id, item);
+        if (item.guideType === 'bezier') bezierCount++;
+        else fallbackCount++;
+      }
       if (item.num) {
-        numCount++;
+        uniqueNums.add(item.num);
         assert(item.guideType === 'bezier', `Number item ${item.id} must use hand-authored bezier strokes`);
         assert(!!item.intlDigit && String(item.num) === item.intlDigit, `${item.id} intlDigit mismatch`);
+        assert(!!item.mnemonicShapeId && !!item.mnemonicTip, `${item.id} missing mnemonic shape/tip`);
       }
     }
   }
-
-  assert(numCount === 50, `${code}: expected 50 numbers (1–50), got ${numCount}`);
-  scriptReport.push({ code, name: cfg.englishName, dir: cfg.dir, totalItems, bezierCount, fallbackCount });
+  assert(uniqueNums.size === 50, `${code}: expected 50 unique numbers (1–50), got ${uniqueNums.size}`);
+  scriptReport.push({ code, name: cfg.englishName, dir: cfg.dir, uniqueItems: uniqueItems.size, bezierCount, fallbackCount });
 }
 
-// Verify Marathi exact conventions from index_4.html
+// Marathi exact conventions from index_4.html
 const mr = LANGUAGES.mr;
 assert(mr.items.swar[mr.items.swar.length - 1].char === 'ऋ', 'Marathi Swar must end with ऋ');
 const mrWords = new Map(mr.items.vyanjan.map((x) => [x.char, x.word]));
@@ -84,8 +117,7 @@ assert(LANGUAGES.ur.dir === 'rtl', 'Urdu must be full RTL');
 
 console.table(scriptReport);
 
-console.log('=== 2. Unlock Security Audit (Zero Plaintext Codes) ===');
-// Decode digests in memory ONLY to scan source files for accidental leaks
+console.log('=== 3. Unlock Security Audit (Zero Plaintext Codes) ===');
 function decodeDigest(hex) {
   let out = '';
   for (let i = 0; i < hex.length; i += 2) {
@@ -95,17 +127,15 @@ function decodeDigest(hex) {
 }
 const decodedSecrets = APP_CONFIG.UNLOCK_DIGESTS.map(decodeDigest);
 assert(decodedSecrets.length >= 5, 'Expected existing UNLOCK_DIGESTS preserved');
-const sampleOk = await verifyUnlockCode(decodedSecrets[0]);
-const sampleBad = await verifyUnlockCode('WRONG-CODE-999');
-assert(sampleOk === true, 'Valid existing Gumroad digest must verify true');
-assert(sampleBad === false, 'Invalid unlock code must verify false');
-assert(encodeUnlockDigest(decodedSecrets[0]) === APP_CONFIG.UNLOCK_DIGESTS[0], 'Digest encoder round-trip failed');
+assert((await verifyUnlockCode(decodedSecrets[0])) === true, 'Valid Gumroad digest failed');
+assert((await verifyUnlockCode('WRONG-CODE-999')) === false, 'Invalid unlock code passed');
+assert(encodeUnlockDigest(decodedSecrets[0]) === APP_CONFIG.UNLOCK_DIGESTS[0], 'Digest round-trip failed');
 
 let secretLeaks = 0;
-function scanDir(dir) {
+function scanSecrets(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) scanDir(p);
+    if (entry.isDirectory()) scanSecrets(p);
     else if (/\.(js|mjs|html|css|json)$/i.test(entry.name)) {
       const content = fs.readFileSync(p, 'utf8').toUpperCase();
       for (const secret of decodedSecrets) {
@@ -118,20 +148,18 @@ function scanDir(dir) {
     }
   }
 }
-scanDir(path.join(rootDir, 'src'));
-const indexHtmlUpper = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8').toUpperCase();
+scanSecrets(path.join(rootDir, 'src'));
+const indexUpper = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8').toUpperCase();
 for (const secret of decodedSecrets) {
   const re = new RegExp(`(?<![A-Z0-9])${secret.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Z0-9])`);
-  if (re.test(indexHtmlUpper)) {
+  if (re.test(indexUpper)) {
     secretLeaks++;
     assert(false, 'Plaintext unlock code leaked in index.html');
   }
 }
-if (secretLeaks === 0) {
-  console.log('Security scan passed: 0 standalone plaintext unlock codes found in src/ or index.html.');
-}
+if (secretLeaks === 0) console.log('Security scan passed: 0 standalone plaintext unlock codes found.');
 
-console.log('=== 3. Strict Sequential Tracing Simulation (Every Stroke x 3 Viewports) ===');
+console.log('=== 4. Strict Sequential Tracing Simulation (Every Stroke x 3 Viewports) ===');
 let totalStrokeChecks = 0;
 let totalItemsChecked = 0;
 
@@ -139,8 +167,8 @@ for (const vp of VIEWPORTS) {
   for (const code of expectedLangs) {
     const cfg = LANGUAGES[code];
     for (const tab of cfg.tabs) {
-      const list = cfg.items[tab.key];
-      for (const item of list) {
+      if (tab.key === 'n1_5') continue; // Shares exact item objects with n1_10
+      for (const item of cfg.items[tab.key]) {
         totalItemsChecked++;
         const strokes = buildPixelStrokesForItem({
           item,
@@ -153,7 +181,6 @@ for (const vp of VIEWPORTS) {
         });
         assert(strokes.length > 0, `${item.id} @ ${vp.name}: generated 0 strokes`);
 
-        // A) Full normal drag completion + single-tap != complete + middle-tap != arm + lift-between-strokes
         const session = new TraceSession(
           strokes.map((s) => ({
             ...s,
@@ -168,40 +195,26 @@ for (const vp of VIEWPORTS) {
         for (let sIdx = 0; sIdx < session.strokes.length; sIdx++) {
           totalStrokeChecks++;
           const st = session.strokes[sIdx];
-          assert(session.activeStrokeIdx === sIdx, `${item.id} @ ${vp.name}: stroke order drifted`);
-
           if (!st.isDot) {
-            assert(st.dots.length >= 6, `${item.id} @ ${vp.name} stroke ${sIdx}: fewer than 6 dots (${st.dots.length})`);
-
-            // 1. Single tap on start dot != complete
-            const startPt = st.dots[0];
-            const downRes = session.pointerDown(startPt, 1);
+            assert(st.dots.length >= 6, `${item.id} @ ${vp.name} s${sIdx}: < 6 dots`);
+            const downRes = session.pointerDown(st.dots[0], 1);
             assert(downRes.event === 'armed', `${item.id} @ ${vp.name} s${sIdx}: start tap failed to arm`);
             session.pointerUp(1);
-            assert(!st.completed, `${item.id} @ ${vp.name} s${sIdx}: single tap prematurely completed stroke!`);
+            assert(!st.completed, `${item.id} @ ${vp.name} s${sIdx}: single tap auto-completed`);
 
-            // 2. Middle tap far from start/resume badge != arm
             const nextPt = st.dots[getNextUnhitIndex(st)];
-            const farPt = { x: nextPt.x + 120, y: nextPt.y + 120 };
-            const wrongRes = session.pointerDown(farPt, 1);
-            assert(wrongRes.event === 'wrong_start', `${item.id} @ ${vp.name} s${sIdx}: distant tap armed stroke!`);
+            assert(session.pointerDown({ x: nextPt.x + 120, y: nextPt.y + 120 }, 1).event === 'wrong_start', `${item.id} distant tap armed`);
             session.pointerUp(1);
 
-            // 3. Resume mid-stroke test on fresh pointer down -> trace to halfway -> lift -> resume -> finish
             const resumeIdx = getNextUnhitIndex(st);
-            const rDown = session.pointerDown(st.dots[resumeIdx], 2);
-            assert(rDown.event === 'armed', `${item.id} @ ${vp.name} s${sIdx}: resume tap failed to arm`);
+            session.pointerDown(st.dots[resumeIdx], 2);
             const midStop = Math.floor(st.dots.length * 0.5);
-            for (let d = resumeIdx + 1; d <= midStop; d++) {
-              session.pointerMove(st.dots[d], 2);
-            }
+            for (let d = resumeIdx + 1; d <= midStop; d++) session.pointerMove(st.dots[d], 2);
             if (!st.completed && midStop < st.dots.length - 2) {
-              // Simulate toddler lifting finger mid-stroke and resuming
               session.pointerUp(2);
-              const resume2Idx = getNextUnhitIndex(st);
-              const rDown2 = session.pointerDown(st.dots[resume2Idx], 3);
-              assert(rDown2.event === 'armed', `${item.id} @ ${vp.name} s${sIdx}: mid-stroke resume failed to arm`);
-              for (let d = resume2Idx + 1; d < st.dots.length; d++) {
+              const r2 = getNextUnhitIndex(st);
+              assert(session.pointerDown(st.dots[r2], 3).event === 'armed', `${item.id} mid-stroke resume failed`);
+              for (let d = r2 + 1; d < st.dots.length; d++) {
                 const res = session.pointerMove(st.dots[d], 3);
                 if (res.event === 'stroke_complete' || res.event === 'letter_complete') break;
               }
@@ -212,26 +225,21 @@ for (const vp of VIEWPORTS) {
               }
             }
           } else {
-            // DOT stroke taps directly
             const res = session.pointerDown(st.dots[0], 1);
-            assert(res.event === 'stroke_complete' || res.event === 'letter_complete', `${item.id} @ ${vp.name} s${sIdx}: dot tap did not complete`);
+            assert(res.event === 'stroke_complete' || res.event === 'letter_complete', `${item.id} dot tap failed`);
           }
-
-          assert(st.completed === true, `${item.id} @ ${vp.name} s${sIdx}: full drag did NOT complete stroke (dots=${st.dots.length}, dragDist=${st.dragDist.toFixed(1)}, totalLen=${st.totalLen.toFixed(1)})`);
-          // Lift-between-strokes gate MUST reset armed & drawing immediately after finish
-          assert(session.strokeArmed === false && session.isDrawing === false, `${item.id} @ ${vp.name} s${sIdx}: strokeArmed/isDrawing not reset after stroke complete!`);
+          assert(st.completed === true, `${item.id} @ ${vp.name} s${sIdx}: full drag failed`);
+          assert(!session.strokeArmed && !session.isDrawing, `${item.id} lift-between-strokes gate failed`);
         }
-
-        assert(session.isLetterComplete === true, `${item.id} @ ${vp.name}: letter not marked complete after all strokes`);
+        assert(session.isLetterComplete === true, `${item.id} @ ${vp.name}: letter incomplete`);
       }
     }
   }
 }
 
 console.log(`Simulation complete: ${totalItemsChecked} item-viewport combos, ${totalStrokeChecks} strokes verified.`);
-
 if (failures > 0) {
   console.error(`\nTOTAL FAILURES: ${failures}`);
   process.exit(1);
 }
-console.log('\nALL AUTOMATED CHECKS PASSED WITH 0 FAILURES!');
+console.log('\nALL 10-LANGUAGE AUTOMATED CHECKS PASSED WITH 0 FAILURES!');

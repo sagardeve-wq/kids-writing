@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Ad-free, toddler-friendly (ages 2-4) multilingual Learn & Write notebook for English + 12 major Indian languages.",
+  "description": "Ad-free, toddler-friendly (ages 2-4) Learn & Remember + Write Practice notebook for 10 research-backed diaspora languages.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",

@@ -4,22 +4,18 @@ const LANG_LOCALES = {
   en: ['en-IN', 'en-GB', 'en-US', 'en'],
   hi: ['hi-IN', 'hi'],
   mr: ['mr-IN', 'hi-IN', 'hi'],
-  bn: ['bn-IN', 'bn-BD', 'bn', 'hi-IN'],
   te: ['te-IN', 'te', 'en-IN', 'hi-IN'],
   ta: ['ta-IN', 'ta-SG', 'ta-LK', 'ta', 'en-IN'],
-  gu: ['gu-IN', 'gu', 'hi-IN'],
-  kn: ['kn-IN', 'kn', 'en-IN', 'hi-IN'],
-  ml: ['ml-IN', 'ml', 'en-IN'],
   pa: ['pa-IN', 'pa-PK', 'pa', 'hi-IN'],
-  or: ['or-IN', 'or', 'bn-IN', 'hi-IN', 'en-IN'],
-  as: ['as-IN', 'as', 'bn-IN', 'hi-IN'],
-  ur: ['ur-IN', 'ur-PK', 'ur', 'hi-IN', 'ar']
+  gu: ['gu-IN', 'gu', 'hi-IN'],
+  ml: ['ml-IN', 'ml', 'en-IN'],
+  ur: ['ur-IN', 'ur-PK', 'ur', 'hi-IN', 'ar'],
+  bn: ['bn-IN', 'bn-BD', 'bn', 'hi-IN']
 };
 
 const LANG_NAMES = {
-  en: 'English', hi: 'Hindi', mr: 'Marathi', bn: 'Bengali',
-  te: 'Telugu', ta: 'Tamil', gu: 'Gujarati', kn: 'Kannada',
-  ml: 'Malayalam', pa: 'Punjabi', or: 'Odia', as: 'Assamese', ur: 'Urdu'
+  en: 'English', hi: 'Hindi', mr: 'Marathi', te: 'Telugu', ta: 'Tamil',
+  pa: 'Punjabi', gu: 'Gujarati', ml: 'Malayalam', ur: 'Urdu', bn: 'Bengali'
 };
 
 class TtsEngine {
