@@ -179,12 +179,12 @@ export function openUnlockModal(backdrop, { lang, tab, onUnlocked, onOpenPdf }) 
         <button type="button" id="unlockCloseBtn" class="modal-close-btn" aria-label="Close">✕</button>
         <div class="pro-hero-badge">⭐ LIFETIME ACCESS • NO SUBSCRIPTION</div>
         <h2>Unlock Full Kit + Printable PDFs (${APP_CONFIG.PRICE_LABEL})</h2>
-        <p>All 13 Languages • Letters &amp; Numbers 1–50 • Ad-Free Forever</p>
+        <p>All 10 Languages • Letters &amp; Numbers 1–50 • Ad-Free Forever</p>
       </div>
       <div class="pro-body">
         <ul class="benefit-list">
-          <li>✅ English + 12 Major Indian Languages (including Urdu RTL)</li>
-          <li>✅ Both Learn Mode (Animated Pictures) &amp; Write Mode (Real Rulings)</li>
+          <li>✅ English + 9 Major Indian Languages (including Urdu RTL)</li>
+          <li>✅ Learn &amp; Remember (Animated Pencil + Chants) &amp; Write Practice</li>
           <li>✅ Numbers 1–50 with native numerals, digits, words &amp; phonics</li>
           <li>✅ Personalized Child-Name Voice Praise &amp; Full A4 PDF Workbooks</li>
           <li>✅ One-Time Payment — Works Offline Forever on Phone, iPad &amp; PC</li>

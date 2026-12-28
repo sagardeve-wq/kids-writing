@@ -34,6 +34,7 @@ export const CONTACT_INFO = {
 };
 
 export const NUMBER_CHUNKS = [
+  { key: 'n1_5', label: '1–5 ★', start: 1, end: 5, isStarter: true },
   { key: 'n1_10', label: '1–10', start: 1, end: 10 },
   { key: 'n11_20', label: '11–20', start: 11, end: 20 },
   { key: 'n21_30', label: '21–30', start: 21, end: 30 },

@@ -1,15 +1,14 @@
 import { renderIllustrationHtml } from './illustrations.js';
+import { getMnemonicShape, renderFriendlyPencilSvg } from './mnemonicShapes.js';
+import { getAirWriteCheer } from '../data/strokeCues.js';
+import { getRawStrokesForChar } from './printWorkbook.js';
+import { getNotebookLayout, getMathsBoxes, parsePathString, mapPointToLayout, mapDigitPoint } from '../utils/geometry.js';
 import { audioEngine } from '../utils/audioEngine.js';
 
 function highlightLeadChar(word, letter) {
   if (!word) return '';
   if (!letter) return word;
-  const idx = word.indexOf(letter);
-  if (idx === 0) {
-    return `<span class="lead-char">${word.slice(0, letter.length)}</span>${word.slice(letter.length)}`;
-  }
-  const lowerIdx = word.toLowerCase().indexOf(letter.toLowerCase());
-  if (lowerIdx === 0) {
+  if (word.startsWith(letter) || word.toLowerCase().startsWith(letter.toLowerCase())) {
     return `<span class="lead-char">${word.slice(0, letter.length)}</span>${word.slice(letter.length)}`;
   }
   return word;
@@ -19,56 +18,177 @@ export class LearnStageController {
   constructor(containerEl, callbacks) {
     this.el = containerEl;
     this.cb = callbacks;
-    this.countTimers = [];
+    this.learnViewMode = 'both'; // 'both' | 'picture' | 'movie'
+    this.activeBeat = 1; // 1 = See, 2 = Watch, 3 = Remember
     this.isPlayingSlide = false;
-    this.slidePauseTimer = null;
-    this.viewCounter = 0;
+    this.runToken = 0;
+    this.timers = [];
+    this.rafId = null;
+    this.item = null;
+    this.langCfg = null;
+    this.tabKey = '';
+    this.index = 0;
+    this.totalCount = 0;
   }
 
-  stopCounting() {
-    this.countTimers.forEach((t) => clearTimeout(t));
-    this.countTimers = [];
+  setViewMode(mode) {
+    this.learnViewMode = mode;
+  }
+
+  clearAsync() {
+    this.runToken++;
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers = [];
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
   }
 
   stopSlideshow() {
     this.isPlayingSlide = false;
-    clearTimeout(this.slidePauseTimer);
-    this.slidePauseTimer = null;
+    this.clearAsync();
   }
 
   destroy() {
-    this.stopCounting();
     this.stopSlideshow();
   }
 
-  playCountSequence(item) {
-    if (!item || !item.num) return;
-    this.stopCounting();
-    const total = item.num;
+  addTimer(fn, ms) {
+    const id = setTimeout(fn, ms);
+    this.timers.push(id);
+    return id;
+  }
+
+  renderBeatPills(beat) {
+    this.activeBeat = beat;
+    this.el.querySelectorAll('[data-beat-pill]').forEach((p) => {
+      const b = Number(p.getAttribute('data-beat-pill'));
+      p.classList.toggle('is-active', b === beat);
+      p.classList.toggle('is-done', b < beat);
+    });
+  }
+
+  buildMemoryStrokes(canvasW, canvasH) {
+    const isNum = !!this.item.num;
+    const built = [];
+    if (isNum) {
+      const chars = Array.from(String(this.item.char));
+      const boxes = getMathsBoxes(chars.length, canvasW, canvasH);
+      chars.forEach((ch, dIdx) => {
+        const box = boxes[dIdx];
+        const rawList = getRawStrokesForChar(ch, this.langCfg, this.tabKey, this.item);
+        rawList.forEach((d) => {
+          const parsed = parsePathString(d);
+          if (!parsed.points.length) return;
+          built.push({
+            isDot: parsed.isDot,
+            boxIdx: dIdx,
+            points: parsed.points.map((p) => mapDigitPoint(p, box))
+          });
+        });
+      });
+    } else {
+      const lay = getNotebookLayout(this.langCfg.code, this.tabKey, canvasW, canvasH, this.langCfg.rulingType);
+      const rawList = getRawStrokesForChar(this.item.char, this.langCfg, this.tabKey, this.item);
+      rawList.forEach((d) => {
+        const parsed = parsePathString(d);
+        if (!parsed.points.length) return;
+        built.push({
+          isDot: parsed.isDot,
+          points: parsed.points.map((p) => mapPointToLayout(p, lay))
+        });
+      });
+    }
+    return built;
+  }
+
+  drawMiniRulings(ctx, w, h) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fffdf7';
+    ctx.fillRect(0, 0, w, h);
+
+    if (this.item.num) {
+      const chars = Array.from(String(this.item.char));
+      const boxes = getMathsBoxes(chars.length, w, h);
+      boxes.forEach((b) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(b.x, b.y, b.w, b.h, 12);
+        else ctx.rect(b.x, b.y, b.w, b.h);
+        ctx.fill();
+        ctx.stroke();
+      });
+      return;
+    }
+
+    const lay = getNotebookLayout(this.langCfg.code, this.tabKey, w, h, this.langCfg.rulingType);
+    if (lay.kind === '4line-cap' || lay.kind === '4line-small') {
+      lay.lines.forEach((ln) => {
+        ctx.strokeStyle = ln.color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, ln.y);
+        ctx.lineTo(w, ln.y);
+        ctx.stroke();
+      });
+    } else if (lay.kind === 'urdu-rtl') {
+      ctx.strokeStyle = '#60a5fa';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, lay.baseY);
+      ctx.lineTo(w, lay.baseY);
+      ctx.stroke();
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(148,163,184,0.55)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, lay.midY);
+      ctx.lineTo(w, lay.midY);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.strokeStyle = '#60a5fa';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, lay.topY);
+      ctx.lineTo(w, lay.topY);
+      ctx.moveTo(0, lay.botY);
+      ctx.lineTo(w, lay.botY);
+      ctx.stroke();
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, lay.matraY);
+      ctx.lineTo(w, lay.matraY);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  playCountSequence() {
+    if (!this.item || !this.item.num) return;
+    const n = this.item.num;
     const tokens = this.el.querySelectorAll('.count-token');
     const prog = this.el.querySelector('.count-progress-badge');
     tokens.forEach((tok) => tok.classList.remove('active-count'));
+    const stepMs = n <= 10 ? 250 : n <= 20 ? 150 : n <= 35 ? 95 : 65;
 
-    // Keep total animation snappy & joyful for large numbers (1..50)
-    const stepMs = total <= 10 ? 290 : total <= 20 ? 180 : total <= 30 ? 115 : 80;
     tokens.forEach((tok, idx) => {
-      const timer = setTimeout(() => {
+      this.addTimer(() => {
         tok.classList.add('active-count');
         if (idx > 0) tokens[idx - 1].classList.remove('active-count');
-        if (total <= 25 || idx % 2 === 0 || idx === total - 1) {
-          audioEngine.playCountChime(idx);
-        }
-        if (prog) {
-          prog.textContent = `Counting: ${idx + 1} / ${total}`;
-        }
-        if (idx === total - 1) {
-          const endTimer = setTimeout(() => {
-            tok.classList.remove('active-count');
-          }, 420);
-          this.countTimers.push(endTimer);
+        if (n <= 24 || idx % 2 === 0 || idx === n - 1) audioEngine.playCountChime(idx);
+        if (prog) prog.textContent = `Count: ${idx + 1} / ${n}`;
+        if (idx === n - 1) {
+          this.addTimer(() => tok.classList.remove('active-count'), 380);
         }
       }, idx * stepMs);
-      this.countTimers.push(timer);
     });
   }
 
@@ -78,16 +198,14 @@ export class LearnStageController {
     frame.classList.remove('svg-tap-pop');
     void frame.offsetWidth;
     frame.classList.add('svg-tap-pop');
-
     const layer = document.createElement('div');
     layer.className = 'sparkle-layer';
-    const positions = [
-      { top: '-12px', left: '14%', sym: '✨' },
+    [
+      { top: '-10px', left: '14%', sym: '✨' },
       { top: '-8px', right: '14%', sym: '⭐' },
       { bottom: '8%', left: '-10px', sym: '🌟' },
       { bottom: '8%', right: '-10px', sym: '✨' }
-    ];
-    positions.forEach((p) => {
+    ].forEach((p) => {
       const s = document.createElement('span');
       s.className = 'sparkle-dot';
       s.textContent = p.sym;
@@ -98,117 +216,382 @@ export class LearnStageController {
       layer.appendChild(s);
     });
     frame.appendChild(layer);
-    setTimeout(() => layer.remove(), 700);
+    setTimeout(() => layer.remove(), 680);
   }
 
-  render(item, langCfg, tabKey, index, totalCount) {
-    this.stopCounting();
-    if (!item || !langCfg) return;
-    const isNum = !!item.num;
-    const isUr = langCfg.code === 'ur';
+  animateStrokeMovie(token, slowMode, onDone) {
+    const canvas = this.el.querySelector('#learnStrokeCanvas');
+    const pencilEl = this.el.querySelector('#learnPencilActor');
+    const cueEl = this.el.querySelector('#strokeChantCaption');
+    if (!canvas) {
+      onDone();
+      return;
+    }
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(160, Math.round(rect.width || 220));
+    const h = Math.max(150, Math.round(rect.height || 180));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    if (isNum) {
-      const n = item.num;
-      const cols = n <= 10 ? 5 : 10;
-      const rows = [];
-      for (let i = 0; i < n; i += cols) {
-        const chunk = [];
-        for (let j = i; j < Math.min(n, i + cols); j++) {
-          chunk.push(
-            `<span class="count-token count-enter" style="animation-delay:${Math.min(j * 18, 450)}ms">${item.icon}</span>`
-          );
-        }
-        rows.push(`<div class="count-row cols-${cols}">${chunk.join('')}</div>`);
-      }
-
-      const ruleText = langCfg.code === 'en'
-        ? `${item.char} • ${item.word}`
-        : `${item.char} • ${item.intlDigit} • ${item.word} • ${item.phonetic}`;
-
-      this.el.innerHTML = `
-        <div class="learn-stage" id="learnStageTap" role="button" tabindex="0" aria-label="Tap to count ${n}" dir="${langCfg.dir}">
-          <div class="learn-top-meta">
-            <span class="learn-group-tag">${langCfg.name} • ${item.group}</span>
-            <span class="learn-tap-hint">Tap to count &amp; listen 🔊</span>
-          </div>
-          <div class="learn-num-stage">
-            <div class="num-headline-row">
-              <span class="num-native-big ${isUr ? 'script-ur' : ''}">${item.char}</span>
-              ${langCfg.code !== 'en' ? `<span class="num-intl-badge">${item.intlDigit}</span>` : ''}
-            </div>
-            <div class="num-rule-line">${ruleText}</div>
-            <div class="count-grid-wrap" aria-label="${n} countable objects">
-              ${rows.join('')}
-            </div>
-            <div class="count-progress-badge">${n} ${item.icon}</div>
-          </div>
-        </div>
-      `;
-
-      const stage = this.el.querySelector('#learnStageTap');
-      const activate = () => {
-        audioEngine.ensureCtx();
-        this.playCountSequence(item);
-        this.cb.onSpeak(item, false);
-      };
-      if (stage) {
-        stage.addEventListener('click', activate);
-        stage.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            activate();
-          }
-        });
-      }
+    const strokes = this.buildMemoryStrokes(w, h);
+    if (!strokes.length) {
+      onDone();
       return;
     }
 
-    // Letter Learn Mode Stage — ZERO tracing lines or dots
-    const isBlank = item.word === item.char;
-    const wordHtml = isBlank
-      ? `<span class="${isUr ? 'script-ur' : ''}">${item.char}</span>`
-      : `<span class="${isUr ? 'script-ur' : ''}">${highlightLeadChar(item.word, item.char)}</span>`;
+    const cues = this.item.strokeCues || [];
+    const perStrokeMs = slowMode ? 1750 : 1080; // ~1.6x slower in Slow mode!
+    let sIdx = 0;
 
-    const metaText = langCfg.code === 'en'
-      ? `${item.spokenLabel}`
+    const renderFrame = (doneCount, curStroke, curFrac) => {
+      this.drawMiniRulings(ctx, w, h);
+
+      // Ultra-light memory track underneath (NOT interactive tracing dots)
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = Math.max(11, Math.min(18, Math.min(w, h) * 0.07));
+      strokes.forEach((st) => {
+        if (st.isDot) {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+          ctx.beginPath();
+          ctx.arc(st.points[0].x, st.points[0].y, 7, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(st.points[0].x, st.points[0].y);
+          for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+          ctx.stroke();
+        }
+      });
+      ctx.restore();
+
+      // Completed strokes (glowing vibrant ink!)
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(10, Math.min(15, Math.min(w, h) * 0.062));
+      ctx.strokeStyle = this.langCfg.color || '#0f766e';
+      ctx.fillStyle = this.langCfg.color || '#0f766e';
+      for (let i = 0; i < doneCount; i++) {
+        const st = strokes[i];
+        if (st.isDot) {
+          ctx.beginPath();
+          ctx.arc(st.points[0].x, st.points[0].y, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(st.points[0].x, st.points[0].y);
+          for (let p = 1; p < st.points.length; p++) ctx.lineTo(st.points[p].x, st.points[p].y);
+          ctx.stroke();
+        }
+      }
+
+      // Active animated stroke trail
+      let headPt = null;
+      if (curStroke) {
+        if (curStroke.isDot) {
+          headPt = curStroke.points[0];
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(headPt.x, headPt.y, 8, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const maxIdx = Math.max(0, Math.min(curStroke.points.length - 1, Math.floor(curFrac * (curStroke.points.length - 1))));
+          headPt = curStroke.points[maxIdx];
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = '#ea580c';
+          ctx.beginPath();
+          ctx.moveTo(curStroke.points[0].x, curStroke.points[0].y);
+          for (let p = 1; p <= maxIdx; p++) ctx.lineTo(curStroke.points[p].x, curStroke.points[p].y);
+          ctx.stroke();
+        }
+
+        // Popping stroke number badge at start of active stroke
+        const sPt = curStroke.points[0];
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.fillStyle = '#16a34a';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.arc(sPt.x, sPt.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(doneCount + 1), sPt.x, sPt.y + 0.5);
+      }
+      ctx.restore();
+
+      // Move friendly pencil overlay icon to stroke nib
+      if (pencilEl) {
+        if (headPt) {
+          pencilEl.classList.remove('hidden');
+          pencilEl.style.left = `${(headPt.x / w) * 100}%`;
+          pencilEl.style.top = `${(headPt.y / h) * 100}%`;
+        } else {
+          pencilEl.classList.add('hidden');
+        }
+      }
+    };
+
+    const runStroke = () => {
+      if (token !== this.runToken) return;
+      if (sIdx >= strokes.length) {
+        renderFrame(strokes.length, null, 1);
+        onDone();
+        return;
+      }
+      const st = strokes[sIdx];
+      const cue = cues[sIdx % Math.max(1, cues.length)] || `Stroke ${sIdx + 1}!`;
+      if (cueEl) cueEl.textContent = `Stroke ${sIdx + 1}: ${cue}`;
+      audioEngine.playPop();
+
+      let speechDone = false;
+      this.cb.speakCue(cue, () => {
+        speechDone = true;
+      });
+
+      const started = performance.now();
+      const tick = (now) => {
+        if (token !== this.runToken) return;
+        const frac = Math.min(1, (now - started) / (st.isDot ? perStrokeMs * 0.55 : perStrokeMs));
+        renderFrame(sIdx, st, frac);
+        if (frac < 1) {
+          this.rafId = requestAnimationFrame(tick);
+        } else {
+          const waitForSpeech = () => {
+            if (token !== this.runToken) return;
+            if (speechDone || performance.now() - started >= 3400) {
+              sIdx++;
+              this.addTimer(runStroke, 180);
+            } else {
+              this.addTimer(waitForSpeech, 110);
+            }
+          };
+          waitForSpeech();
+        }
+      };
+      this.rafId = requestAnimationFrame(tick);
+    };
+
+    renderFrame(0, strokes[0], 0);
+    runStroke();
+  }
+
+  runMemorySequence({ slowMode, childName, autoAdvance = false, onSlideshowComplete = null }) {
+    this.clearAsync();
+    const token = this.runToken;
+    const item = this.item;
+    if (!item) return;
+
+    const beat1Card = this.el.querySelector('#beat1Panel');
+    const beat2Card = this.el.querySelector('#beat2Panel');
+    const beat3Card = this.el.querySelector('#beat3Panel');
+    const cheerEl = this.el.querySelector('#airWriteCheerText');
+    const mode = this.learnViewMode;
+
+    const showOnly = (num) => {
+      if (beat1Card) beat1Card.classList.toggle('beat-hidden', num !== 1 && mode !== 'both');
+      if (beat2Card) beat2Card.classList.toggle('beat-hidden', num !== 2 && mode === 'picture');
+      if (beat3Card) beat3Card.classList.toggle('beat-hidden', num !== 3 && mode === 'picture');
+      this.el.querySelectorAll('.beat-card').forEach((c) => c.classList.remove('beat-focus'));
+      const active = num === 1 ? beat1Card : num === 2 ? beat2Card : beat3Card;
+      active?.classList.add('beat-focus');
+      this.renderBeatPills(num);
+    };
+
+    const startBeat3 = () => {
+      if (token !== this.runToken) return;
+      showOnly(3);
+      if (item.num && item.num >= 10) {
+        this.playCountSequence();
+      }
+      const cheer = item.mnemonicTip
+        ? `${item.mnemonicTip} ${getAirWriteCheer(this.langCfg.code, childName)}`
+        : getAirWriteCheer(this.langCfg.code, childName);
+      if (cheerEl) cheerEl.textContent = cheer;
+
+      this.cb.speakCue(getAirWriteCheer(this.langCfg.code, childName), () => {
+        if (token !== this.runToken) return;
+        if (autoAdvance && typeof onSlideshowComplete === 'function') {
+          this.addTimer(() => {
+            if (token === this.runToken && this.isPlayingSlide) onSlideshowComplete();
+          }, 2200);
+        }
+      });
+    };
+
+    const startBeat2 = () => {
+      if (token !== this.runToken) return;
+      showOnly(2);
+      this.animateStrokeMovie(token, slowMode, () => {
+        if (token !== this.runToken) return;
+        this.addTimer(startBeat3, 280);
+      });
+    };
+
+    // Start based on view toggle
+    if (mode === 'movie') {
+      startBeat2();
+      return;
+    }
+
+    // Beat 1: Recognize (Object + Sound)
+    showOnly(1);
+    this.triggerSparkle();
+    this.cb.speakItem(item, () => {
+      if (token !== this.runToken) return;
+      if (mode === 'picture') {
+        if (autoAdvance && typeof onSlideshowComplete === 'function') {
+          this.addTimer(() => {
+            if (token === this.runToken && this.isPlayingSlide) onSlideshowComplete();
+          }, 2200);
+        }
+        return;
+      }
+      this.addTimer(startBeat2, 320);
+    });
+  }
+
+  renderTensAndOnesHtml(item) {
+    const n = item.num;
+    const tens = Math.floor(n / 10);
+    const ones = n % 10;
+    let html = '';
+
+    if (n <= 10) {
+      const cols = n <= 5 ? n : 5;
+      const tokens = [];
+      for (let i = 0; i < n; i++) {
+        tokens.push(`<span class="count-token count-enter" style="animation-delay:${i * 22}ms">${item.icon}</span>`);
+      }
+      html = `<div class="count-row" style="grid-template-columns:repeat(${Math.max(1, cols)}, minmax(24px, 40px))">${tokens.join('')}</div>`;
+      return html;
+    }
+
+    // 10-50: Tens glowing bundles + Ones in a row of 5
+    const bundles = [];
+    for (let t = 0; t < tens; t++) {
+      const mini = item.icon.repeat(10);
+      bundles.push(`<div class="ten-bundle" aria-label="Group of 10"><span class="ten-bundle-tag">10</span><span class="ten-bundle-icons">${mini}</span></div>`);
+    }
+    const singles = [];
+    for (let o = 0; o < ones; o++) {
+      singles.push(`<span class="count-token count-enter">${item.icon}</span>`);
+    }
+    return `
+      <div class="tens-wrap">${bundles.join('')}</div>
+      ${ones > 0 ? `<div class="ones-wrap"><span class="ones-label">+ ${ones}:</span>${singles.join('')}</div>` : ''}
+    `;
+  }
+
+  render(item, langCfg, tabKey, index, totalCount) {
+    this.clearAsync();
+    this.item = item;
+    this.langCfg = langCfg;
+    this.tabKey = tabKey;
+    this.index = index;
+    this.totalCount = totalCount;
+    if (!item || !langCfg) return;
+
+    const isNum = !!item.num;
+    const isUr = langCfg.code === 'ur';
+    const isBlank = item.word === item.char;
+    const mnemonic = getMnemonicShape(item.mnemonicShapeId);
+
+    const headlineHtml = isNum
+      ? `<span class="num-native-big ${isUr ? 'script-ur' : ''}">${item.char}</span>${langCfg.code !== 'en' ? `<span class="num-intl-badge">${item.intlDigit}</span>` : ''}`
+      : `<div class="learn-big-glyph ${isUr ? 'script-ur' : ''}" style="color:${langCfg.color}">${item.char}</div>`;
+
+    const wordHtml = isNum
+      ? langCfg.code === 'en'
+        ? `${item.char} • ${item.word}`
+        : `${item.char} • ${item.intlDigit} • ${item.word} • ${item.phonetic}`
       : isBlank
-        ? `${item.phonetic}`
-        : `${item.phonetic} • ${item.englishMeaning}`;
+        ? `<span class="${isUr ? 'script-ur' : ''}">${item.char}</span>`
+        : `<span class="${isUr ? 'script-ur' : ''}">${highlightLeadChar(item.word, item.char)}</span>`;
+
+    const subMeta = isNum
+      ? item.mnemonicTip
+      : langCfg.code === 'en'
+        ? item.spokenLabel
+        : isBlank
+          ? item.phonetic
+          : `${item.phonetic} • ${item.englishMeaning}`;
+
+    const beat1Art = isNum
+      ? `<div class="num-beat1-hero">${headlineHtml}</div>`
+      : `<div class="learn-glyph-and-art">${headlineHtml}<div class="learn-svg-frame">${renderIllustrationHtml(item)}</div></div>`;
+
+    const beat3Visual = isNum && item.num >= 10
+      ? `<div class="tens-ones-panel">${this.renderTensAndOnesHtml(item)}<div class="count-progress-badge">${item.num} ${item.icon}</div></div>`
+      : mnemonic
+        ? `<div class="mnemonic-morph-box"><div class="mnemonic-svg anim-wiggle">${mnemonic.svg}</div><div class="mnemonic-tip">${item.mnemonicTip || mnemonic.tip}</div></div>`
+        : `<div class="mnemonic-morph-box"><div class="mnemonic-tip">${item.mnemonicTip || 'Air-write big in the sky!'}</div></div>`;
 
     this.el.innerHTML = `
-      <div class="learn-stage" id="learnStageTap" role="button" tabindex="0" aria-label="Tap to animate and hear ${item.title}" dir="${langCfg.dir}">
+      <div class="learn-stage memory-stage" dir="${langCfg.dir}">
         <div class="learn-top-meta">
           <span class="learn-group-tag">${langCfg.name} • ${item.group || tabKey}</span>
-          <span class="learn-tap-hint">Tap picture! ✨ (${index + 1}/${totalCount})</span>
-        </div>
-        <div class="learn-hero-letter-layout">
-          <div class="learn-glyph-and-art">
-            <div class="learn-big-glyph ${isUr ? 'script-ur' : ''}" style="color:${langCfg.color}">${item.char}</div>
-            <div class="learn-svg-frame">${renderIllustrationHtml(item)}</div>
+          <div class="beat-pills" aria-label="Memory steps">
+            <span class="beat-pill is-active" data-beat-pill="1">1. See</span>
+            <span class="beat-pill" data-beat-pill="2">2. Watch</span>
+            <span class="beat-pill" data-beat-pill="3">3. Remember</span>
           </div>
-          <div class="learn-word-card">
-            <div class="learn-word-native">${wordHtml}</div>
-            <div class="learn-word-meta">${metaText}</div>
+          <span class="learn-tap-hint">${index + 1}/${totalCount}</span>
+        </div>
+
+        <div class="memory-grid mode-${this.learnViewMode}" id="learnStageTap">
+          <!-- Beat 1: Recognize -->
+          <div class="beat-card beat-focus" id="beat1Panel">
+            <div class="beat-label">1. See &amp; Hear</div>
+            ${beat1Art}
+            <div class="learn-word-card">
+              <div class="learn-word-native">${wordHtml}</div>
+              <div class="learn-word-meta">${subMeta}</div>
+            </div>
+          </div>
+
+          <!-- Beat 2: Watch How to Write -->
+          <div class="beat-card" id="beat2Panel">
+            <div class="beat-label">2. Watch How to Write</div>
+            <div class="mini-notebook-box">
+              <canvas id="learnStrokeCanvas" class="mini-stroke-canvas"></canvas>
+              <div id="learnPencilActor" class="pencil-actor hidden">${renderFriendlyPencilSvg()}</div>
+            </div>
+            <div id="strokeChantCaption" class="chant-caption">${(item.strokeCues && item.strokeCues[0]) || 'Watch the pencil!'}</div>
+          </div>
+
+          <!-- Beat 3: Shape-Memory Morph & Bridge to Write -->
+          <div class="beat-card" id="beat3Panel">
+            <div class="beat-label">3. Remember &amp; Air-Write</div>
+            ${beat3Visual}
+            <div id="airWriteCheerText" class="air-write-cheer">Trace it big in the air!</div>
+            <button type="button" id="tryWritingBridgeBtn" class="btn-3d try-write-btn">✍️ Try Writing It!</button>
           </div>
         </div>
       </div>
     `;
 
-    const stage = this.el.querySelector('#learnStageTap');
-    const activate = () => {
+    this.el.querySelector('#tryWritingBridgeBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
       audioEngine.ensureCtx();
-      audioEngine.playPop();
-      this.triggerSparkle();
-      this.cb.onSpeak(item, false);
-    };
-    if (stage) {
-      stage.addEventListener('click', activate);
-      stage.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activate();
-        }
-      });
-    }
+      this.cb.onSwitchToWrite();
+    });
+
+    this.el.querySelector('#learnStageTap')?.addEventListener('click', (e) => {
+      if (e.target.closest('#tryWritingBridgeBtn')) return;
+      audioEngine.ensureCtx();
+      this.cb.onReplayMemory();
+    });
   }
 }

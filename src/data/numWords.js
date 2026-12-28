@@ -1,20 +1,17 @@
-// Native number words 1–50 + English phonetic hints for all 13 supported languages.
+// Native number words 1–50 + English phonetic hints strictly for the 10 kept languages.
 // Hindi 1–20 and Marathi 1–20 preserved verbatim from index_4.html.
 
 export const DIGIT_MAPS = {
   en: ['0','1','2','3','4','5','6','7','8','9'],
   hi: ['०','१','२','३','४','५','६','७','८','९'],
   mr: ['०','१','२','३','४','५','६','७','८','९'],
-  bn: ['০','১','২','৩','৪','৫','৬','৭','৮','৯'],
-  as: ['০','১','২','৩','৪','৫','৬','৭','৮','৯'],
   te: ['౦','౧','౨','౩','౪','౫','౬','౭','౮','౯'],
   ta: ['௦','௧','௨','௩','௪','௫','௬','௭','௮','௯'],
-  gu: ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'],
-  kn: ['೦','೧','೨','೩','೪','೫','೬','೭','೮','೯'],
-  ml: ['൦','൧','൨','൩','൪','൫','൬','൭','൮','൯'],
   pa: ['੦','੧','੨','੩','੪','੫','੬','੭','੮','੯'],
-  or: ['୦','୧','୨','୩','୪','୫','୬','୭','୮','୯'],
-  ur: ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹']
+  gu: ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'],
+  ml: ['൦','൧','൨','൩','൪','൫','൬','൭','൮','൯'],
+  ur: ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'],
+  bn: ['০','১','২','৩','৪','৫','৬','৭','৮','৯']
 };
 
 export function toNativeNumeral(lang, n) {
@@ -62,30 +59,6 @@ export const NUM_WORDS_50 = {
     ['एकेचाळीस','Ekechalis'],['बेचाळीस','Bechalis'],['त्रेचाळीस','Trechalis'],['चव्वेचाळीस','Chavvechalis'],['पंचेचाळीस','Panchechalis'],
     ['सेहेचाळीस','Sehechalis'],['सत्तेचाळीस','Sattechalis'],['अठ्ठेचाळीस','Atthechalis'],['एकोणपन्नास','Ekonpannas'],['पन्नास','Pannas']
   ],
-  bn: [
-    ['এক','Ek'],['দুই','Dui'],['তিন','Teen'],['চার','Chaar'],['পাঁচ','Paanch'],
-    ['ছয়','Chhoy'],['সাত','Saat'],['আট','Aat'],['নয়','Noy'],['দশ','Dosh'],
-    ['এগারো','Egaro'],['বারো','Baro'],['তেরো','Tero'],['চোদ্দো','Choddo'],['পনেরো','Ponero'],
-    ['ষোলো','Sholo'],['সতেরো','Shotero'],['আঠারো','Atharo'],['উনিশ','Unish'],['কুড়ি','Kuri'],
-    ['একুশ','Ekush'],['বাইশ','Baish'],['তেইশ','Teish'],['চব্বিশ','Chobbish'],['পঁচিশ','Ponchish'],
-    ['ছাব্বিশ','Chhabbish'],['সাতাশ','Shatash'],['আটাশ','Atash'],['উনত্রিশ','Untrish'],['ত্রিশ','Trish'],
-    ['একত্রিশ','Ektrish'],['বত্রিশ','Botrish'],['তেত্রিশ','Tetrish'],['চৌত্রিশ','Choutrish'],['পঁয়ত্রিশ','Poytrish'],
-    ['ছত্রিশ','Chhotrish'],['সাঁইত্রিশ','Saitrish'],['আটত্রিশ','Attrish'],['উনচল্লিশ','Unchollish'],['চল্লিশ','Chollish'],
-    ['একচল্লিশ','Ekchollish'],['বিয়াল্লিশ','Biyallish'],['তেতাল্লিশ','Tetallish'],['চুয়াল্লিশ','Chuallish'],['পঁয়তাল্লিশ','Poytallish'],
-    ['ছেচল্লিশ','Chhechollish'],['সাতচল্লিশ','Satchollish'],['আটচল্লিশ','Atchollish'],['উনপঞ্চাশ','Unponchash'],['পঞ্চাশ','Ponchash']
-  ],
-  as: [
-    ['এক','Ek'],['দুই','Dui'],['তিনি','Tini'],['চাৰি','Sari'],['পাঁচ','Paas'],
-    ['ছয়','Soy'],['সাত','Xaat'],['আঠ','Aath'],['ন','No'],['দহ','Doh'],
-    ['এঘাৰ','Egharo'],['বাৰ','Baro'],['তেৰ','Tero'],['চৈধ্য','Soidhyo'],['পোন্ধৰ','Pondhoro'],
-    ['ষোল্ল','Xollo'],['সোতৰ','Xotoro'],['ওঠৰ','Othoro'],['ঊনৈশ','Unoish'],['বিশ','Bish'],
-    ['একৈশ','Ekoish'],['বাইশ','Baish'],['তেইশ','Teish'],['চব্বিশ','Sobbish'],['পঁচিশ','Posish'],
-    ['ছাব্বিশ','Sabbish'],['সাতাইশ','Xataish'],['আঠাইশ','Athaish'],['ঊনত্ৰিশ','Unatrish'],['ত্ৰিশ','Trish'],
-    ['একত্ৰিশ','Ektrish'],['বত্ৰিশ','Botrish'],['তেত্ৰিশ','Tetrish'],['চৌত্ৰিশ','Soutrish'],['পঁয়ত্ৰিশ','Poytrish'],
-    ['ছয়ত্ৰিশ','Soytrish'],['সাতত্ৰিশ','Xaattrish'],['আঠত্ৰিশ','Aathtrish'],['ঊনচল্লিশ','Unasollish'],['চল্লিশ','Sollish'],
-    ['একচল্লিশ','Eksollish'],['বিয়াল্লিশ','Biyallish'],['তেতাল্লিশ','Tetallish'],['চৌয়াল্লিশ','Souallish'],['পঁয়তাল্লিশ','Poytallish'],
-    ['ছয়চল্লিশ','Soysollish'],['সাতচল্লিশ','Xaatsollish'],['আঠচল্লিশ','Aathsollish'],['ঊনপঞ্চাশ','Unaponchash'],['পঞ্চাশ','Ponchash']
-  ],
   te: [
     ['ఒకటి','Okati'],['రెండు','Rendu'],['మూడు','Moodu'],['నాలుగు','Naalugu'],['ఐదు','Aidu'],
     ['ఆరు','Aaru'],['ఏడు','Edu'],['ఎనిమిది','Enimidi'],['తొమ్మిది','Tommidi'],['పది','Padi'],
@@ -110,6 +83,18 @@ export const NUM_WORDS_50 = {
     ['நாற்பத்தொன்று','Naarpathondru'],['நாற்பத்திரண்டு','Naarpathirandu'],['நாற்பத்து மூன்று','Naarpathu Moondru'],['நாற்பத்து நான்கு','Naarpathu Naanku'],['நாற்பத்து ஐந்து','Naarpathu Ainthu'],
     ['நாற்பத்து ஆறு','Naarpathu Aaru'],['நாற்பத்து ஏழு','Naarpathu Ezhu'],['நாற்பத்து எட்டு','Naarpathu Ettu'],['நாற்பத்து ஒன்பது','Naarpathu Onbathu'],['ஐம்பது','Aimbathu']
   ],
+  pa: [
+    ['ਇੱਕ','Ikk'],['ਦੋ','Do'],['ਤਿੰਨ','Tinn'],['ਚਾਰ','Chaar'],['ਪੰਜ','Panj'],
+    ['ਛੇ','Chhe'],['ਸੱਤ','Satt'],['ਅੱਠ','Atth'],['ਨੌਂ','Naun'],['ਦਸ','Das'],
+    ['ਗਿਆਰਾਂ','Giyaaraan'],['ਬਾਰਾਂ','Baaraan'],['ਤੇਰਾਂ','Teraan'],['ਚੌਦਾਂ','Chaudaan'],['ਪੰਦਰਾਂ','Pandraan'],
+    ['ਸੋਲਾਂ','Solaan'],['ਸਤਾਰਾਂ','Sataaraan'],['ਅਠਾਰਾਂ','Athaaraan'],['ਉੱਨੀ','Unni'],['ਵੀਹ','Veeh'],
+    ['ਇੱਕੀ','Ikki'],['ਬਾਈ','Baai'],['ਤੇਈ','Tei'],['ਚੌਵੀ','Chauvi'],['ਪੱਚੀ','Pachchi'],
+    ['ਛੱਬੀ','Chhabbi'],['ਸਤਾਈ','Satai'],['ਅਠਾਈ','Athai'],['ਉਣੱਤੀ','Unatti'],['ਤੀਹ','Teeh'],
+    ['ਇਕੱਤੀ','Ikatti'],['ਬੱਤੀ','Batti'],['ਤੇਤੀ','Teti'],['ਚੌਂਤੀ','Chaunti'],['ਪੈਂਤੀ','Painti'],
+    ['ਛੱਤੀ','Chhatti'],['ਸੈਂਤੀ','Sainti'],['ਅਠੱਤੀ','Atthatti'],['ਉਣਤਾਲੀ','Untaali'],['ਚਾਲੀ','Chaali'],
+    ['ਇਕਤਾਲੀ','Iktaali'],['ਬਿਆਲੀ','Biaali'],['ਤਰਤਾਲੀ','Tartaali'],['ਚੁਤਾਲੀ','Chutaali'],['ਪੰਜਤਾਲੀ','Panjtaali'],
+    ['ਛਿਆਲੀ','Chhiaali'],['ਸੰਤਾਲੀ','Santaali'],['ਅਠਤਾਲੀ','Athtaali'],['ਉਣੰਜਾ','Unanja'],['ਪੰਜਾਹ','Panjaah']
+  ],
   gu: [
     ['એક','Ek'],['બે','Be'],['ત્રણ','Tran'],['ચાર','Chaar'],['પાંચ','Paanch'],
     ['છ','Chha'],['સાત','Saat'],['આઠ','Aath'],['નવ','Nav'],['દસ','Das'],
@@ -121,18 +106,6 @@ export const NUM_WORDS_50 = {
     ['છત્રીસ','Chhatrees'],['સાડત્રીસ','Saadtrees'],['આડત્રીસ','Aadtrees'],['ઓગણચાલીસ','Oganchalis'],['ચાલીસ','Chaalis'],
     ['એકતાલીસ','Ektaalis'],['બેતાલીસ','Betaalis'],['તેતાલીસ','Tetaalis'],['ચુંમાલીસ','Chunmaalis'],['પિસ્તાલીસ','Pistaalis'],
     ['છેતાલીસ','Chhetaalis'],['સુડતાલીસ','Sudtaalis'],['અડતાલીસ','Adtaalis'],['ઓગણપચાસ','Oganpachaas'],['પચાસ','Pachaas']
-  ],
-  kn: [
-    ['ಒಂದು','Ondu'],['ಎರಡು','Eradu'],['ಮೂರು','Mooru'],['ನಾಲ್ಕು','Naalku'],['ಐದು','Aidu'],
-    ['ಆರು','Aaru'],['ಏಳು','Elu'],['ಎಂಟು','Entu'],['ಒಂಬತ್ತು','Ombattu'],['ಹತ್ತು','Hattu'],
-    ['ಹನ್ನೊಂದು','Hannondu'],['ಹನ್ನೆರಡು','Hanneradu'],['ಹದಿಮೂರು','Hadimooru'],['ಹದಿನಾಲ್ಕು','Hadinaalku'],['ಹದಿನೈದು','Hadinaidu'],
-    ['ಹದಿನಾರು','Hadinaaru'],['ಹದಿನೇಳು','Hadinelu'],['ಹದಿನೆಂಟು','Hadinentu'],['ಹತ್ತೊಂಬತ್ತು','Hattombattu'],['ಇಪ್ಪತ್ತು','Ippattu'],
-    ['ಇಪ್ಪತ್ತೊಂದು','Ippattondu'],['ಇಪ್ಪತ್ತೆರಡು','Ippatteradu'],['ಇಪ್ಪತ್ತಮೂರು','Ippattamooru'],['ಇಪ್ಪತ್ತನಾಲ್ಕು','Ippattanaalku'],['ಇಪ್ಪತ್ತೈದು','Ippattaidu'],
-    ['ಇಪ್ಪತ್ತಾರು','Ippattaaru'],['ಇಪ್ಪತ್ತೇಳು','Ippattelu'],['ಇಪ್ಪತ್ತೆಂಟು','Ippattentu'],['ಇಪ್ಪತ್ತೊಂಬತ್ತು','Ippattombattu'],['ಮೂವತ್ತು','Moovattu'],
-    ['ಮೂವತ್ತೊಂದು','Moovattondu'],['ಮೂವತ್ತೆರಡು','Moovatteradu'],['ಮೂವತ್ತಮೂರು','Moovattamooru'],['ಮೂವತ್ತನಾಲ್ಕು','Moovattanaalku'],['ಮೂವತ್ತೈದು','Moovattaidu'],
-    ['ಮೂವತ್ತಾರು','Moovattaaru'],['ಮೂವತ್ತೇಳು','Moovattelu'],['ಮೂವತ್ತೆಂಟು','Moovattentu'],['ಮೂವತ್ತೊಂಬತ್ತು','Moovattombattu'],['ನಲವತ್ತು','Nalavattu'],
-    ['ನಲವತ್ತೊಂದು','Nalavattondu'],['ನಲವತ್ತೆರಡು','Nalavatteradu'],['ನಲವತ್ತಮೂರು','Nalavattamooru'],['ನಲವತ್ತನಾಲ್ಕು','Nalavattanaalku'],['ನಲವತ್ತೈದು','Nalavattaidu'],
-    ['ನಲವತ್ತಾರು','Nalavattaaru'],['ನಲವತ್ತೇಳು','Nalavattelu'],['ನಲವತ್ತೆಂಟು','Nalavattentu'],['ನಲವತ್ತೊಂಬತ್ತು','Nalavattombattu'],['ಐವತ್ತು','Aivattu']
   ],
   ml: [
     ['ഒന്ന്','Onnu'],['രണ്ട്','Randu'],['മൂന്ന്','Moonnu'],['നാല്','Naalu'],['അഞ്ച്','Anchu'],
@@ -146,33 +119,9 @@ export const NUM_WORDS_50 = {
     ['നാൽപ്പത്തിയൊന്ന്','Naalppathiyonnu'],['നാൽപ്പത്തിരണ്ട്','Naalppathirandu'],['നാൽപ്പത്തിമൂന്ന്','Naalppathimoonnu'],['നാൽപ്പത്തിനാല്','Naalppathinaalu'],['നാൽപ്പത്തിയഞ്ച്','Naalppathiyanchu'],
     ['നാൽപ്പത്തിയാറ്','Naalppathiyaaru'],['നാൽപ്പത്തിയേഴ്','Naalppathiyezhu'],['നാൽപ്പത്തിയെട്ട്','Naalppathiyettu'],['നാൽപ്പത്തിയൊൻപത്','Naalppathiyonpathu'],['അൻപത്','Anpathu']
   ],
-  pa: [
-    ['ਇੱਕ','Ikk'],['ਦੋ','Do'],['ਤਿੰਨ','Tinn'],['ਚਾਰ','Chaar'],['ਪੰਜ','Panj'],
-    ['ਛੇ','Chhe'],['ਸੱਤ','Satt'],['ਅੱਠ','Atth'],['ਨੌਂ','Naun'],['ਦਸ','Das'],
-    ['ਗਿਆਰਾਂ','Giyaaraan'],['ਬਾਰਾਂ','Baaraan'],['ਤੇਰਾਂ','Teraan'],['ਚੌਦਾਂ','Chaudaan'],['ਪੰਦਰਾਂ','Pandraan'],
-    ['ਸੋਲਾਂ','Solaan'],['ਸਤਾਰਾਂ','Sataaraan'],['ਅਠਾਰਾਂ','Athaaraan'],['ਉੱਨੀ','Unni'],['ਵੀਹ','Veeh'],
-    ['ਇੱਕੀ','Ikki'],['ਬਾਈ','Baai'],['ਤੇਈ','Tei'],['ਚੌਵੀ','Chauvi'],['ਪੱਚੀ','Pachchi'],
-    ['ਛੱਬੀ','Chhabbi'],['ਸਤਾਈ','Satai'],['ਅਠਾਈ','Athai'],['ਉਣੱਤੀ','Unatti'],['ਤੀਹ','Teeh'],
-    ['ਇਕੱਤੀ','Ikatti'],['ਬੱਤੀ','Batti'],['ਤੇਤੀ','Teti'],['ਚੌਂਤੀ','Chaunti'],['ਪੈਂਤੀ','Painti'],
-    ['ਛੱਤੀ','Chhatti'],['ਸੈਂਤੀ','Sainti'],['ਅਠੱਤੀ','Atthatti'],['ਉਣਤਾਲੀ','Untaali'],['ਚਾਲੀ','Chaali'],
-    ['ਇਕਤਾਲੀ','Iktaali'],['ਬਿਆਲੀ','Biaali'],['ਤਰਤਾਲੀ','Tartaali'],['ਚੁਤਾਲੀ','Chutaali'],['ਪੰਜਤਾਲੀ','Panjtaali'],
-    ['ਛਿਆਲੀ','Chhiaali'],['ਸੰਤਾਲੀ','Santaali'],['ਅਠਤਾਲੀ','Athtaali'],['ਉਣੰਜਾ','Unanja'],['ਪੰਜਾਹ','Panjaah']
-  ],
-  or: [
-    ['ଏକ','Eka'],['ଦୁଇ','Dui'],['ତିନି','Tini'],['ଚାରି','Chari'],['ପାଞ୍ଚ','Paancha'],
-    ['ଛଅ','Chhaa'],['ସାତ','Saata'],['ଆଠ','Aatha'],['ନଅ','Naa'],['ଦଶ','Dasha'],
-    ['ଏଗାର','Egara'],['ବାର','Bara'],['ତେର','Tera'],['ଚଉଦ','Chauda'],['ପନ୍ଦର','Pandara'],
-    ['ଷୋହଳ','Sohala'],['ସତର','Satara'],['ଅଠର','Athara'],['ଉଣେଇଶ','Uneisha'],['କୋଡ଼ିଏ','Kodie'],
-    ['ଏକୋଇଶ','Ekoisha'],['ବାଇଶ','Baisha'],['ତେଇଶ','Teisha'],['ଚବିଶ','Chabisha'],['ପଚିଶ','Pachisha'],
-    ['ଛବିଶ','Chhabisha'],['ସତାଇଶ','Sataisha'],['ଅଠାଇଶ','Athaisha'],['ଅଣତିରିଶ','Anatirisha'],['ତିରିଶ','Tirisha'],
-    ['ଏକତିରିଶ','Ekatirisha'],['ବତିଶ','Batisha'],['ତେତିଶ','Tetisha'],['ଚଉତିଶ','Chautisha'],['ପଇଁତିରିଶ','Paintirisha'],
-    ['ଛତିଶ','Chhatisha'],['ସଇଁତିରିଶ','Saintirisha'],['ଅଠତିରିଶ','Athatirisha'],['ଅଣଚାଳିଶ','Anachalisha'],['ଚାଳିଶ','Chalisha'],
-    ['ଏକଚାଳିଶ','Ekachalisha'],['ବୟାଳିଶ','Bayalisha'],['ତେୟାଳିଶ','Teyalisha'],['ଚଉରାଳିଶ','Chouralisha'],['ପଇଁଚାଳିଶ','Painchalisha'],
-    ['ଛୟାଳିଶ','Chhayalisha'],['ସତଚାଳିଶ','Satchalisha'],['ଅଠଚାଳିଶ','Athachalisha'],['ଅଣଚାଶ','Anachasha'],['ପଚାଶ','Pachasha']
-  ],
   ur: [
     ['ایک','Ek'],['دو','Do'],['تین','Teen'],['چار','Chaar'],['پانچ','Paanch'],
-    ['چھ','Chhe'],['سات','Saat'],['آٹھ','Aath'],['نو','Nau'],['দس'.replace('দ','د'),'Das'],
+    ['چھ','Chhe'],['سات','Saat'],['آٹھ','Aath'],['نو','Nau'],['دس','Das'],
     ['گیارہ','Gyaarah'],['بارہ','Baarah'],['تیرہ','Terah'],['چودہ','Chaudah'],['پندرہ','Pandrah'],
     ['سولہ','Solah'],['سترہ','Satrah'],['اٹھارہ','Athaarah'],['انیس','Unnees'],['بیس','Bees'],
     ['اکیس','Ikkees'],['بائیس','Baaees'],['تئیس','Te-ees'],['چوبیس','Chaubees'],['پچیس','Pachchees'],
@@ -181,7 +130,17 @@ export const NUM_WORDS_50 = {
     ['چھتیس','Chhattees'],['سینتیس','Saintees'],['اڑتیس','Adtees'],['انتالیس','Untaalees'],['چالیس','Chaalees'],
     ['اکتالیس','Ikataalees'],['بیالیس','Bayaalees'],['تینتالیس','Taintaalees'],['چوالیس','Chawaalees'],['پینتالیس','Paintaalees'],
     ['چھیالیس','Chhiyaalees'],['سینتالیس','Saintaalees'],['اڑتالیس','Adtaalees'],['انچاس','Unchaas'],['پچاس','Pachaas']
+  ],
+  bn: [
+    ['এক','Ek'],['দুই','Dui'],['তিন','Teen'],['চার','Chaar'],['পাঁচ','Paanch'],
+    ['ছয়','Chhoy'],['সাত','Saat'],['আট','Aat'],['নয়','Noy'],['দশ','Dosh'],
+    ['এগারো','Egaro'],['বারো','Baro'],['তেরো','Tero'],['চোদ্দো','Choddo'],['পনেরো','Ponero'],
+    ['ষোলো','Sholo'],['সতেরো','Shotero'],['আঠারো','Atharo'],['উনিশ','Unish'],['কুড়ি','Kuri'],
+    ['একুশ','Ekush'],['বাইশ','Baish'],['তেইশ','Teish'],['চব্বিশ','Chobbish'],['পঁচিশ','Ponchish'],
+    ['ছাব্বিশ','Chhabbish'],['সাতাশ','Shatash'],['আটাশ','Atash'],['উনত্রিশ','Untrish'],['ত্রিশ','Trish'],
+    ['একত্রিশ','Ektrish'],['বত্রিশ','Botrish'],['তেত্রিশ','Tetrish'],['চৌত্রিশ','Choutrish'],['পঁয়ত্রিশ','Poytrish'],
+    ['ছত্রিশ','Chhotrish'],['সাঁইত্রিশ','Saitrish'],['আটত্রিশ','Attrish'],['উনচল্লিশ','Unchollish'],['চল্লিশ','Chollish'],
+    ['একচল্লিশ','Ekchollish'],['বিয়াল্লিশ','Biyallish'],['তেতাল্লিশ','Tetallish'],['চুয়াল্লিশ','Chuallish'],['পঁয়তাল্লিশ','Poytallish'],
+    ['ছেচল্লিশ','Chhechollish'],['সাতচল্লিশ','Satchollish'],['আটচল্লিশ','Atchollish'],['উনপঞ্চাশ','Unponchash'],['পঞ্চাশ','Ponchash']
   ]
 };
-// Fix Urdu 10 cleanly
-NUM_WORDS_50.ur[9] = ['دس', 'Das'];
