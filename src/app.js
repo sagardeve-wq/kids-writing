@@ -585,11 +585,33 @@ function refreshWelcome() {
   });
 }
 
-function openStudio() {
+let lastStudioOpenerId = null;
+
+function closeStudio({ restoreFocus = true } = {}) {
+  const backdrop = document.getElementById('studioModalBackdrop');
+  if (!backdrop || backdrop.classList.contains('hidden')) return;
+  if (typeof backdrop.__studioStopPreview === 'function') {
+    backdrop.__studioStopPreview();
+  }
+  backdrop.classList.add('hidden');
+  if (state.inWelcome) refreshWelcome();
+  else renderActiveStage(false, false);
+
+  const openerId = lastStudioOpenerId;
+  lastStudioOpenerId = null;
+  if (restoreFocus && openerId) {
+    document.getElementById(openerId)?.focus({ preventScroll: true });
+  }
+}
+
+function openStudio(triggerEl) {
   learnCtrl?.stopSlideshow();
   ttsEngine.cancel();
   const backdrop = document.getElementById('studioModalBackdrop');
   if (!backdrop) return;
+  const activeEl = triggerEl || document.activeElement;
+  lastStudioOpenerId = activeEl && activeEl.id ? activeEl.id : null;
+
   openStrokeStudioModal(backdrop, {
     initialLang: state.lang,
     initialTab: state.tab,
@@ -597,6 +619,46 @@ function openStudio() {
     onChanged: () => {
       if (state.inWelcome) refreshWelcome();
       else renderActiveStage(false, false);
+    },
+    onClose: () => closeStudio({ restoreFocus: true }),
+    onPracticeChar: ({ lang, tab, ch }) => {
+      if (!LANGUAGES[lang]) return;
+      const cfg = LANGUAGES[lang];
+      let targetTab = tab;
+      let targetIdx = 0;
+
+      if (tab === 'digits') {
+        targetTab = 'n1_10';
+        const list = cfg.items.n1_10 || [];
+        const exactIdx = list.findIndex((it) => it.char === ch);
+        if (exactIdx >= 0) {
+          targetIdx = exactIdx;
+        } else {
+          // Digit 0 appears inside 10, 20, 30, 40, 50
+          targetIdx = Math.max(0, list.findIndex((it) => it.num === 10));
+        }
+      } else {
+        const list = cfg.items[targetTab] || [];
+        targetIdx = Math.max(0, list.findIndex((it) => it.char === ch));
+      }
+
+      state.lang = lang;
+      state.tab = targetTab;
+      if (isItemLocked(targetIdx)) {
+        state.index = 0;
+        saveState(state);
+        closeStudio({ restoreFocus: false });
+        showToast(`Saved ${ch}! Unlock Full Kit to practice it.`);
+        openUnlock();
+        return;
+      }
+
+      state.index = targetIdx;
+      saveState(state);
+      lastStudioOpenerId = null;
+      if (typeof backdrop.__studioStopPreview === 'function') backdrop.__studioStopPreview();
+      backdrop.classList.add('hidden');
+      enterApp();
     }
   });
 }
@@ -650,15 +712,19 @@ function initApp() {
   ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop', 'studioModalBackdrop'].forEach((id) => {
     const el = document.getElementById(id);
     el?.addEventListener('click', (e) => {
-      if (e.target === el) el.classList.add('hidden');
+      if (e.target === el) {
+        if (id === 'studioModalBackdrop') closeStudio({ restoreFocus: true });
+        else el.classList.add('hidden');
+      }
     });
   });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop', 'studioModalBackdrop'].forEach((id) => {
+      ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop'].forEach((id) => {
         document.getElementById(id)?.classList.add('hidden');
       });
+      closeStudio({ restoreFocus: true });
     }
   });
 
