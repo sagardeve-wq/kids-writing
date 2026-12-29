@@ -1,7 +1,8 @@
 import { renderIllustrationHtml } from './illustrations.js';
 import { getMnemonicShape, renderFriendlyPencilSvg } from './mnemonicShapes.js';
-import { getAirWriteCheer } from '../data/strokeCues.js';
+import { getAirWriteCheer, getStrokeCuesForItem } from '../data/strokeCues.js';
 import { getRawStrokesForChar } from './printWorkbook.js';
+import { getCustomStrokes } from '../utils/customStrokes.js';
 import { getNotebookLayout, getMathsBoxes, parsePathString, mapPointToLayout, mapDigitPoint } from '../utils/geometry.js';
 import { audioEngine } from '../utils/audioEngine.js';
 
@@ -274,7 +275,10 @@ export class LearnStageController {
       return;
     }
 
-    const cues = this.item.strokeCues || [];
+    const customOv = !this.item.num ? getCustomStrokes(this.langCfg.code, this.tabKey, this.item.char) : null;
+    const cues = customOv
+      ? getStrokeCuesForItem({ ...this.item, category: 'custom', strokes: customOv }, this.langCfg.code)
+      : (this.item.strokeCues || []);
     const basePxPerSec = slowMode ? 120 : 195; // ~1.6x slower in Slow mode!
     const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     let sIdx = 0;

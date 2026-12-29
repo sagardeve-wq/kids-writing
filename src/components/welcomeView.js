@@ -1,11 +1,13 @@
 import { APP_CONFIG, APP_ICON_SVG } from '../config.js';
 import { DEVA_REGEX, latinToDevanagari, devaToLatin } from '../utils/transliterate.js';
 import { LANGUAGES, POPULAR_LANG_CODES, MORE_LANG_CODES } from '../data/languages/index.js';
+import { countCustomStrokes } from '../utils/customStrokes.js';
 
 export function renderWelcomeView(container, state, handlers) {
   const activeLang = LANGUAGES[state.lang] || LANGUAGES.en;
   const letterTabs = activeLang.tabs.filter((t) => !t.isNumber);
   const numberTabs = activeLang.tabs.filter((t) => t.isNumber);
+  const customCount = countCustomStrokes();
 
   const renderLangGroup = (codes) =>
     codes
@@ -122,6 +124,9 @@ export function renderWelcomeView(container, state, handlers) {
           ${state.isProUnlocked ? '' : `<button type="button" id="welcomeUnlockBtn" class="btn-3d btn-unlock-cta">🔓 Unlock Full Kit (${APP_CONFIG.PRICE_LABEL})</button>`}
           <button type="button" id="welcomePdfBtn" class="btn-3d btn-pdf-cta">📄 Printable A4 PDF</button>
         </div>
+        <button type="button" id="welcomeStudioBtn" class="btn-3d btn-studio-cta">
+          ✍️ Record Your Own Hand (Stroke Studio)${customCount ? ` · ${customCount} saved` : ''}
+        </button>
       </div>
     </div>
 
@@ -170,5 +175,6 @@ export function renderWelcomeView(container, state, handlers) {
   container.querySelector('#startAppBtn')?.addEventListener('click', handlers.onStart);
   container.querySelector('#welcomeUnlockBtn')?.addEventListener('click', handlers.onOpenUnlock);
   container.querySelector('#welcomePdfBtn')?.addEventListener('click', handlers.onOpenPdf);
+  container.querySelector('#welcomeStudioBtn')?.addEventListener('click', handlers.onOpenStudio);
   container.querySelector('#welcomeCreditBtn')?.addEventListener('click', handlers.onOpenContact);
 }

@@ -2,8 +2,11 @@ import { APP_CONFIG } from '../config.js';
 import { parsePathString, getMathsBoxes, getNotebookLayout, mapPointToLayout, mapDigitPoint } from '../utils/geometry.js';
 import { extractGlyphCenterlineStrokes } from '../utils/glyphSkeleton.js';
 import { trackEvent } from '../utils/analytics.js';
+import { getCustomStrokes } from '../utils/customStrokes.js';
 
 export function getRawStrokesForChar(ch, langCfg, tab, item) {
+  const custom = getCustomStrokes(langCfg.code, tab, ch);
+  if (custom && custom.length > 0) return custom;
   if (tab === 'ABC') return langCfg.strokeMaps?.ABC?.[ch] || [];
   if (tab === 'abc') return langCfg.strokeMaps?.abc?.[ch] || [];
   const isNum = tab === '123' || tab === 'num' || /^n\d+_\d+$/.test(tab);
