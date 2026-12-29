@@ -9,6 +9,7 @@ import { renderWelcomeView } from './components/welcomeView.js';
 import { LearnStageController } from './components/learnStage.js';
 import { WriteNotebookController } from './components/writeNotebook.js';
 import { openPickerModal, openContactModal, openUnlockModal, openPdfModal } from './components/modals.js';
+import { openStrokeStudioModal } from './components/strokeStudio.js';
 import { launchConfetti } from './components/confetti.js';
 
 const saved = loadSavedState();
@@ -579,7 +580,24 @@ function refreshWelcome() {
     onStart: enterApp,
     onOpenUnlock: openUnlock,
     onOpenPdf: openPdf,
+    onOpenStudio: openStudio,
     onOpenContact: openContact
+  });
+}
+
+function openStudio() {
+  learnCtrl?.stopSlideshow();
+  ttsEngine.cancel();
+  const backdrop = document.getElementById('studioModalBackdrop');
+  if (!backdrop) return;
+  openStrokeStudioModal(backdrop, {
+    initialLang: state.lang,
+    initialTab: state.tab,
+    showToast,
+    onChanged: () => {
+      if (state.inWelcome) refreshWelcome();
+      else renderActiveStage(false, false);
+    }
   });
 }
 
@@ -629,7 +647,7 @@ function initApp() {
     }
   });
 
-  ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop'].forEach((id) => {
+  ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop', 'studioModalBackdrop'].forEach((id) => {
     const el = document.getElementById(id);
     el?.addEventListener('click', (e) => {
       if (e.target === el) el.classList.add('hidden');
@@ -638,7 +656,7 @@ function initApp() {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop'].forEach((id) => {
+      ['pickerModal', 'contactModalBackdrop', 'unlockModalBackdrop', 'pdfModalBackdrop', 'studioModalBackdrop'].forEach((id) => {
         document.getElementById(id)?.classList.add('hidden');
       });
     }
@@ -646,6 +664,13 @@ function initApp() {
 
   checkMagicAutoUnlock(handleUnlockSuccess);
   refreshWelcome();
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('studio') === '1' || window.location.hash === '#studio') {
+      openStudio();
+    }
+  } catch (_err) {}
 }
 
 if (document.readyState === 'loading') {

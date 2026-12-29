@@ -1,5 +1,5 @@
-// Natural right-to-left (RTL) Perso-Arabic Naskh handwriting stroke paths for Urdu
-// All main body strokes flow RIGHT -> LEFT (top-to-bottom where appropriate);
+// Continuous RTL Perso-Arabic Naskh handwriting stroke paths for Urdu
+// All main letter bodies flow in ONE continuous RIGHT -> LEFT stroke (including ط!);
 // dots, madda, toe marks, and kaf/gaf slashes are drawn LAST.
 
 const BOAT_WIDE = 'M 80 48 C 80 70 20 70 20 48';
@@ -8,7 +8,7 @@ const DAL_BODY = 'M 40 32 C 62 36 70 60 44 70 L 30 70';
 const RA_BODY = 'M 64 38 C 66 60 52 76 30 78';
 const SIN_BODY = 'M 82 44 C 82 60 68 60 68 46 C 68 60 54 60 54 46 C 54 64 40 82 24 72 C 18 68 18 56 22 50';
 const SAD_BODY = 'M 54 54 C 58 34 84 36 82 52 C 78 62 56 62 52 54 C 48 68 38 82 22 72 C 16 66 18 54 22 48';
-const TOY_BODY = ['M 44 18 L 44 68', 'M 44 50 C 56 36 80 42 74 58 C 68 70 42 68 24 68'];
+const TOY_BODY = 'M 44 18 L 44 68 L 44 50 C 56 36 80 42 74 58 C 68 70 42 68 24 68';
 const AIN_BODY = 'M 68 30 C 48 24 38 40 56 48 C 34 52 28 74 48 82 C 64 88 76 80 78 72';
 const FA_LOOP = 'M 72 48 C 62 48 60 30 74 30 C 84 30 84 46 74 56 C 62 68 24 68 20 52';
 const QAF_BODY = 'M 68 42 C 58 42 56 24 68 24 C 78 24 78 44 66 62 C 54 80 28 80 26 56';
@@ -40,8 +40,8 @@ export const UR_STROKES = {
   'ش': [SIN_BODY, 'DOT 74 34', 'DOT 58 34', 'DOT 66 22'],
   'ص': [SAD_BODY],
   'ض': [SAD_BODY, 'DOT 66 26'],
-  'ط': TOY_BODY,
-  'ظ': [...TOY_BODY, 'DOT 68 28'],
+  'ط': [TOY_BODY],
+  'ظ': [TOY_BODY, 'DOT 68 28'],
   'ع': [AIN_BODY],
   'غ': [AIN_BODY, 'DOT 56 18'],
   'ف': [FA_LOOP, 'DOT 72 18'],

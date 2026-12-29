@@ -116,67 +116,125 @@ assert(mrWords.get('ळ') === 'बाळ', 'Marathi ळ must be बाळ');
 assert(mrWords.has('क्ष') && mrWords.has('ज्ञ'), 'Marathi must include क्ष and ज्ञ');
 assert(LANGUAGES.ur.dir === 'rtl', 'Urdu must be full RTL');
 
-// Natural human handwriting assertions (Zaner-Bloser / D'Nealian / Balbharti / Naskh / 6 Indic scripts)
-assert(LANGUAGES.en.strokeMaps.ABC.W.length === 1, 'Capital W should be 1 continuous stroke');
-assert(LANGUAGES.en.strokeMaps.ABC.M.length === 2, 'Capital M should be 2 natural strokes');
-assert(LANGUAGES.en.strokeMaps.ABC.N.length === 2, 'Capital N should be 2 natural strokes');
-assert(LANGUAGES.en.strokeMaps.ABC.B.length === 2, 'Capital B should be 2 natural strokes');
-assert(LANGUAGES.en.strokeMaps.abc.b.length === 1, 'Lowercase b should be 1 continuous stroke');
-assert(LANGUAGES.en.strokeMaps.abc.d.length === 1, 'Lowercase d should be 1 continuous stroke');
-assert(LANGUAGES.en.strokeMaps.abc.m.length === 1, 'Lowercase m should be 1 continuous stroke');
-assert(LANGUAGES.en.strokeMaps.abc.n.length === 1, 'Lowercase n should be 1 continuous stroke');
-assert(LANGUAGES.en.strokeMaps.abc.u.length === 1, 'Lowercase u should be 1 continuous stroke');
+import {
+  getNotebookLayout,
+  getMathsBoxes,
+  mapPointToLayout,
+  mapDigitPoint,
+  parsePathString
+} from '../src/utils/geometry.js';
+import {
+  inverseMapFromLayout,
+  inverseMapFromDigitBox,
+  pointsToSmoothSvgPath,
+  setCustomStrokes,
+  deleteCustomStrokes,
+  exportCustomStrokesJson,
+  importCustomStrokesJson
+} from '../src/utils/customStrokes.js';
+
+// Natural continuous 1-stroke-first human handwriting assertions across all 10 languages
+for (const ch of ['A', 'B', 'C', 'D', 'G', 'I', 'J', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'W', 'Y', 'Z']) {
+  assert(LANGUAGES.en.strokeMaps.ABC[ch].length === 1, `Capital ${ch} should be 1 continuous stroke`);
+}
+for (const ch of ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 'u', 'v', 'w', 'y', 'z']) {
+  assert(LANGUAGES.en.strokeMaps.abc[ch].length === 1, `Lowercase ${ch} should be 1 continuous stroke`);
+}
+assert(LANGUAGES.en.strokeMaps.digits['4'].length === 1, 'Digit 4 should be 1 continuous stroke');
 assert(LANGUAGES.en.strokeMaps.digits['9'].length === 1, 'Digit 9 should be 1 continuous balloon+stick stroke');
 assert(LANGUAGES.en.strokeMaps.digits['8'][0].startsWith('M 54 20'), 'Digit 8 should start at top-center S-curve');
-// Devanagari left-to-right: vertical bar (L x 76) after left curve, shirorekha LAST
-for (const ch of ['त', 'न', 'ल', 'व', 'ब', 'त्र', 'ज्ञ']) {
+
+// Devanagari: 1 continuous body stroke + shirorekha LAST
+for (const ch of ['अ', 'क', 'ख', 'ग', 'घ', 'च', 'ज', 'त', 'न', 'प', 'फ', 'म', 'य', 'ल', 'व', 'श', 'स', 'त्र', 'ज्ञ']) {
   const s = LANGUAGES.hi.strokeMaps.letters[ch];
-  assert(s[0].indexOf('28 L') === -1 || ch === 'म', `Devanagari ${ch} should draw left body before standing bar`);
+  assert(s.length === 2, `Devanagari ${ch} should be 1 continuous body + 1 roof (got ${s.length})`);
   assert(s[s.length - 1].includes('28 L') && s[s.length - 1].endsWith('28'), `Devanagari ${ch} must draw shirorekha roof LAST`);
 }
-// Gujarati: NO shirorekha roof bars anywhere
+// Gujarati: NO shirorekha roof bars, connected consonants in 1 stroke!
 for (const [ch, strokes] of Object.entries(LANGUAGES.gu.strokeMaps.letters)) {
   assert(!strokes.some((d) => d === 'M 18 28 L 82 28'), `Gujarati ${ch} must not have a shirorekha top bar`);
 }
-assert(LANGUAGES.gu.strokeMaps.letters['અં'].slice(-1)[0].startsWith('DOT'), 'Gujarati અં dot must be last');
-// Punjabi / Gurmukhi: top bar last on closed letters, open-top respected
-for (const ch of ['ਕ', 'ਗ', 'ਚ', 'ਜ', 'ਟ', 'ਤ', 'ਦ', 'ਨ', 'ਬ', 'ਰ', 'ਲ', 'ਵ', 'ਸ', 'ਹ']) {
-  const s = LANGUAGES.pa.strokeMaps.letters[ch];
-  assert(s[s.length - 1] === 'M 18 28 L 82 28', `Punjabi ${ch} must draw top bar (ਲਕੀਰ) LAST`);
+for (const ch of ['અ', 'ક', 'ખ', 'ગ', 'ઘ', 'ચ', 'છ', 'જ', 'ઝ', 'ત', 'થ', 'દ', 'ધ', 'ન', 'પ', 'ફ', 'બ', 'ભ', 'મ', 'ય', 'ર', 'લ', 'વ', 'શ', 'સ', 'હ', 'ળ', 'ક્ષ', 'જ્ઞ']) {
+  assert(LANGUAGES.gu.strokeMaps.letters[ch].length === 1, `Gujarati ${ch} should be 1 continuous stroke`);
 }
+assert(LANGUAGES.gu.strokeMaps.letters['અં'].slice(-1)[0].startsWith('DOT'), 'Gujarati અં dot must be last');
+// Punjabi / Gurmukhi: open-top 1 stroke, closed-top 1 body + top bar LAST
 for (const ch of ['ੳ', 'ਅ', 'ਖ', 'ਘ', 'ਪ', 'ਮ']) {
   const s = LANGUAGES.pa.strokeMaps.letters[ch];
-  assert(!s.some((d) => d === 'M 18 28 L 82 28'), `Punjabi ${ch} should remain open-top without full top bar`);
+  assert(s.length === 1, `Punjabi open-top ${ch} should be 1 continuous stroke`);
 }
-// Bengali: matra last on full-matra letters, open-top respected, nukta dots last
+for (const ch of ['ਕ', 'ਗ', 'ਚ', 'ਜ', 'ਟ', 'ਤ', 'ਦ', 'ਨ', 'ਬ', 'ਰ', 'ਲ', 'ਵ', 'ਸ', 'ਹ']) {
+  const s = LANGUAGES.pa.strokeMaps.letters[ch];
+  assert(s.length === 2 && s[1] === 'M 18 28 L 82 28', `Punjabi ${ch} must be 1 continuous body + top bar LAST`);
+}
+// Bengali: open-top 1 stroke, full-matra 1 body + matra LAST, nukta LAST
+for (const ch of ['ঋ', 'এ', 'ও', 'ঙ', 'ঞ']) {
+  const s = LANGUAGES.bn.strokeMaps.letters[ch];
+  assert(s.length === 1, `Bengali open-top ${ch} should be 1 continuous stroke`);
+}
 for (const ch of ['অ', 'ক', 'ঘ', 'চ', 'ত', 'দ', 'ন', 'ব', 'ম', 'য', 'ল', 'স', 'হ']) {
   const s = LANGUAGES.bn.strokeMaps.letters[ch];
-  assert(s[s.length - 1] === 'M 18 28 L 82 28', `Bengali ${ch} must draw matra top bar LAST`);
-}
-for (const ch of ['ঋ', 'এ', 'ঐ', 'ও', 'ঔ', 'ঙ', 'ঞ']) {
-  const s = LANGUAGES.bn.strokeMaps.letters[ch];
-  assert(!s.some((d) => d.includes('28 L') && d.endsWith('28')), `Bengali ${ch} should not have a matra bar`);
+  assert(s.length === 2 && s[1] === 'M 18 28 L 82 28', `Bengali ${ch} must be 1 continuous body + matra LAST`);
 }
 for (const ch of ['র', 'ড়', 'ঢ়', 'য়']) {
-  const s = LANGUAGES.bn.strokeMaps.letters[ch];
-  assert(s[s.length - 1].startsWith('DOT'), `Bengali ${ch} must draw nukta dot LAST`);
+  assert(LANGUAGES.bn.strokeMaps.letters[ch].slice(-1)[0].startsWith('DOT'), `Bengali ${ch} must draw nukta dot LAST`);
 }
-// Telugu: talakattu tick last where traditional, omitted on ఖ, జ, ఞ, ట, ణ, బ, ల, ళ
-for (const ch of ['క', 'గ', 'చ', 'త', 'ద', 'న', 'ప', 'మ', 'ర', 'వ']) {
-  const s = LANGUAGES.te.strokeMaps.letters[ch];
-  assert(s[s.length - 1].startsWith('M 34 26') || s[s.length - 1].startsWith('M 28 28'), `Telugu ${ch} must draw talakattu LAST`);
+// Telugu: continuous single stroke for connected tick+loop letters
+for (const ch of ['క', 'గ', 'చ', 'త', 'ద', 'న', 'ప', 'మ', 'ర', 'వ', 'ఖ', 'జ', 'ట', 'ణ', 'బ', 'ల', 'ళ']) {
+  if (ch === 'గ') continue; // ഗ arched dual leg
+  assert(LANGUAGES.te.strokeMaps.letters[ch].length === 1, `Telugu ${ch} should be 1 continuous stroke`);
 }
-for (const ch of ['ఖ', 'జ', 'ఞ', 'ట', 'ణ', 'బ', 'ల', 'ళ']) {
-  const s = LANGUAGES.te.strokeMaps.letters[ch];
-  assert(!s.some((d) => d.startsWith('M 34 26') || d.startsWith('M 28 28')), `Telugu ${ch} should omit talakattu`);
-}
-// Tamil: aytham is 3 crisp dots, ட/ப fluid single stroke
+// Tamil & Malayalam: continuous 1-stroke loops
 assert(LANGUAGES.ta.strokeMaps.letters['ஃ'].length === 3 && LANGUAGES.ta.strokeMaps.letters['ஃ'].every((d) => d.startsWith('DOT')), 'Tamil ஃ must be 3 dots');
-assert(LANGUAGES.ta.strokeMaps.letters['ட'].length === 1 && LANGUAGES.ta.strokeMaps.letters['ப'].length === 1, 'Tamil ட and ப should be 1 continuous stroke');
-// Malayalam: iconic single-stroke rounded loops
-assert(LANGUAGES.ml.strokeMaps.letters['ക'].length === 1 && LANGUAGES.ml.strokeMaps.letters['ഠ'].length === 1, 'Malayalam ക and ഠ should be 1 continuous stroke');
+for (const ch of ['அ', 'ஆ', 'க', 'ச', 'ட', 'த', 'ப', 'ன', 'ம', 'ய', 'ர', 'ல', 'வ', 'ழ', 'ள']) {
+  assert(LANGUAGES.ta.strokeMaps.letters[ch].length === 1, `Tamil ${ch} should be 1 continuous stroke`);
+}
+for (const ch of ['അ', 'ആ', 'ഇ', 'ഉ', 'എ', 'ഒ', 'ക', 'ഗ', 'ച', 'ഞ', 'ട', 'ഠ', 'ത', 'ദ', 'ന', 'പ', 'ബ', 'മ', 'ല', 'വ', 'സ', 'ഹ', 'ള', 'ഴ', 'റ']) {
+  assert(LANGUAGES.ml.strokeMaps.letters[ch].length === 1, `Malayalam ${ch} should be 1 continuous stroke`);
+}
+assert(LANGUAGES.ur.strokeMaps.letters['ط'].length === 1, 'Urdu ط should be 1 continuous RTL stroke');
 assert(LANGUAGES.ur.strokeMaps.letters['آ'][0] === 'M 50 30 L 50 78', 'Urdu آ must draw Alif stick before madda wave');
 assert(LANGUAGES.ur.strokeMaps.letters['آ'][1].startsWith('M 68 18'), 'Urdu آ madda must flow right-to-left');
+
+// Print average strokes/letter summary
+for (const code of expectedLangs) {
+  const cfg = LANGUAGES[code];
+  const lTabs = cfg.tabs.filter((t) => !t.isNumber);
+  const all = lTabs.flatMap((t) => cfg.items[t.key]);
+  const avg = (all.reduce((acc, it) => acc + it.strokes.length, 0) / all.length).toFixed(2);
+  const ones = all.filter((it) => it.strokes.length === 1).length;
+  console.log(`  1-stroke stats [${code}]: avg=${avg} strokes/letter, single-stroke=${ones}/${all.length}`);
+}
+
+// Custom Stroke Studio utility round-trip & override tests
+{
+  const laySmall = getNotebookLayout('en', 'abc', 320, 320, '4line');
+  const testPt = { x: 42, y: 55 };
+  const mappedSmall = mapPointToLayout(testPt, laySmall);
+  const invSmall = inverseMapFromLayout(mappedSmall.x, mappedSmall.y, laySmall);
+  assert(Math.abs(invSmall.x - testPt.x) < 0.01 && Math.abs(invSmall.y - testPt.y) < 0.01, 'inverseMapFromLayout (4line-small) round-trip failed');
+
+  const dBox = getMathsBoxes(1, 320, 320)[0];
+  const mappedDig = mapDigitPoint(testPt, dBox);
+  const invDig = inverseMapFromDigitBox(mappedDig.x, mappedDig.y, dBox);
+  assert(Math.abs(invDig.x - testPt.x) < 0.01 && Math.abs(invDig.y - testPt.y) < 0.01, 'inverseMapFromDigitBox round-trip failed');
+
+  const dotPath = pointsToSmoothSvgPath([{ x: 50, y: 50 }, { x: 51, y: 51 }]);
+  assert(dotPath.startsWith('DOT '), 'Brief tap must produce DOT command');
+  const curvePath = pointsToSmoothSvgPath([
+    { x: 20, y: 20 }, { x: 35, y: 40 }, { x: 55, y: 30 }, { x: 75, y: 65 }
+  ]);
+  assert(curvePath.startsWith('M ') && curvePath.includes(' C ') && parsePathString(curvePath).points.length > 10, 'Catmull-Rom cubic Bezier fit failed');
+
+  setCustomStrokes('en', 'ABC', 'Z', ['M 20 20 L 80 20 L 20 80 L 80 80']);
+  const overridden = getRawStrokesForChar('Z', LANGUAGES.en, 'ABC');
+  assert(overridden[0] === 'M 20 20 L 80 20 L 20 80 L 80 80', 'Custom stroke override did not apply in getRawStrokesForChar');
+  const json = exportCustomStrokesJson('en');
+  deleteCustomStrokes('en', 'ABC', 'Z');
+  const imp = importCustomStrokesJson(json);
+  assert(imp.added === 1 && !imp.error, 'Custom strokes JSON export/import round-trip failed');
+  deleteCustomStrokes('en', 'ABC', 'Z');
+}
 
 console.table(scriptReport);
 

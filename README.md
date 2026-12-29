@@ -31,6 +31,8 @@ Every Indian-language number card (`1–50`) shows **native numeral • internat
   3. **Remember & Air-Write** — Shape-matched SVG mnemonic morphs for digits `0–9` & key letters, Tens + Ones visual bundles for `10–50`, personalized air-write cheer, and glowing **`✍️ Try Writing It!`** bridge button.
 - **View Toggle**: `Both` | `Picture` | `Movie` + `Normal` / `Slow 🐢` (slows both pencil speed `~1.6×` and TTS rate `0.80` together).
 - **Write Practice Mode**: Preserves verified `index_4.html` rulings, Dotted/Light toggle, strict sequential dot validation, lift-between-strokes `strokeArmed` gate, mid-stroke resume, read-only Demo, crayons + rainbow brush, confetti, `localStorage` stars, and ducked xylophone music.
+- **Continuous 1-Stroke Human Handwriting Flow**: Connected letter bodies across all 10 languages flow in 1 continuous stroke without unnecessary pen lifts (only detached roofs, dots, slashes, and secondary matras lift).
+- **Built-in "Record Your Own Hand" Stroke Studio** (Welcome Screen / `?studio=1` / `#studio`, toddler-safe): Trace any letter or digit directly over the real Google Noto font glyph in your own natural 1-stroke style with RDP + Catmull-Rom Bezier smoothing, Undo, Preview, Reset, and JSON Export/Import. Saved custom strokes apply live to Learn Mode, Write Mode, and Printable A4 PDFs!
 - **Monetization, Security, Analytics & PDFs**: First 5 items free per category, Gumroad `$19` lifetime unlock link, hidden digest + SHA-256 verification (zero plaintext codes), magic `?unlock=` / `?code=` query stripping, GA4 `G-S7S7DF67X3`, Welcome-only Contact modal (static non-clickable credit in active modes), and 10-language A4 single-line dotted PDF Workbook Studio.
 
 ## Scripts
