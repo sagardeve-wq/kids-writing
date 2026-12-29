@@ -1,4 +1,5 @@
 import { GU_DIGITS } from '../strokes/indicDigits.js';
+import { GU_STROKES } from '../strokes/gujarati.js';
 import { buildIndicLetterItems, buildNumberChunksForLang, buildNumberTabs } from './builder.js';
 
 const GU_SWAR_RAW = [
@@ -65,7 +66,7 @@ export default {
   color: '#9333ea',
   fontFamily: "'Noto Sans Gujarati', 'Nirmala UI', sans-serif",
   rulingType: 'curved',
-  guideSummary: 'mixed (digits: bezier, letters: glyph-fallback)',
+  guideSummary: 'bezier',
   praiseTemplates: [
     (nm, it) => `શાબાશ ${nm}! સરસ ${it.spokenLabel} લખ્યું!`,
     (nm, it) => `વાહ ${nm}! ${it.extraPhrase || it.spokenLabel}!`,
@@ -78,10 +79,10 @@ export default {
     { key: 'vyanjan', label: 'વ્યંજન', cls: 't-teal', isNumber: false },
     ...buildNumberTabs('gu')
   ],
-  strokeMaps: { digits: GU_DIGITS },
+  strokeMaps: { digits: GU_DIGITS, letters: GU_STROKES },
   items: {
-    swar: buildIndicLetterItems({ lang: 'gu', category: 'swar', rows: GU_SWAR_RAW, guideType: 'glyph-fallback' }),
-    vyanjan: buildIndicLetterItems({ lang: 'gu', category: 'vyanjan', rows: GU_VYANJAN_RAW, guideType: 'glyph-fallback' }),
+    swar: buildIndicLetterItems({ lang: 'gu', category: 'swar', rows: GU_SWAR_RAW, strokeMap: GU_STROKES, guideType: 'bezier' }),
+    vyanjan: buildIndicLetterItems({ lang: 'gu', category: 'vyanjan', rows: GU_VYANJAN_RAW, strokeMap: GU_STROKES, guideType: 'bezier' }),
     ...numItems
   }
 };

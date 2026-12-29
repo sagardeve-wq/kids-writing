@@ -1,4 +1,5 @@
 import { TA_DIGITS } from '../strokes/indicDigits.js';
+import { TA_STROKES } from '../strokes/tamil.js';
 import { buildIndicLetterItems, buildNumberChunksForLang, buildNumberTabs } from './builder.js';
 
 const TA_SWAR_RAW = [
@@ -49,7 +50,7 @@ export default {
   color: '#e11d48',
   fontFamily: "'Noto Sans Tamil', 'Nirmala UI', sans-serif",
   rulingType: 'curved',
-  guideSummary: 'mixed (digits: bezier, letters: glyph-fallback)',
+  guideSummary: 'bezier',
   praiseTemplates: [
     (nm, it) => `சபாஷ் ${nm}! மிக நன்றாக ${it.spokenLabel} எழுதினாய்!`,
     (nm, it) => `அருமை ${nm}! ${it.extraPhrase || it.spokenLabel}!`,
@@ -62,10 +63,10 @@ export default {
     { key: 'vyanjan', label: 'மெய் / உயிர்மெய்', cls: 't-orange', isNumber: false },
     ...buildNumberTabs('ta')
   ],
-  strokeMaps: { digits: TA_DIGITS },
+  strokeMaps: { digits: TA_DIGITS, letters: TA_STROKES },
   items: {
-    swar: buildIndicLetterItems({ lang: 'ta', category: 'swar', rows: TA_SWAR_RAW, guideType: 'glyph-fallback' }),
-    vyanjan: buildIndicLetterItems({ lang: 'ta', category: 'vyanjan', rows: TA_VYANJAN_RAW, guideType: 'glyph-fallback' }),
+    swar: buildIndicLetterItems({ lang: 'ta', category: 'swar', rows: TA_SWAR_RAW, strokeMap: TA_STROKES, guideType: 'bezier' }),
+    vyanjan: buildIndicLetterItems({ lang: 'ta', category: 'vyanjan', rows: TA_VYANJAN_RAW, strokeMap: TA_STROKES, guideType: 'bezier' }),
     ...numItems
   }
 };

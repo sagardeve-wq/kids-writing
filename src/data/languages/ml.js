@@ -1,4 +1,5 @@
 import { ML_DIGITS } from '../strokes/indicDigits.js';
+import { ML_STROKES } from '../strokes/malayalam.js';
 import { buildIndicLetterItems, buildNumberChunksForLang, buildNumberTabs } from './builder.js';
 
 const ML_SWAR_RAW = [
@@ -67,7 +68,7 @@ export default {
   color: '#0891b2',
   fontFamily: "'Noto Sans Malayalam', 'Nirmala UI', sans-serif",
   rulingType: 'curved',
-  guideSummary: 'mixed (digits: bezier, letters: glyph-fallback)',
+  guideSummary: 'bezier',
   praiseTemplates: [
     (nm, it) => `ശബാഷ് ${nm}! വളരെ നന്നായി ${it.spokenLabel} എഴുതി!`,
     (nm, it) => `കൊള്ളാം ${nm}! ${it.extraPhrase || it.spokenLabel}!`,
@@ -80,10 +81,10 @@ export default {
     { key: 'vyanjan', label: 'വ്യഞ്ജനങ്ങൾ', cls: 't-emerald', isNumber: false },
     ...buildNumberTabs('ml')
   ],
-  strokeMaps: { digits: ML_DIGITS },
+  strokeMaps: { digits: ML_DIGITS, letters: ML_STROKES },
   items: {
-    swar: buildIndicLetterItems({ lang: 'ml', category: 'swar', rows: ML_SWAR_RAW, guideType: 'glyph-fallback' }),
-    vyanjan: buildIndicLetterItems({ lang: 'ml', category: 'vyanjan', rows: ML_VYANJAN_RAW, guideType: 'glyph-fallback' }),
+    swar: buildIndicLetterItems({ lang: 'ml', category: 'swar', rows: ML_SWAR_RAW, strokeMap: ML_STROKES, guideType: 'bezier' }),
+    vyanjan: buildIndicLetterItems({ lang: 'ml', category: 'vyanjan', rows: ML_VYANJAN_RAW, strokeMap: ML_STROKES, guideType: 'bezier' }),
     ...numItems
   }
 };

@@ -1,4 +1,5 @@
 import { TE_DIGITS } from '../strokes/indicDigits.js';
+import { TE_STROKES } from '../strokes/telugu.js';
 import { buildIndicLetterItems, buildNumberChunksForLang, buildNumberTabs } from './builder.js';
 
 const TE_SWAR_RAW = [
@@ -68,7 +69,7 @@ export default {
   color: '#0284c7',
   fontFamily: "'Noto Sans Telugu', 'Nirmala UI', sans-serif",
   rulingType: 'curved',
-  guideSummary: 'mixed (digits: bezier, letters: glyph-fallback)',
+  guideSummary: 'bezier',
   praiseTemplates: [
     (nm, it) => `శభాష్ ${nm}! చాలా బాగా ${it.spokenLabel} రాశావు!`,
     (nm, it) => `వాహ్ ${nm}! ${it.extraPhrase || it.spokenLabel}!`,
@@ -81,10 +82,10 @@ export default {
     { key: 'vyanjan', label: 'హల్లులు', cls: 't-rose', isNumber: false },
     ...buildNumberTabs('te')
   ],
-  strokeMaps: { digits: TE_DIGITS },
+  strokeMaps: { digits: TE_DIGITS, letters: TE_STROKES },
   items: {
-    swar: buildIndicLetterItems({ lang: 'te', category: 'swar', rows: TE_SWAR_RAW, guideType: 'glyph-fallback' }),
-    vyanjan: buildIndicLetterItems({ lang: 'te', category: 'vyanjan', rows: TE_VYANJAN_RAW, guideType: 'glyph-fallback' }),
+    swar: buildIndicLetterItems({ lang: 'te', category: 'swar', rows: TE_SWAR_RAW, strokeMap: TE_STROKES, guideType: 'bezier' }),
+    vyanjan: buildIndicLetterItems({ lang: 'te', category: 'vyanjan', rows: TE_VYANJAN_RAW, strokeMap: TE_STROKES, guideType: 'bezier' }),
     ...numItems
   }
 };

@@ -138,9 +138,13 @@ function analyzeStrokeShape(d) {
   const straightLen = Math.hypot(dx, dy);
 
   if (h < 8 && w > 18 && maxY <= 34) return 'roof';
+  if (h >= 8 && h <= 18 && w >= 18 && w <= 38 && maxY <= 38 && points.length >= 3) {
+    const mid = points[Math.floor(points.length / 2)];
+    if (mid.y > points[0].y + 2 && mid.y > points[points.length - 1].y + 2) return 'tick';
+  }
   if (h < 9 && w > 12) return dx >= 0 ? 'across_r' : 'across_l';
   if (w < 9 && h > 16) return dy >= 0 ? 'down' : 'up';
-  if (straightLen < 12 && w > 18 && h > 18) return 'loop';
+  if (straightLen < Math.max(4, Math.min(w, h) * 0.35) && w >= 8 && h >= 8) return 'loop';
   if (dx < -16 && Math.abs(dy) < 28) return 'rtl_sweep';
   return 'curve';
 }
@@ -149,6 +153,7 @@ const CUE_DICT = {
   hi: {
     dot: 'बिंदी लगाओ!',
     roof: 'ऊपर छत बनाओ!',
+    tick: 'ऊपर निशान!',
     across_r: 'आड़ी लकीर खींचो!',
     across_l: 'पीछे आओ!',
     down: 'सीधी डंडी नीचे!',
@@ -160,6 +165,7 @@ const CUE_DICT = {
   mr: {
     dot: 'टिंब द्या!',
     roof: 'डोक्यावर रेष!',
+    tick: 'वरती खूण!',
     across_r: 'आडवी रेष ओढा!',
     across_l: 'मागे या!',
     down: 'सरळ रेष खाली!',
@@ -171,6 +177,7 @@ const CUE_DICT = {
   ur: {
     dot: 'نقطہ لگائیں!',
     roof: 'اوپر مد لگائیں!',
+    tick: 'اوپر نشان!',
     across_r: 'بائیں سے دائیں!',
     across_l: 'دائیں سے بائیں!',
     down: 'سیدھا نیچے!',
@@ -182,6 +189,7 @@ const CUE_DICT = {
   en: {
     dot: 'Boop a dot!',
     roof: 'Top bar across!',
+    tick: 'Top tick check!',
     across_r: 'Slide right!',
     across_l: 'Slide left!',
     down: 'Straight down!',
@@ -224,9 +232,12 @@ export function getStrokeCuesForItem(item, langCode) {
   if (Array.isArray(item.strokes) && item.strokes.length > 0) {
     return item.strokes.map((d, idx) => {
       const shape = analyzeStrokeShape(d);
-      // Force authentic final shirorekha cue for Hindi/Marathi top line
-      if ((langCode === 'hi' || langCode === 'mr') && idx === item.strokes.length - 1 && shape === 'roof') {
+      // Force authentic final headline/matra cue for Hindi/Marathi/Punjabi/Bengali top line
+      if (['hi', 'mr', 'pa', 'bn'].includes(langCode) && idx === item.strokes.length - 1 && shape === 'roof') {
         return dict.roof;
+      }
+      if (langCode === 'te' && shape === 'tick') {
+        return dict.tick;
       }
       return dict[shape] || dict.curve;
     });

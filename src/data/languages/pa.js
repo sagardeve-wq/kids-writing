@@ -1,4 +1,5 @@
 import { PA_DIGITS } from '../strokes/indicDigits.js';
+import { PA_STROKES } from '../strokes/punjabi.js';
 import { buildIndicLetterItems, buildNumberChunksForLang, buildNumberTabs } from './builder.js';
 
 const PA_SWAR_RAW = [
@@ -61,7 +62,7 @@ export default {
   color: '#ea580c',
   fontFamily: "'Noto Sans Gurmukhi', 'Nirmala UI', sans-serif",
   rulingType: 'headline',
-  guideSummary: 'mixed (digits: bezier, letters: glyph-fallback)',
+  guideSummary: 'bezier',
   praiseTemplates: [
     (nm, it) => `ਸ਼ਾਬਾਸ਼ ${nm}! ਬਹੁਤ ਵਧੀਆ ${it.spokenLabel} ਲਿਖਿਆ!`,
     (nm, it) => `ਵਾਹ ${nm}! ${it.extraPhrase || it.spokenLabel}!`,
@@ -74,10 +75,10 @@ export default {
     { key: 'vyanjan', label: 'ਵਿਅੰਜਨ', cls: 't-rose', isNumber: false },
     ...buildNumberTabs('pa')
   ],
-  strokeMaps: { digits: PA_DIGITS },
+  strokeMaps: { digits: PA_DIGITS, letters: PA_STROKES },
   items: {
-    swar: buildIndicLetterItems({ lang: 'pa', category: 'swar', rows: PA_SWAR_RAW, guideType: 'glyph-fallback' }),
-    vyanjan: buildIndicLetterItems({ lang: 'pa', category: 'vyanjan', rows: PA_VYANJAN_RAW, guideType: 'glyph-fallback' }),
+    swar: buildIndicLetterItems({ lang: 'pa', category: 'swar', rows: PA_SWAR_RAW, strokeMap: PA_STROKES, guideType: 'bezier' }),
+    vyanjan: buildIndicLetterItems({ lang: 'pa', category: 'vyanjan', rows: PA_VYANJAN_RAW, strokeMap: PA_STROKES, guideType: 'bezier' }),
     ...numItems
   }
 };

@@ -87,15 +87,51 @@ export function buildIndicLetterItems({
 
     const strokes = strokeMap && strokeMap[char] ? strokeMap[char] : null;
     const isDeva = lang === 'hi' || lang === 'mr';
+    const isHeadline = lang === 'pa' || lang === 'bn';
     const isUr = lang === 'ur';
-    const mnemonicShapeId = isDeva ? 'dev_roof' : isUr ? 'rtl_flow' : LETTER_MNEMONIC_IDS[char] || null;
-    const mnemonicTip = isDeva
-      ? lang === 'hi'
-        ? 'ऊपर की छत आख़िर में बनाओ!'
-        : 'डोक्यावरची रेष शेवटी काढा!'
-      : isUr
-        ? 'Write right to left!'
-        : 'Watch the pencil path!';
+    let mnemonicShapeId = LETTER_MNEMONIC_IDS[char] || null;
+    let mnemonicTip = 'Watch the pencil path!';
+    if (isDeva) {
+      mnemonicShapeId = 'dev_roof';
+      mnemonicTip = lang === 'hi' ? 'ऊपर की छत आख़िर में बनाओ!' : 'डोक्यावरची रेष शेवटी काढा!';
+    } else if (isHeadline) {
+      const hasRoofBar = Array.isArray(strokes) && strokes.some((d) => typeof d === 'string' && d.includes('28 L') && d.endsWith('28'));
+      const endsWithDot = Array.isArray(strokes) && typeof strokes[strokes.length - 1] === 'string' && strokes[strokes.length - 1].startsWith('DOT');
+      if (hasRoofBar) {
+        mnemonicShapeId = 'dev_roof';
+        if (lang === 'bn' && endsWithDot) {
+          mnemonicTip = 'Matra top line, then dot last!';
+        } else {
+          mnemonicTip = lang === 'pa'
+            ? 'Draw curves first — top line last!'
+            : 'Draw curves first — matra top line last!';
+        }
+      } else {
+        mnemonicShapeId = 'smooth_coil';
+        mnemonicTip = lang === 'pa'
+          ? 'Open top — smooth curves, no full bar!'
+          : 'Open top — flow smoothly left to right!';
+      }
+    } else if (lang === 'gu') {
+      mnemonicShapeId = 'smooth_coil';
+      mnemonicTip = 'No top line — flow in smooth curves!';
+    } else if (lang === 'te') {
+      const last = strokes && strokes[strokes.length - 1];
+      const hasTick = typeof last === 'string' && (last.startsWith('M 34 26') || last.startsWith('M 28 28') || last.startsWith('M 52 24'));
+      if (hasTick) {
+        mnemonicShapeId = 'te_tick';
+        mnemonicTip = 'Round loop first — top tick last!';
+      } else {
+        mnemonicShapeId = 'smooth_coil';
+        mnemonicTip = 'Flow in smooth rounded loops!';
+      }
+    } else if (lang === 'ta' || lang === 'ml') {
+      mnemonicShapeId = 'smooth_coil';
+      mnemonicTip = 'Start at the inner eye, glide smoothly!';
+    } else if (isUr) {
+      mnemonicShapeId = 'rtl_flow';
+      mnemonicTip = 'Write right to left!';
+    }
 
     const item = {
       id: `${lang}-${category}-${char}`,
