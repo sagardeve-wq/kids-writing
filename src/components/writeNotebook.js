@@ -291,6 +291,17 @@ export class WriteNotebookController {
       ctx.stroke();
       ctx.restore();
     }
+
+    // For glyph-fallback Indic letters, show faint real webfont glyph underneath so shape stays 100% authentic
+    if (this.item && this.item.guideType === 'glyph-fallback' && !this.isNumberTab()) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 118, 110, 0.14)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `700 ${Math.round(Math.min(this.canvasW, this.canvasH) * 0.56)}px ${this.langCfg.fontFamily}`;
+      ctx.fillText(this.item.char, this.canvasW / 2, this.canvasH / 2 + 4);
+      ctx.restore();
+    }
   }
 
   drawSmoothPath(pts) {
@@ -400,11 +411,16 @@ export class WriteNotebookController {
           ctx.restore();
         }
 
-        // Directional chevron arrows along unhit stroke segments
+        // Directional chevron arrow(s) cleanly ahead of current position (avoids overlapping retraces on b/d/h/m/n/p/q/r/u)
         if (st.dots.length >= 6) {
-          [0.32, 0.68].forEach((frac) => {
-            const midIdx = Math.min(st.dots.length - 2, Math.max(1, Math.floor(st.dots.length * frac)));
-            if (midIdx <= maxHit) return;
+          const arrowIndices = [];
+          const nextArrow = Math.min(st.dots.length - 2, Math.max(1, maxHit + 3));
+          arrowIndices.push(nextArrow);
+          if (st.dots.length >= 16 && nextArrow + 6 < st.dots.length - 1) {
+            arrowIndices.push(nextArrow + 6);
+          }
+          arrowIndices.forEach((midIdx) => {
+            if (midIdx <= maxHit || midIdx >= st.dots.length - 1) return;
             const pA = st.dots[midIdx];
             const pB = st.dots[midIdx + 1];
             const ang = Math.atan2(pB.y - pA.y, pB.x - pA.x);

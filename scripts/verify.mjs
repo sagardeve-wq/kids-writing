@@ -115,6 +115,27 @@ assert(mrWords.get('ळ') === 'बाळ', 'Marathi ळ must be बाळ');
 assert(mrWords.has('क्ष') && mrWords.has('ज्ञ'), 'Marathi must include क्ष and ज्ञ');
 assert(LANGUAGES.ur.dir === 'rtl', 'Urdu must be full RTL');
 
+// Natural human handwriting assertions (Zaner-Bloser / D'Nealian / Balbharti / Naskh)
+assert(LANGUAGES.en.strokeMaps.ABC.W.length === 1, 'Capital W should be 1 continuous stroke');
+assert(LANGUAGES.en.strokeMaps.ABC.M.length === 2, 'Capital M should be 2 natural strokes');
+assert(LANGUAGES.en.strokeMaps.ABC.N.length === 2, 'Capital N should be 2 natural strokes');
+assert(LANGUAGES.en.strokeMaps.ABC.B.length === 2, 'Capital B should be 2 natural strokes');
+assert(LANGUAGES.en.strokeMaps.abc.b.length === 1, 'Lowercase b should be 1 continuous stroke');
+assert(LANGUAGES.en.strokeMaps.abc.d.length === 1, 'Lowercase d should be 1 continuous stroke');
+assert(LANGUAGES.en.strokeMaps.abc.m.length === 1, 'Lowercase m should be 1 continuous stroke');
+assert(LANGUAGES.en.strokeMaps.abc.n.length === 1, 'Lowercase n should be 1 continuous stroke');
+assert(LANGUAGES.en.strokeMaps.abc.u.length === 1, 'Lowercase u should be 1 continuous stroke');
+assert(LANGUAGES.en.strokeMaps.digits['9'].length === 1, 'Digit 9 should be 1 continuous balloon+stick stroke');
+assert(LANGUAGES.en.strokeMaps.digits['8'][0].startsWith('M 54 20'), 'Digit 8 should start at top-center S-curve');
+// Devanagari left-to-right: vertical bar (L x 76) after left curve, shirorekha LAST
+for (const ch of ['त', 'न', 'ल', 'व', 'ब', 'त्र', 'ज्ञ']) {
+  const s = LANGUAGES.hi.strokeMaps.letters[ch];
+  assert(s[0].indexOf('28 L') === -1 || ch === 'म', `Devanagari ${ch} should draw left body before standing bar`);
+  assert(s[s.length - 1].includes('28 L') && s[s.length - 1].endsWith('28'), `Devanagari ${ch} must draw shirorekha roof LAST`);
+}
+assert(LANGUAGES.ur.strokeMaps.letters['آ'][0] === 'M 50 30 L 50 78', 'Urdu آ must draw Alif stick before madda wave');
+assert(LANGUAGES.ur.strokeMaps.letters['آ'][1].startsWith('M 68 18'), 'Urdu آ madda must flow right-to-left');
+
 console.table(scriptReport);
 
 console.log('=== 3. Unlock Security Audit (Zero Plaintext Codes) ===');

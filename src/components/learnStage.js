@@ -69,6 +69,32 @@ export class LearnStageController {
     });
   }
 
+  attachArcLength(pts) {
+    const cumLen = [0];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      cumLen.push(total);
+    }
+    return { points: pts, cumLen, totalLen: total };
+  }
+
+  sampleByArcLength(stroke, frac) {
+    const pts = stroke.points;
+    if (pts.length <= 1 || stroke.totalLen <= 0.01) return { head: pts[0], upToIdx: 0 };
+    const target = Math.max(0, Math.min(1, frac)) * stroke.totalLen;
+    let idx = 1;
+    while (idx < pts.length - 1 && stroke.cumLen[idx] < target) idx++;
+    const prevL = stroke.cumLen[idx - 1];
+    const segL = Math.max(0.001, stroke.cumLen[idx] - prevL);
+    const t = Math.max(0, Math.min(1, (target - prevL) / segL));
+    const head = {
+      x: pts[idx - 1].x + (pts[idx].x - pts[idx - 1].x) * t,
+      y: pts[idx - 1].y + (pts[idx].y - pts[idx - 1].y) * t
+    };
+    return { head, upToIdx: idx - 1 };
+  }
+
   buildMemoryStrokes(canvasW, canvasH) {
     const isNum = !!this.item.num;
     const built = [];
@@ -81,11 +107,8 @@ export class LearnStageController {
         rawList.forEach((d) => {
           const parsed = parsePathString(d);
           if (!parsed.points.length) return;
-          built.push({
-            isDot: parsed.isDot,
-            boxIdx: dIdx,
-            points: parsed.points.map((p) => mapDigitPoint(p, box))
-          });
+          const mapped = parsed.points.map((p) => mapDigitPoint(p, box));
+          built.push({ isDot: parsed.isDot, boxIdx: dIdx, ...this.attachArcLength(mapped) });
         });
       });
     } else {
@@ -94,10 +117,8 @@ export class LearnStageController {
       rawList.forEach((d) => {
         const parsed = parsePathString(d);
         if (!parsed.points.length) return;
-        built.push({
-          isDot: parsed.isDot,
-          points: parsed.points.map((p) => mapPointToLayout(p, lay))
-        });
+        const mapped = parsed.points.map((p) => mapPointToLayout(p, lay));
+        built.push({ isDot: parsed.isDot, ...this.attachArcLength(mapped) });
       });
     }
     return built;
@@ -167,6 +188,17 @@ export class LearnStageController {
       ctx.moveTo(0, lay.matraY);
       ctx.lineTo(w, lay.matraY);
       ctx.stroke();
+      ctx.restore();
+    }
+
+    // Authentic subtle webfont ghost for glyph-fallback Indic scripts so letter shape is 100% faithful
+    if (this.item.guideType === 'glyph-fallback') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 118, 110, 0.14)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `700 ${Math.round(Math.min(w, h) * 0.62)}px ${this.langCfg.fontFamily}`;
+      ctx.fillText(this.item.char, w / 2, h / 2 + 2);
       ctx.restore();
     }
   }
@@ -243,23 +275,24 @@ export class LearnStageController {
     }
 
     const cues = this.item.strokeCues || [];
-    const perStrokeMs = slowMode ? 1750 : 1080; // ~1.6x slower in Slow mode!
+    const basePxPerSec = slowMode ? 120 : 195; // ~1.6x slower in Slow mode!
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     let sIdx = 0;
 
-    const renderFrame = (doneCount, curStroke, curFrac) => {
+    const renderFrame = (doneCount, curStroke, curFrac, isLifting = false) => {
       this.drawMiniRulings(ctx, w, h);
 
       // Ultra-light memory track underneath (NOT interactive tracing dots)
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
-      ctx.lineWidth = Math.max(11, Math.min(18, Math.min(w, h) * 0.07));
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.lineWidth = Math.max(10, Math.min(16, Math.min(w, h) * 0.068));
       strokes.forEach((st) => {
         if (st.isDot) {
           ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
           ctx.beginPath();
-          ctx.arc(st.points[0].x, st.points[0].y, 7, 0, Math.PI * 2);
+          ctx.arc(st.points[0].x, st.points[0].y, 6.5, 0, Math.PI * 2);
           ctx.fill();
         } else {
           ctx.beginPath();
@@ -270,18 +303,18 @@ export class LearnStageController {
       });
       ctx.restore();
 
-      // Completed strokes (glowing vibrant ink!)
+      // Completed strokes (natural vibrant ink)
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.lineWidth = Math.max(10, Math.min(15, Math.min(w, h) * 0.062));
+      ctx.lineWidth = Math.max(9.5, Math.min(14.5, Math.min(w, h) * 0.06));
       ctx.strokeStyle = this.langCfg.color || '#0f766e';
       ctx.fillStyle = this.langCfg.color || '#0f766e';
       for (let i = 0; i < doneCount; i++) {
         const st = strokes[i];
         if (st.isDot) {
           ctx.beginPath();
-          ctx.arc(st.points[0].x, st.points[0].y, 7.5, 0, Math.PI * 2);
+          ctx.arc(st.points[0].x, st.points[0].y, 7.2, 0, Math.PI * 2);
           ctx.fill();
         } else {
           ctx.beginPath();
@@ -291,48 +324,54 @@ export class LearnStageController {
         }
       }
 
-      // Active animated stroke trail
+      // Active animated stroke trail using exact arc-length sampling
       let headPt = null;
       if (curStroke) {
         if (curStroke.isDot) {
           headPt = curStroke.points[0];
           ctx.shadowColor = '#f59e0b';
-          ctx.shadowBlur = 12;
+          ctx.shadowBlur = 10;
           ctx.beginPath();
-          ctx.arc(headPt.x, headPt.y, 8, 0, Math.PI * 2);
+          ctx.arc(headPt.x, headPt.y, 7.8, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          const maxIdx = Math.max(0, Math.min(curStroke.points.length - 1, Math.floor(curFrac * (curStroke.points.length - 1))));
-          headPt = curStroke.points[maxIdx];
-          ctx.shadowColor = '#f59e0b';
-          ctx.shadowBlur = 10;
-          ctx.strokeStyle = '#ea580c';
-          ctx.beginPath();
-          ctx.moveTo(curStroke.points[0].x, curStroke.points[0].y);
-          for (let p = 1; p <= maxIdx; p++) ctx.lineTo(curStroke.points[p].x, curStroke.points[p].y);
-          ctx.stroke();
+          const { head, upToIdx } = this.sampleByArcLength(curStroke, curFrac);
+          headPt = head;
+          if (curFrac > 0.005) {
+            ctx.shadowColor = '#f59e0b';
+            ctx.shadowBlur = 9;
+            ctx.strokeStyle = '#ea580c';
+            ctx.beginPath();
+            ctx.moveTo(curStroke.points[0].x, curStroke.points[0].y);
+            for (let p = 1; p <= upToIdx; p++) ctx.lineTo(curStroke.points[p].x, curStroke.points[p].y);
+            ctx.lineTo(head.x, head.y);
+            ctx.stroke();
+          }
         }
 
-        // Popping stroke number badge at start of active stroke
-        const sPt = curStroke.points[0];
-        ctx.shadowBlur = 0;
-        ctx.beginPath();
-        ctx.fillStyle = '#16a34a';
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2.5;
-        ctx.arc(sPt.x, sPt.y, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 12px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(doneCount + 1), sPt.x, sPt.y + 0.5);
+        // Start number badge (fades gently once pencil is well underway so shape stays clean)
+        if (curFrac < 0.85) {
+          const sPt = curStroke.points[0];
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.fillStyle = '#16a34a';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.4;
+          ctx.arc(sPt.x, sPt.y, 11.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 11.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(doneCount + 1), sPt.x, sPt.y + 0.5);
+        }
       }
       ctx.restore();
 
-      // Move friendly pencil overlay icon to stroke nib
+      // Move friendly pencil SVG so exact graphite tip touches (headPt.x, headPt.y)
       if (pencilEl) {
+        pencilEl.classList.toggle('is-lifting', isLifting);
         if (headPt) {
           pencilEl.classList.remove('hidden');
           pencilEl.style.left = `${(headPt.x / w) * 100}%`;
@@ -346,7 +385,7 @@ export class LearnStageController {
     const runStroke = () => {
       if (token !== this.runToken) return;
       if (sIdx >= strokes.length) {
-        renderFrame(strokes.length, null, 1);
+        renderFrame(strokes.length, null, 1, false);
         onDone();
         return;
       }
@@ -360,19 +399,25 @@ export class LearnStageController {
         speechDone = true;
       });
 
+      const strokeDurMs = st.isDot
+        ? slowMode ? 700 : 480
+        : Math.max(slowMode ? 1150 : 720, Math.min(slowMode ? 2800 : 1850, (st.totalLen / basePxPerSec) * 1000));
+
       const started = performance.now();
       const tick = (now) => {
         if (token !== this.runToken) return;
-        const frac = Math.min(1, (now - started) / (st.isDot ? perStrokeMs * 0.55 : perStrokeMs));
-        renderFrame(sIdx, st, frac);
-        if (frac < 1) {
+        const linear = Math.min(1, (now - started) / strokeDurMs);
+        renderFrame(sIdx, st, easeInOut(linear), false);
+        if (linear < 1) {
           this.rafId = requestAnimationFrame(tick);
         } else {
+          // Lift pencil smoothly while waiting for spoken chant to conclude
+          renderFrame(sIdx + 1, st, 1, true);
           const waitForSpeech = () => {
             if (token !== this.runToken) return;
             if (speechDone || performance.now() - started >= 3400) {
               sIdx++;
-              this.addTimer(runStroke, 180);
+              this.addTimer(runStroke, 200);
             } else {
               this.addTimer(waitForSpeech, 110);
             }
@@ -383,7 +428,7 @@ export class LearnStageController {
       this.rafId = requestAnimationFrame(tick);
     };
 
-    renderFrame(0, strokes[0], 0);
+    renderFrame(0, strokes[0], 0, false);
     runStroke();
   }
 
