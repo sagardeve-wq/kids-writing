@@ -11,13 +11,13 @@ Zero npm runtime dependencies — modular ES modules + Vanilla CSS + Canvas/SVG,
 | Base | `en` | English | Latin (`LTR`) | 100% hand-authored Bezier (102/102) |
 | Base | `hi` | हिन्दी (Hindi) | Devanagari (`LTR`) | 100% hand-authored Bezier (99/99) |
 | Base | `mr` | मराठी (Marathi) | Devanagari (`LTR`) | 100% hand-authored Bezier (99/99) — preserves `ऋ` last in Swar, `ळ, क्ष, ज्ञ`, `ख–खरबूज`, `घ–घड्याळ`, `त–तलवार`, `ळ–बाळ`, ribbon-loop `४` |
-| Tier 1 | `te` | తెలుగు (Telugu) | Telugu (`LTR`) | Digits `1–50`: Bezier (50) · Letters: deterministic Zhang-Suen `glyph-fallback` (50) |
-| Tier 1 | `ta` | தமிழ் (Tamil) | Tamil (`LTR`) | Digits `1–50`: Bezier (50) · Letters: `glyph-fallback` (31) |
-| Tier 1 | `pa` | ਪੰਜਾਬੀ (Punjabi) | Gurmukhi (`LTR`) | Digits `1–50`: Bezier (50) · Letters: `glyph-fallback` (43) |
-| Tier 1 | `gu` | ગુજરાતી (Gujarati) | Gujarati (`LTR`) | Digits `1–50`: Bezier (50) · Letters: `glyph-fallback` (47) |
-| Tier 2 | `ml` | മലയാളം (Malayalam) | Malayalam (`LTR`) | Digits `1–50`: Bezier (50) · Letters: `glyph-fallback` (49) |
+| Tier 1 | `te` | తెలుగు (Telugu) | Telugu (`LTR`) | 100% hand-authored Bezier (100/100) — rounded loops, `talakattu` tick last where traditional |
+| Tier 1 | `ta` | தமிழ் (Tamil) | Tamil (`LTR`) | 100% hand-authored Bezier (81/81) — fluid 1–2 stroke loops from inner eye, 3-dot `ஃ` |
+| Tier 1 | `pa` | ਪੰਜਾਬੀ (Punjabi) | Gurmukhi (`LTR`) | 100% hand-authored Bezier (93/93) — `ਲਕੀਰ` top bar last, open/partial tops respected |
+| Tier 1 | `gu` | ગુજરાતી (Gujarati) | Gujarati (`LTR`) | 100% hand-authored Bezier (97/97) — smooth open curves, no top bar |
+| Tier 2 | `ml` | മലയാളം (Malayalam) | Malayalam (`LTR`) | 100% hand-authored Bezier (99/99) — continuous flowing rounded coils |
 | Tier 2 | `ur` | اردو (Urdu) | Perso-Arabic (`RTL`) | 100% hand-authored Bezier (89/89) — full RTL layout |
-| Tier 2 | `bn` | বাংলা (Bengali) | Bengali (`LTR`) | Digits `1–50`: Bezier (50) · Letters: `glyph-fallback` (46) |
+| Tier 2 | `bn` | বাংলা (Bengali) | Bengali (`LTR`) | 100% hand-authored Bezier (96/96) — `মাত্রা` top bar last, open tops & nukta dots last |
 
 Every Indian-language number card (`1–50`) shows **native numeral • international digit • native spoken word • English phonetic hint**, grouped into `1–5 ★` (free starter), `1–10`, `11–20`, `21–30`, `31–40`, `41–50`.
 

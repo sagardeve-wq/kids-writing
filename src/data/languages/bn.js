@@ -1,4 +1,5 @@
 import { BN_DIGITS } from '../strokes/indicDigits.js';
+import { BN_STROKES } from '../strokes/bengali.js';
 import { buildIndicLetterItems, buildNumberChunksForLang, buildNumberTabs } from './builder.js';
 
 const BN_SWAR_RAW = [
@@ -64,7 +65,7 @@ export default {
   color: '#d97706',
   fontFamily: "'Noto Sans Bengali', 'Nirmala UI', sans-serif",
   rulingType: 'headline',
-  guideSummary: 'mixed (digits: bezier, letters: glyph-fallback)',
+  guideSummary: 'bezier',
   praiseTemplates: [
     (nm, it) => `শাবাশ ${nm}! খুব সুন্দর ${it.spokenLabel} লিখেছো!`,
     (nm, it) => `বাহ ${nm}! ${it.extraPhrase || it.spokenLabel}!`,
@@ -77,10 +78,10 @@ export default {
     { key: 'vyanjan', label: 'ব্যঞ্জনবর্ণ', cls: 't-rose', isNumber: false },
     ...buildNumberTabs('bn')
   ],
-  strokeMaps: { digits: BN_DIGITS },
+  strokeMaps: { digits: BN_DIGITS, letters: BN_STROKES },
   items: {
-    swar: buildIndicLetterItems({ lang: 'bn', category: 'swar', rows: BN_SWAR_RAW, guideType: 'glyph-fallback' }),
-    vyanjan: buildIndicLetterItems({ lang: 'bn', category: 'vyanjan', rows: BN_VYANJAN_RAW, guideType: 'glyph-fallback' }),
+    swar: buildIndicLetterItems({ lang: 'bn', category: 'swar', rows: BN_SWAR_RAW, strokeMap: BN_STROKES, guideType: 'bezier' }),
+    vyanjan: buildIndicLetterItems({ lang: 'bn', category: 'vyanjan', rows: BN_VYANJAN_RAW, strokeMap: BN_STROKES, guideType: 'bezier' }),
     ...numItems
   }
 };

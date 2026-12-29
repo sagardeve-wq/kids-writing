@@ -101,6 +101,7 @@ for (const code of expectedLangs) {
     }
   }
   assert(uniqueNums.size === 50, `${code}: expected 50 unique numbers (1–50), got ${uniqueNums.size}`);
+  assert(fallbackCount === 0, `${code}: expected 0 glyph-fallback items, got ${fallbackCount}`);
   scriptReport.push({ code, name: cfg.englishName, dir: cfg.dir, uniqueItems: uniqueItems.size, bezierCount, fallbackCount });
 }
 
@@ -115,7 +116,7 @@ assert(mrWords.get('ळ') === 'बाळ', 'Marathi ळ must be बाळ');
 assert(mrWords.has('क्ष') && mrWords.has('ज्ञ'), 'Marathi must include क्ष and ज्ञ');
 assert(LANGUAGES.ur.dir === 'rtl', 'Urdu must be full RTL');
 
-// Natural human handwriting assertions (Zaner-Bloser / D'Nealian / Balbharti / Naskh)
+// Natural human handwriting assertions (Zaner-Bloser / D'Nealian / Balbharti / Naskh / 6 Indic scripts)
 assert(LANGUAGES.en.strokeMaps.ABC.W.length === 1, 'Capital W should be 1 continuous stroke');
 assert(LANGUAGES.en.strokeMaps.ABC.M.length === 2, 'Capital M should be 2 natural strokes');
 assert(LANGUAGES.en.strokeMaps.ABC.N.length === 2, 'Capital N should be 2 natural strokes');
@@ -133,6 +134,47 @@ for (const ch of ['त', 'न', 'ल', 'व', 'ब', 'त्र', 'ज्ञ']) 
   assert(s[0].indexOf('28 L') === -1 || ch === 'म', `Devanagari ${ch} should draw left body before standing bar`);
   assert(s[s.length - 1].includes('28 L') && s[s.length - 1].endsWith('28'), `Devanagari ${ch} must draw shirorekha roof LAST`);
 }
+// Gujarati: NO shirorekha roof bars anywhere
+for (const [ch, strokes] of Object.entries(LANGUAGES.gu.strokeMaps.letters)) {
+  assert(!strokes.some((d) => d === 'M 18 28 L 82 28'), `Gujarati ${ch} must not have a shirorekha top bar`);
+}
+assert(LANGUAGES.gu.strokeMaps.letters['અં'].slice(-1)[0].startsWith('DOT'), 'Gujarati અં dot must be last');
+// Punjabi / Gurmukhi: top bar last on closed letters, open-top respected
+for (const ch of ['ਕ', 'ਗ', 'ਚ', 'ਜ', 'ਟ', 'ਤ', 'ਦ', 'ਨ', 'ਬ', 'ਰ', 'ਲ', 'ਵ', 'ਸ', 'ਹ']) {
+  const s = LANGUAGES.pa.strokeMaps.letters[ch];
+  assert(s[s.length - 1] === 'M 18 28 L 82 28', `Punjabi ${ch} must draw top bar (ਲਕੀਰ) LAST`);
+}
+for (const ch of ['ੳ', 'ਅ', 'ਖ', 'ਘ', 'ਪ', 'ਮ']) {
+  const s = LANGUAGES.pa.strokeMaps.letters[ch];
+  assert(!s.some((d) => d === 'M 18 28 L 82 28'), `Punjabi ${ch} should remain open-top without full top bar`);
+}
+// Bengali: matra last on full-matra letters, open-top respected, nukta dots last
+for (const ch of ['অ', 'ক', 'ঘ', 'চ', 'ত', 'দ', 'ন', 'ব', 'ম', 'য', 'ল', 'স', 'হ']) {
+  const s = LANGUAGES.bn.strokeMaps.letters[ch];
+  assert(s[s.length - 1] === 'M 18 28 L 82 28', `Bengali ${ch} must draw matra top bar LAST`);
+}
+for (const ch of ['ঋ', 'এ', 'ঐ', 'ও', 'ঔ', 'ঙ', 'ঞ']) {
+  const s = LANGUAGES.bn.strokeMaps.letters[ch];
+  assert(!s.some((d) => d.includes('28 L') && d.endsWith('28')), `Bengali ${ch} should not have a matra bar`);
+}
+for (const ch of ['র', 'ড়', 'ঢ়', 'য়']) {
+  const s = LANGUAGES.bn.strokeMaps.letters[ch];
+  assert(s[s.length - 1].startsWith('DOT'), `Bengali ${ch} must draw nukta dot LAST`);
+}
+// Telugu: talakattu tick last where traditional, omitted on ఖ, జ, ఞ, ట, ణ, బ, ల, ళ
+for (const ch of ['క', 'గ', 'చ', 'త', 'ద', 'న', 'ప', 'మ', 'ర', 'వ']) {
+  const s = LANGUAGES.te.strokeMaps.letters[ch];
+  assert(s[s.length - 1].startsWith('M 34 26') || s[s.length - 1].startsWith('M 28 28'), `Telugu ${ch} must draw talakattu LAST`);
+}
+for (const ch of ['ఖ', 'జ', 'ఞ', 'ట', 'ణ', 'బ', 'ల', 'ళ']) {
+  const s = LANGUAGES.te.strokeMaps.letters[ch];
+  assert(!s.some((d) => d.startsWith('M 34 26') || d.startsWith('M 28 28')), `Telugu ${ch} should omit talakattu`);
+}
+// Tamil: aytham is 3 crisp dots, ட/ப fluid single stroke
+assert(LANGUAGES.ta.strokeMaps.letters['ஃ'].length === 3 && LANGUAGES.ta.strokeMaps.letters['ஃ'].every((d) => d.startsWith('DOT')), 'Tamil ஃ must be 3 dots');
+assert(LANGUAGES.ta.strokeMaps.letters['ட'].length === 1 && LANGUAGES.ta.strokeMaps.letters['ப'].length === 1, 'Tamil ட and ப should be 1 continuous stroke');
+// Malayalam: iconic single-stroke rounded loops
+assert(LANGUAGES.ml.strokeMaps.letters['ക'].length === 1 && LANGUAGES.ml.strokeMaps.letters['ഠ'].length === 1, 'Malayalam ക and ഠ should be 1 continuous stroke');
 assert(LANGUAGES.ur.strokeMaps.letters['آ'][0] === 'M 50 30 L 50 78', 'Urdu آ must draw Alif stick before madda wave');
 assert(LANGUAGES.ur.strokeMaps.letters['آ'][1].startsWith('M 68 18'), 'Urdu آ madda must flow right-to-left');
 

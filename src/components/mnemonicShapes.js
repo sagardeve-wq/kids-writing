@@ -162,6 +162,20 @@ export const MNEMONIC_SHAPES = {
       <polygon points="18,48 34,38 34,58" fill="#f59e0b"/>
       <circle cx="60" cy="96" r="8" fill="#ec4899"/>
     </svg>`
+  },
+  te_tick: {
+    tip: 'Round loop first, top tick last!',
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M36 68 C22 50 42 36 58 46 C76 56 80 86 54 90 C34 94 26 78 36 68" fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round"/>
+      <path d="M40 24 L52 38 L78 16" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`
+  },
+  smooth_coil: {
+    tip: 'Start inside, glide smoothly!',
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M42 62 C26 62 26 36 48 36 C 72 36 74 78 44 88 C 72 94 94 74 90 46" fill="none" stroke="#0891b2" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="42" cy="62" r="8" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+    </svg>`
   }
 };
 
