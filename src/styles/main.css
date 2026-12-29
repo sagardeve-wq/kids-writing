@@ -1979,13 +1979,18 @@ footer.app-footer {
 
 .pencil-actor {
   position: absolute;
-  width: 44px;
-  height: 44px;
-  transform: translate(-18%, -78%);
+  width: 46px;
+  height: 46px;
+  transform: translate(-4.3px, -41.7px);
   pointer-events: none;
   filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.24));
-  transition: left 0.04s linear, top 0.04s linear;
   z-index: 4;
+  transition: opacity 0.15s ease;
+}
+
+.pencil-actor.is-lifting {
+  transform: translate(-4.3px, -52px) scale(0.92);
+  opacity: 0.78;
 }
 
 .chant-caption {

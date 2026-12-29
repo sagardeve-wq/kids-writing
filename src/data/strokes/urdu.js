@@ -1,5 +1,6 @@
-// Hand-authored RTL monoline Perso-Arabic Bezier stroke paths for Urdu alphabet (Alif to Bari Ye)
-// Base bowl/boat strokes drawn right-to-left (RTL) matching authentic Urdu handwriting!
+// Natural right-to-left (RTL) Perso-Arabic Naskh handwriting stroke paths for Urdu
+// All main body strokes flow RIGHT -> LEFT (top-to-bottom where appropriate);
+// dots, madda, toe marks, and kaf/gaf slashes are drawn LAST.
 
 const BOAT_WIDE = 'M 80 48 C 80 70 20 70 20 48';
 const JIM_BODY = 'M 34 38 C 44 26 70 28 72 38 C 50 42 30 56 36 74 C 42 88 68 88 74 74';
@@ -18,14 +19,14 @@ const NOON_BODY = 'M 74 40 C 74 82 26 82 26 42';
 
 export const UR_STROKES = {
   'ا': ['M 50 20 L 50 76'],
-  'آ': ['M 50 30 L 50 78', 'M 32 22 Q 42 12 50 20 Q 58 28 68 18'],
+  'آ': ['M 50 30 L 50 78', 'M 68 18 Q 58 28 50 20 Q 42 12 32 22'],
   'ب': [BOAT_WIDE, 'DOT 50 78'],
-  'پ': [BOAT_WIDE, 'DOT 42 76', 'DOT 58 76', 'DOT 50 86'],
-  'ت': [BOAT_WIDE, 'DOT 42 36', 'DOT 58 36'],
+  'پ': [BOAT_WIDE, 'DOT 58 76', 'DOT 42 76', 'DOT 50 86'],
+  'ت': [BOAT_WIDE, 'DOT 58 36', 'DOT 42 36'],
   'ٹ': [BOAT_WIDE, 'M 46 20 L 46 34 C 52 28 60 32 54 38 L 42 38'],
-  'ث': [BOAT_WIDE, 'DOT 42 38', 'DOT 58 38', 'DOT 50 26'],
+  'ث': [BOAT_WIDE, 'DOT 58 38', 'DOT 42 38', 'DOT 50 26'],
   'ج': [JIM_BODY, 'DOT 54 62'],
-  'چ': [JIM_BODY, 'DOT 48 60', 'DOT 62 60', 'DOT 55 72'],
+  'چ': [JIM_BODY, 'DOT 62 60', 'DOT 48 60', 'DOT 55 72'],
   'ح': [JIM_BODY],
   'خ': [JIM_BODY, 'DOT 54 18'],
   'د': [DAL_BODY],
@@ -34,9 +35,9 @@ export const UR_STROKES = {
   'ر': [RA_BODY],
   'ڑ': [RA_BODY, 'M 54 18 L 54 28 C 60 22 68 26 62 30 L 50 30'],
   'ز': [RA_BODY, 'DOT 58 24'],
-  'ژ': [RA_BODY, 'DOT 50 28', 'DOT 66 28', 'DOT 58 18'],
+  'ژ': [RA_BODY, 'DOT 66 28', 'DOT 50 28', 'DOT 58 18'],
   'س': [SIN_BODY],
-  'ش': [SIN_BODY, 'DOT 58 34', 'DOT 74 34', 'DOT 66 22'],
+  'ش': [SIN_BODY, 'DOT 74 34', 'DOT 58 34', 'DOT 66 22'],
   'ص': [SAD_BODY],
   'ض': [SAD_BODY, 'DOT 66 26'],
   'ط': TOY_BODY,
@@ -44,7 +45,7 @@ export const UR_STROKES = {
   'ع': [AIN_BODY],
   'غ': [AIN_BODY, 'DOT 56 18'],
   'ف': [FA_LOOP, 'DOT 72 18'],
-  'ق': [QAF_BODY, 'DOT 56 16', 'DOT 72 16'],
+  'ق': [QAF_BODY, 'DOT 72 16', 'DOT 56 16'],
   'ک': KAF_BODY,
   'گ': [...KAF_BODY, 'M 80 10 L 56 26'],
   'ل': [LAM_BODY],

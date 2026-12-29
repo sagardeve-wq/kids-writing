@@ -1,74 +1,77 @@
-// Short rhythmic 2–4 word Stroke Chants / Memory Cues synchronized to Beat 2 pencil playback!
+// Geometry-aware rhythmic 2–4 word Stroke Chants!
+// Matches EVERY chant directly to the ACTUAL stroke shape/direction being drawn
+// (zero mismatched generic "आधा गोला!" on straight lines!).
+import { parsePathString } from '../utils/geometry.js';
 
 export const EN_CAP_CUES = {
   A: ['Slide down left!', 'Slide down right!', 'Bridge across!'],
-  B: ['Straight stick down!', 'Top round bump!', 'Bottom round bump!'],
+  B: ['Stick straight down!', 'Two round bumps!'],
   C: ['Curve like a moon!'],
-  D: ['Straight stick down!', 'Big round belly!'],
-  E: ['Straight stick down!', 'Top line across!', 'Middle line across!', 'Bottom line across!'],
-  F: ['Straight stick down!', 'Top line across!', 'Middle line across!'],
+  D: ['Stick straight down!', 'Big round belly!'],
+  E: ['Stick straight down!', 'Top line across!', 'Middle line across!', 'Bottom line across!'],
+  F: ['Stick straight down!', 'Top line across!', 'Middle line across!'],
   G: ['Big open curve,', 'tuck line in!'],
   H: ['Left stick down!', 'Right stick down!', 'Bridge in middle!'],
-  I: ['Straight stick down!', 'Hat on top!', 'Shoes on bottom!'],
+  I: ['Stick straight down!', 'Hat on top!', 'Shoes on bottom!'],
   J: ['Down and hook!', 'Hat on top!'],
-  K: ['Straight stick down!', 'Kick in middle!', 'Kick down out!'],
-  L: ['Straight stick down!', 'Slide right!'],
-  M: ['Stick down!', 'Dip to middle!', 'Up to peak!', 'Slide straight down!'],
-  N: ['Stick down!', 'Slide down right!', 'Straight down!'],
-  O: ['Round and round!'],
-  P: ['Straight stick down!', 'Round bump on top!'],
-  Q: ['Round and round!', 'Little tail out!'],
-  R: ['Straight stick down!', 'Top round bump!', 'Kick leg out!'],
+  K: ['Stick straight down!', 'Kick in, kick out!'],
+  L: ['Down, then slide right!'],
+  M: ['Stick down!', 'Down, up, straight down!'],
+  N: ['Stick down!', 'Slant down, straight up!'],
+  O: ['Round from the top!'],
+  P: ['Stick straight down!', 'Top round bump!'],
+  Q: ['Round from the top!', 'Little tail out!'],
+  R: ['Stick straight down!', 'Bump, then kick out!'],
   S: ['Curve left, curve right!'],
-  T: ['Straight stick down!', 'Roof across top!'],
-  U: ['Down, curve up!'],
-  V: ['Slide down!', 'Slide back up!'],
-  W: ['Down, zip!', 'Up to middle!', 'Down again!', 'Zoom back up!'],
+  T: ['Stick straight down!', 'Roof across top!'],
+  U: ['Down, scoop, straight up!'],
+  V: ['Slide down, slide up!'],
+  W: ['Down, up, down, up!'],
   X: ['Slide down right!', 'Cross down left!'],
-  Y: ['Little slide left!', 'Little slide right!', 'Stick straight down!'],
-  Z: ['Across, down, across!']
+  Y: ['Little V on top!', 'Stick straight down!'],
+  Z: ['Across, slant, across!']
 };
 
 export const EN_SMALL_CUES = {
-  a: ['Little circle!', 'Little stick down!'],
-  b: ['Tall stick down!', 'Round belly right!'],
+  a: ['Magic c, up, down!'],
+  b: ['Down, bounce, round belly!'],
   c: ['Little curved moon!'],
-  d: ['Round belly left!', 'Tall stick down!'],
-  e: ['Across, curve around!'],
+  d: ['Magic c, tall up, down!'],
+  e: ['Across, loop around!'],
   f: ['Hook down tall!', 'Cross the middle!'],
-  g: ['Little round belly!', 'Down with a hook!'],
-  h: ['Tall stick down!', 'Hop over hill!'],
+  g: ['Magic c, dive, hook!'],
+  h: ['Down, bounce, one hump!'],
   i: ['Short stick down!', 'Boop a dot!'],
   j: ['Down and hook!', 'Boop a dot!'],
-  k: ['Tall stick down!', 'Little kick in!', 'Little kick out!'],
+  k: ['Tall stick down!', 'Kick in, kick out!'],
   l: ['Tall straight stick!'],
-  m: ['Short stick down!', 'One little hump!', 'Two little humps!'],
-  n: ['Short stick down!', 'Hop one hump!'],
+  m: ['Down, hump, and hump!'],
+  n: ['Down, bounce, one hump!'],
   o: ['Little round wheel!'],
-  p: ['Long stick down!', 'Round bump right!'],
-  q: ['Round belly left!', 'Long stick down!'],
-  r: ['Short stick down!', 'Little top wave!'],
+  p: ['Dive down, bounce belly!'],
+  q: ['Magic c, dive straight!'],
+  r: ['Down, bounce, little wave!'],
   s: ['Tiny wiggly snake!'],
   t: ['Down and curl!', 'Little cross bar!'],
-  u: ['Dip down, up!', 'Little stick down!'],
-  v: ['Slide down!', 'Slide up!'],
-  w: ['Down!', 'Little up!', 'Down!', 'Up!'],
+  u: ['Down, scoop, back down!'],
+  v: ['Slide down, slide up!'],
+  w: ['Down, up, down, up!'],
   x: ['Criss!', 'Cross!'],
   y: ['Little slide down!', 'Big slide down!'],
   z: ['Across, zip, across!']
 };
 
 export const EN_DIGIT_CUES = {
-  '0': ['Round like a wheel!'],
-  '1': ['Straight down like a stick!'],
+  '0': ['Round from the top!'],
+  '1': ['Straight down like stick!'],
   '2': ['Duck curve, zip across!'],
   '3': ['Hop one, hop two!'],
-  '4': ['Slide down, across!', 'Tall stick down!'],
-  '5': ['Down, belly, hat!'],
+  '4': ['Down and across!', 'Tall stick down!'],
+  '5': ['Down, round belly!', 'Hat on top!'],
   '6': ['Slide down, curl snail!'],
   '7': ['Across, zip down!'],
-  '8': ['Twist S, loop home!'],
-  '9': ['Round balloon!', 'Straight stick down!']
+  '8': ['Make an S, close!'],
+  '9': ['Balloon, straight stick down!']
 };
 
 export const HI_DIGIT_CUES = {
@@ -103,16 +106,90 @@ export const UR_DIGIT_CUES = {
   '۲': ['اوپر مڑو!', 'سیدھا نیچے!'],
   '۳': ['دو دندانے!', 'سیدھا نیچے!'],
   '۴': ['نیچے گھماؤ!'],
-  '۵': ['دل کی طرح گول!'],
+  '۵': ['گول بنائیں!'],
   '۶': ['دائیں مڑو!', 'سیدھا نیچے!'],
-  '۷': ['نیچے جاؤ، اوپر جاؤ!'],
-  '۸': ['اوپر جاؤ، نیچے آؤ!'],
-  '۹': ['گول بناؤ!', 'نیچے ڈنڈی!']
+  '۷': ['نیچے، پھر اوپر!'],
+  '۸': ['اوپر، پھر نیچے!'],
+  '۹': ['گول، نیچے ڈنڈی!']
 };
 
 export const LETTER_MNEMONIC_IDS = {
   A: 'tent', M: 'mountains_m', W: 'waves_w', O: 'circle_o', o: 'circle_o',
   C: 'moon_c', c: 'moon_c', S: 'snake', s: 'snake', Z: 'zigzag_z', z: 'zigzag_z'
+};
+
+// Analyze actual SVG path geometry to emit an ACCURATE 2-4 word chant matching what the pencil draws!
+function analyzeStrokeShape(d) {
+  if (typeof d !== 'string') return 'curve';
+  if (d.indexOf('DOT') === 0) return 'dot';
+  const { points } = parsePathString(d);
+  if (points.length < 2) return 'dot';
+  let minX = 999, maxX = -999, minY = 999, maxY = -999;
+  for (const p of points) {
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
+  const w = maxX - minX;
+  const h = maxY - minY;
+  const dx = points[points.length - 1].x - points[0].x;
+  const dy = points[points.length - 1].y - points[0].y;
+  const straightLen = Math.hypot(dx, dy);
+
+  if (h < 8 && w > 18 && maxY <= 34) return 'roof';
+  if (h < 9 && w > 12) return dx >= 0 ? 'across_r' : 'across_l';
+  if (w < 9 && h > 16) return dy >= 0 ? 'down' : 'up';
+  if (straightLen < 12 && w > 18 && h > 18) return 'loop';
+  if (dx < -16 && Math.abs(dy) < 28) return 'rtl_sweep';
+  return 'curve';
+}
+
+const CUE_DICT = {
+  hi: {
+    dot: 'बिंदी लगाओ!',
+    roof: 'ऊपर छत बनाओ!',
+    across_r: 'आड़ी लकीर खींचो!',
+    across_l: 'पीछे आओ!',
+    down: 'सीधी डंडी नीचे!',
+    up: 'ऊपर जाओ!',
+    loop: 'पूरा गोला बनाओ!',
+    rtl_sweep: 'घुमाकर लाओ!',
+    curve: 'प्यारा वक्र घुमाओ!'
+  },
+  mr: {
+    dot: 'टिंब द्या!',
+    roof: 'डोक्यावर रेष!',
+    across_r: 'आडवी रेष ओढा!',
+    across_l: 'मागे या!',
+    down: 'सरळ रेष खाली!',
+    up: 'वर जा!',
+    loop: 'पूर्ण गोल फिरवा!',
+    rtl_sweep: 'वळवून आणा!',
+    curve: 'छान वळण घ्या!'
+  },
+  ur: {
+    dot: 'نقطہ لگائیں!',
+    roof: 'اوپر مد لگائیں!',
+    across_r: 'بائیں سے دائیں!',
+    across_l: 'دائیں سے بائیں!',
+    down: 'سیدھا نیچے!',
+    up: 'اوپر جائیں!',
+    loop: 'گول گھمائیں!',
+    rtl_sweep: 'دائیں سے بائیں!',
+    curve: 'نرم گولائی!'
+  },
+  en: {
+    dot: 'Boop a dot!',
+    roof: 'Top bar across!',
+    across_r: 'Slide right!',
+    across_l: 'Slide left!',
+    down: 'Straight down!',
+    up: 'Go straight up!',
+    loop: 'Go all around!',
+    rtl_sweep: 'Curve left!',
+    curve: 'Smooth curve!'
+  }
 };
 
 export function getStrokeCuesForItem(item, langCode) {
@@ -121,7 +198,7 @@ export function getStrokeCuesForItem(item, langCode) {
     const cues = [];
     digits.forEach((d, idx) => {
       if (digits.length === 2) {
-        cues.push(idx === 0 ? `Left digit ${item.intlDigit[0]}!` : `Right digit ${item.intlDigit[1]}!`);
+        cues.push(idx === 0 ? `Left box: ${item.intlDigit[0]}!` : `Right box: ${item.intlDigit[1]}!`);
       } else if (langCode === 'en') {
         cues.push(...(EN_DIGIT_CUES[d] || ['Trace smoothly!']));
       } else if (langCode === 'hi') {
@@ -131,8 +208,7 @@ export function getStrokeCuesForItem(item, langCode) {
       } else if (langCode === 'ur') {
         cues.push(...(UR_DIGIT_CUES[d] || ['اوپر سے نیچے!']));
       } else {
-        const refD = item.intlDigit;
-        cues.push(EN_DIGIT_CUES[refD]?.[0] || `Write ${item.char}!`);
+        cues.push(EN_DIGIT_CUES[item.intlDigit]?.[0] || `Write ${item.char}!`);
       }
     });
     return cues;
@@ -143,38 +219,22 @@ export function getStrokeCuesForItem(item, langCode) {
     if (item.category === 'abc') return EN_SMALL_CUES[item.char] || ['Start gently!'];
   }
 
-  if (langCode === 'hi') {
-    const n = item.strokes ? item.strokes.length : 2;
-    const cues = [];
-    for (let i = 0; i < n; i++) {
-      if (i === n - 1) cues.push('ऊपर छत बनाओ!');
-      else if (i === 0) cues.push('आधा गोला बनाओ!');
-      else cues.push('सीधी डंडी नीचे!');
-    }
-    return cues;
+  // Geometry-aware cues strictly matching every actual stroke!
+  const dict = CUE_DICT[langCode] || CUE_DICT.en;
+  if (Array.isArray(item.strokes) && item.strokes.length > 0) {
+    return item.strokes.map((d, idx) => {
+      const shape = analyzeStrokeShape(d);
+      // Force authentic final shirorekha cue for Hindi/Marathi top line
+      if ((langCode === 'hi' || langCode === 'mr') && idx === item.strokes.length - 1 && shape === 'roof') {
+        return dict.roof;
+      }
+      return dict[shape] || dict.curve;
+    });
   }
 
-  if (langCode === 'mr') {
-    const n = item.strokes ? item.strokes.length : 2;
-    const cues = [];
-    for (let i = 0; i < n; i++) {
-      if (i === n - 1) cues.push('डोक्यावर रेष!');
-      else if (i === 0) cues.push('अर्धा गोल काढा!');
-      else cues.push('वरून खाली रेष!');
-    }
-    return cues;
+  if (langCode === 'bn' || langCode === 'pa') {
+    return ['Draw left-to-right!', 'Follow curve!', 'Top bar last!'];
   }
-
-  if (langCode === 'ur') {
-    const n = item.strokes ? item.strokes.length : 1;
-    const cues = [];
-    for (let i = 0; i < n; i++) {
-      if (i === 0) cues.push('دائیں سے بائیں!');
-      else cues.push('نقطہ لگائیں!');
-    }
-    return cues;
-  }
-
   return ['Start here!', 'Follow curve!', 'Finish nicely!'];
 }
 

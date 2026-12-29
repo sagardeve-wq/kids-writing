@@ -183,12 +183,16 @@ export function getMnemonicShape(id) {
 }
 
 export function renderFriendlyPencilSvg() {
-  return `<svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <g transform="rotate(-135 32 32)">
-      <rect x="24" y="6" width="16" height="10" rx="4" fill="#f472b6" stroke="#1e293b" stroke-width="3"/>
-      <rect x="24" y="14" width="16" height="32" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
-      <polygon points="24,46 40,46 32,60" fill="#fde68a" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="29,54 35,54 32,60" fill="#1e293b"/>
+  // Graphite nib tip sits EXACTLY at (6, 58) inside 64x64 viewBox!
+  // Paired with CSS translate(-6px, -58px) so the pencil tip ALWAYS touches the exact ink head!
+  return `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(6, 58) rotate(45) translate(-8, -58)">
+      <rect x="0" y="6" width="16" height="9" rx="4" fill="#f472b6" stroke="#1e293b" stroke-width="2.6"/>
+      <rect x="0" y="14" width="16" height="30" fill="#facc15" stroke="#1e293b" stroke-width="2.6"/>
+      <line x1="5" y1="14" x2="5" y2="44" stroke="#f59e0b" stroke-width="1.6"/>
+      <line x1="11" y1="14" x2="11" y2="44" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="0,44 16,44 8,58" fill="#fde68a" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="5,52.5 11,52.5 8,58" fill="#1e293b"/>
     </g>
   </svg>`;
 }

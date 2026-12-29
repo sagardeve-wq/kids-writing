@@ -1,6 +1,9 @@
-// Deterministic single-line centerline extraction (Zhang-Suen thinning) on an offscreen Canvas
-// for regional Indic glyphs marked "guideType": "glyph-fallback".
-// Produces crisp single-line dotted SVG path strings ("M x y L x y ...") in 0..100 coordinates.
+// Upgraded, simpler, natural-flow centerline extractor for Indic glyph-fallback letters (te, ta, pa, gu, ml, bn).
+// Key human-handwriting upgrades over naive skeletonization:
+// 1. Pre-smooth alpha threshold removes jagged pixel spurs
+// 2. Merges nearby collinear chain endpoints into 1–4 smooth continuous strokes
+// 3. Applies Chaikin corner-cutting curve smoothing (fluid hand motion)
+// 4. Orders Bengali/Punjabi top headline bar (matra) and dots LAST, matching real writers!
 
 const CACHE = new Map();
 const SIZE = 96;
@@ -32,7 +35,6 @@ function zhangSuenThin(grid, w, h) {
 
           const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
           if (B < 2 || B > 6) continue;
-
           const A =
             (!p2 && p3 ? 1 : 0) +
             (!p3 && p4 ? 1 : 0) +
@@ -43,7 +45,6 @@ function zhangSuenThin(grid, w, h) {
             (!p8 && p9 ? 1 : 0) +
             (!p9 && p2 ? 1 : 0);
           if (A !== 1) continue;
-
           if (pass === 0) {
             if (p2 * p4 * p6 !== 0) continue;
             if (p4 * p6 * p8 !== 0) continue;
@@ -68,7 +69,63 @@ const NEIGHBORS = [
   [1, 1], [-1, 1], [-1, -1], [1, -1]
 ];
 
-function traceSkeletonPaths(skel, w, h) {
+function chaikinSmooth(pts, passes = 2) {
+  let out = pts;
+  for (let p = 0; p < passes; p++) {
+    if (out.length < 3) break;
+    const next = [out[0]];
+    for (let i = 0; i < out.length - 1; i++) {
+      const a = out[i];
+      const b = out[i + 1];
+      next.push({ x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25 });
+      next.push({ x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75 });
+    }
+    next.push(out[out.length - 1]);
+    out = next;
+  }
+  return out;
+}
+
+function mergeContinuousChains(chains) {
+  let list = chains.map((c) => c.slice());
+  let mergedAny = true;
+  while (mergedAny) {
+    mergedAny = false;
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i];
+        const b = list[j];
+        const aEnd = a[a.length - 1];
+        const bStart = b[0];
+        const bEnd = b[b.length - 1];
+        const aStart = a[0];
+
+        if (Math.hypot(aEnd.x - bStart.x, aEnd.y - bStart.y) <= 9.5) {
+          list[i] = a.concat(b);
+          list.splice(j, 1);
+          mergedAny = true;
+          break;
+        }
+        if (Math.hypot(bEnd.x - aStart.x, bEnd.y - aStart.y) <= 9.5) {
+          list[i] = b.concat(a);
+          list.splice(j, 1);
+          mergedAny = true;
+          break;
+        }
+        if (Math.hypot(aEnd.x - bEnd.x, aEnd.y - bEnd.y) <= 8.5) {
+          list[i] = a.concat(b.slice().reverse());
+          list.splice(j, 1);
+          mergedAny = true;
+          break;
+        }
+      }
+      if (mergedAny) break;
+    }
+  }
+  return list;
+}
+
+function traceSkeletonPaths(skel, w, h, hasHeadlineBar = false) {
   const visited = new Uint8Array(w * h);
   const degree = (x, y) => {
     let d = 0;
@@ -86,8 +143,7 @@ function traceSkeletonPaths(skel, w, h) {
       if (skel[y * w + x]) rawPts.push({ x, y, deg: degree(x, y) });
     }
   }
-  // Prefer starting at endpoints (deg === 1), top-left first
-  rawPts.sort((a, b) => (a.deg === 1 ? 0 : 1) - (b.deg === 1 ? 0 : 1) || a.y - b.y || a.x - b.x);
+  rawPts.sort((a, b) => (a.deg === 1 ? 0 : 1) - (b.deg === 1 ? 0 : 1) || a.x - b.x || a.y - b.y);
 
   const strokes = [];
   for (const seed of rawPts) {
@@ -111,9 +167,8 @@ function traceSkeletonPaths(skel, w, h) {
         if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
         const nIdx = ny * w + nx;
         if (!skel[nIdx] || visited[nIdx]) continue;
-        // Prefer smooth direction continuation and cardinal steps
-        const align = (prevDx * dx + prevDy * dy);
-        const card = (dx === 0 || dy === 0) ? 0.4 : 0;
+        const align = prevDx * dx + prevDy * dy;
+        const card = dx === 0 || dy === 0 ? 0.35 : 0;
         const score = align + card;
         if (score > bestScore) {
           bestScore = score;
@@ -129,21 +184,52 @@ function traceSkeletonPaths(skel, w, h) {
       cy = best.y;
     }
 
-    if (chain.length >= 4) {
+    if (chain.length >= 7) {
       strokes.push(chain);
     }
   }
 
-  // Merge tiny trailing spurs into clean simplified polylines (limit to <= 7 strokes for toddler friendliness)
-  strokes.sort((a, b) => b.length - a.length);
-  const kept = strokes.slice(0, 7);
+  // Merge nearby broken pieces into smooth continuous human strokes
+  let merged = mergeContinuousChains(strokes);
+  merged.sort((a, b) => b.length - a.length);
+  merged = merged.slice(0, 4);
 
-  // Also ensure dots (e.g. nukta/bindu) aren't lost if total strokes empty
-  if (kept.length === 0 && rawPts.length > 0) {
-    kept.push(rawPts.slice(0, 12).map((p) => ({ x: p.x, y: p.y })));
+  if (merged.length === 0 && rawPts.length > 0) {
+    merged.push(rawPts.slice(0, 12).map((p) => ({ x: p.x, y: p.y })));
   }
 
-  return kept;
+  // Natural ordering: body left-to-right FIRST, headline top bar & dots LAST!
+  const classifyOrder = (chain) => {
+    let minX = w, maxX = 0, minY = h, maxY = 0;
+    for (const p of chain) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    const bw = maxX - minX;
+    const bh = maxY - minY;
+    const isTinyDot = bw < 8 && bh < 8;
+    const isTopBar = hasHeadlineBar && minY < h * 0.40 && bw > Math.max(20, bh * 2.1);
+    // Ensure top bar flows left-to-right
+    if (isTopBar && chain[0].x > chain[chain.length - 1].x) {
+      chain.reverse();
+    }
+    return {
+      bucket: isTopBar ? 2 : isTinyDot ? 3 : 1,
+      minX,
+      minY
+    };
+  };
+
+  merged.sort((a, b) => {
+    const ca = classifyOrder(a);
+    const cb = classifyOrder(b);
+    if (ca.bucket !== cb.bucket) return ca.bucket - cb.bucket;
+    return ca.minX - cb.minX || ca.minY - cb.minY;
+  });
+
+  return merged;
 }
 
 function simplifyAndFormat(chain, bbox) {
@@ -157,20 +243,11 @@ function simplifyAndFormat(chain, bbox) {
     y: oy + (p.y - cy) * scale
   });
 
-  // Gentle smoothing
-  const smoothed = chain.map((p, i) => {
-    if (i === 0 || i === chain.length - 1) return p;
-    return {
-      x: (chain[i - 1].x + p.x * 2 + chain[i + 1].x) / 4,
-      y: (chain[i - 1].y + p.y * 2 + chain[i + 1].y) / 4
-    };
-  });
-
-  // Subsample to ~22 points max per stroke
-  const step = Math.max(1, Math.floor(smoothed.length / 22));
+  const smooth = chaikinSmooth(chain, 2);
+  const step = Math.max(1, Math.floor(smooth.length / 26));
   const sampled = [];
-  for (let i = 0; i < smoothed.length; i += step) sampled.push(mapPt(smoothed[i]));
-  const last = mapPt(smoothed[smoothed.length - 1]);
+  for (let i = 0; i < smooth.length; i += step) sampled.push(mapPt(smooth[i]));
+  const last = mapPt(smooth[smooth.length - 1]);
   if (Math.hypot(last.x - sampled[sampled.length - 1].x, last.y - sampled[sampled.length - 1].y) > 1.2) {
     sampled.push(last);
   }
@@ -184,11 +261,8 @@ export function clearGlyphSkeletonCache() {
   CACHE.clear();
 }
 
-// Deterministic fallback SVG guide used only in headless Node tests (where Canvas API isn't mounted)
 export function getDeterministicFallbackStrokes() {
-  return [
-    'M 32 30 C 32 22 68 22 68 38 C 68 54 32 54 32 72 L 70 72'
-  ];
+  return ['M 32 30 C 32 22 68 22 68 38 C 68 54 32 54 32 72 L 70 72'];
 }
 
 export function extractGlyphCenterlineStrokes(char, fontFamily = 'sans-serif', isRtl = false) {
@@ -210,22 +284,18 @@ export function extractGlyphCenterlineStrokes(char, fontFamily = 'sans-serif', i
     g.fillStyle = '#000000';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.font = `700 ${Math.round(SIZE * 0.62)}px ${fontFamily}`;
+    g.font = `700 ${Math.round(SIZE * 0.64)}px ${fontFamily}`;
     g.direction = isRtl ? 'rtl' : 'ltr';
     g.fillText(char, SIZE / 2, SIZE / 2);
 
     const data = g.getImageData(0, 0, SIZE, SIZE).data;
     const grid = new Uint8Array(SIZE * SIZE);
-    let minX = SIZE;
-    let maxX = 0;
-    let minY = SIZE;
-    let maxY = 0;
-    let inkCount = 0;
+    let minX = SIZE, maxX = 0, minY = SIZE, maxY = 0, inkCount = 0;
 
     for (let y = 0; y < SIZE; y++) {
       for (let x = 0; x < SIZE; x++) {
         const alpha = data[(y * SIZE + x) * 4 + 3];
-        if (alpha > 95) {
+        if (alpha > 110) {
           grid[y * SIZE + x] = 1;
           inkCount++;
           if (x < minX) minX = x;
@@ -236,25 +306,14 @@ export function extractGlyphCenterlineStrokes(char, fontFamily = 'sans-serif', i
       }
     }
 
-    if (inkCount < 20) {
-      return getDeterministicFallbackStrokes();
-    }
+    if (inkCount < 20) return getDeterministicFallbackStrokes();
 
+    const hasHeadlineBar = /Bengali|Gurmukhi|Devanagari/i.test(fontFamily);
     const skel = zhangSuenThin(grid, SIZE, SIZE);
-    const chains = traceSkeletonPaths(skel, SIZE, SIZE);
-
-    // Order top-to-bottom, and RTL right-to-left for Urdu or LTR left-to-right for Indic
-    chains.sort((a, b) => {
-      const topDiff = a[0].y - b[0].y;
-      if (Math.abs(topDiff) > 12) return topDiff;
-      return isRtl ? b[0].x - a[0].x : a[0].x - b[0].x;
-    });
+    const chains = traceSkeletonPaths(skel, SIZE, SIZE, hasHeadlineBar);
 
     const bbox = {
-      minX,
-      maxX,
-      minY,
-      maxY,
+      minX, maxX, minY, maxY,
       spanX: maxX - minX,
       spanY: maxY - minY,
       targetW: 62,
