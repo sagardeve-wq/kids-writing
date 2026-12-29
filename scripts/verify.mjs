@@ -6,6 +6,7 @@ import { APP_CONFIG } from '../src/config.js';
 import { encodeUnlockDigest, verifyUnlockCode } from '../src/utils/unlock.js';
 import { buildPixelStrokesForItem, TraceSession, getNextUnhitIndex } from '../src/utils/tracingEngine.js';
 import { getRawStrokesForChar } from '../src/components/printWorkbook.js';
+import { LANG_CARD_COLORS } from '../src/components/welcomeView.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -234,6 +235,27 @@ for (const code of expectedLangs) {
   const imp = importCustomStrokesJson(json);
   assert(imp.added === 1 && !imp.error, 'Custom strokes JSON export/import round-trip failed');
   deleteCustomStrokes('en', 'ABC', 'Z');
+}
+
+// Welcome Screen WCAG AA contrast check (>= 4.5:1 vs #ffffff) on all 10 language cards
+{
+  const relLum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const code of expectedLangs) {
+    const bg = LANG_CARD_COLORS[code];
+    assert(!!bg, `LANG_CARD_COLORS missing ${code}`);
+    if (bg) {
+      const ratio = (1.0 + 0.05) / (relLum(bg) + 0.05);
+      assert(ratio >= 4.5, `LANG_CARD_COLORS[${code}] (${bg}) contrast ${ratio.toFixed(2)}:1 < 4.5:1`);
+    }
+  }
+  console.log('Welcome LANG_CARD_COLORS WCAG AA check passed (all 10 >= 4.5:1).');
 }
 
 console.table(scriptReport);

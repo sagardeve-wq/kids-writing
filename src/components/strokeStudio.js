@@ -43,7 +43,10 @@ function getDefaultStrokes(langCfg, tabKey, ch) {
   return langCfg.strokeMaps?.letters?.[ch] || [];
 }
 
-export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab = '', showToast, onChanged }) {
+export function openStrokeStudioModal(
+  backdrop,
+  { initialLang = 'en', initialTab = '', showToast, onChanged, onClose, onPracticeChar }
+) {
   let langCode = LANGUAGES[initialLang] ? initialLang : 'en';
   let tabKey = initialTab && !/^n\d+_\d+$/.test(initialTab) ? initialTab : getStudioTabs(LANGUAGES[langCode])[0].key;
   let charIdx = 0;
@@ -54,6 +57,7 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
   let showDefaultGuide = false;
   let previewRaf = null;
   let exportOpen = false;
+  let isInitialOpen = true;
 
   const stopPreview = () => {
     if (previewRaf) {
@@ -61,6 +65,7 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
       previewRaf = null;
     }
   };
+  backdrop.__studioStopPreview = stopPreview;
 
   const getCtxGeom = (canvasW, canvasH) => {
     const langCfg = LANGUAGES[langCode];
@@ -101,35 +106,42 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
     backdrop.classList.remove('hidden');
     backdrop.innerHTML = `
       <div class="modal-card studio-modal-card" role="document">
-        <div class="modal-header">
+        <div class="modal-header studio-modal-header">
           <div>
-            <h2 class="modal-title">✍️ Record Your Own Hand — Stroke Studio</h2>
-            <p class="studio-sub">Trace naturally over the real font glyph (1 stroke if you like!) · Saved: <strong>${savedCountLang}</strong> in ${langCfg.englishName} (${savedCountAll} total)</p>
+            <h2 class="modal-title" id="studioModalTitle">✍️ Teach in Your Own Handwriting</h2>
+            <p class="studio-sub">Write once in your own natural flow — your child learns and traces your exact strokes.</p>
+            <p class="studio-saved-meta" aria-live="polite">Saved: <strong>${savedCountLang}</strong> in ${langCfg.englishName} · <strong>${savedCountAll}</strong> total across languages</p>
           </div>
-          <button type="button" id="studioCloseBtn" class="modal-close-btn" aria-label="Close Studio">✕</button>
+          <button type="button" id="studioCloseBtn" class="modal-close-btn" aria-label="Close Stroke Studio">✕</button>
         </div>
 
+        <ol class="studio-onboard-strip" aria-label="Stroke Studio quick steps">
+          <li><span class="studio-step-dot" aria-hidden="true">1</span> Trace over the faint glyph</li>
+          <li><span class="studio-step-dot" aria-hidden="true">2</span> Preview &amp; save</li>
+          <li><span class="studio-step-dot" aria-hidden="true">3</span> Hand back to your child</li>
+        </ol>
+
         <div class="studio-controls-row">
-          <select id="studioLangSel" class="studio-select" aria-label="Language">
+          <select id="studioLangSel" class="studio-select" aria-label="Choose language">
             ${Object.values(LANGUAGES)
               .map((l) => `<option value="${l.code}"${l.code === langCode ? ' selected' : ''}>${l.name} (${l.englishName})</option>`)
               .join('')}
           </select>
-          <div class="studio-tabs">
+          <div class="studio-tabs" role="group" aria-label="Character category">
             ${tabs
               .map(
                 (t) =>
-                  `<button type="button" class="studio-tab${t.key === tabKey ? ' active' : ''}" data-stab="${t.key}">${t.label}</button>`
+                  `<button type="button" class="studio-tab${t.key === tabKey ? ' active' : ''}" data-stab="${t.key}" aria-pressed="${t.key === tabKey}">${t.label}</button>`
               )
               .join('')}
           </div>
         </div>
 
-        <div class="studio-char-strip" id="studioCharStrip">
+        <div class="studio-char-strip" id="studioCharStrip" role="group" aria-label="Choose letter or digit">
           ${chars
             .map((c, idx) => {
               const done = !!getCustomStrokes(langCode, tabKey, c.ch);
-              return `<button type="button" class="studio-char-btn${idx === charIdx ? ' active' : ''}${done ? ' has-custom' : ''}" data-sidx="${idx}" style="font-family:${langCfg.fontFamily}">${c.ch}${done ? '<span class="studio-done-dot">✓</span>' : ''}</button>`;
+              return `<button type="button" class="studio-char-btn${idx === charIdx ? ' active' : ''}${done ? ' has-custom' : ''}" data-sidx="${idx}" aria-pressed="${idx === charIdx}" aria-label="${c.label}${done ? ', custom saved' : ''}" style="font-family:${langCfg.fontFamily}">${c.ch}${done ? '<span class="studio-done-dot" aria-hidden="true">✓</span>' : ''}</button>`;
             })
             .join('')}
         </div>
@@ -137,12 +149,12 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
         <div class="studio-body-grid">
           <div class="studio-pad-col">
             <div class="studio-canvas-wrap" id="studioCanvasWrap">
-              <canvas id="studioCanvas"></canvas>
+              <canvas id="studioCanvas" aria-label="Handwriting recording pad for ${active.label}"></canvas>
             </div>
             <div class="studio-pad-meta">
-              <span class="studio-stroke-badge" id="studioStrokeBadge">${recordedStrokes.length} stroke${recordedStrokes.length === 1 ? '' : 's'} ${isCustom ? '· Custom ✓' : '· Draft'}</span>
-              <label class="studio-opacity-label">Font <input id="studioOpacity" type="range" min="0" max="60" value="${Math.round(glyphOpacity * 100)}" /></label>
-              <label class="studio-check-label"><input id="studioDefaultChk" type="checkbox"${showDefaultGuide ? ' checked' : ''} /> App guide</label>
+              <span class="studio-stroke-badge" id="studioStrokeBadge" aria-live="polite">${recordedStrokes.length} stroke${recordedStrokes.length === 1 ? '' : 's'} ${isCustom ? '· Custom ✓' : '· Draft'}</span>
+              <label class="studio-opacity-label">Font <input id="studioOpacity" type="range" min="0" max="60" value="${Math.round(glyphOpacity * 100)}" aria-label="Background guide font opacity" /></label>
+              <label class="studio-check-label"><input id="studioDefaultChk" type="checkbox"${showDefaultGuide ? ' checked' : ''} aria-label="Show default app guide overlay" /> App guide</label>
             </div>
           </div>
 
@@ -160,15 +172,16 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
             </div>
 
             <button type="button" id="studioSaveNextBtn" class="btn-3d studio-btn studio-btn-save">💾 Save &amp; Next →</button>
+            <button type="button" id="studioPracticeBtn" class="btn-3d studio-btn studio-btn-practice">▶ Try It With My Child</button>
 
             <div class="studio-nav-row">
               <button type="button" id="studioPrevBtn" class="btn-3d studio-btn-sm">◀ Prev</button>
-              <span class="studio-pos">${charIdx + 1} / ${chars.length}</span>
+              <span class="studio-pos" aria-live="polite">${charIdx + 1} / ${chars.length}</span>
               <button type="button" id="studioNextBtn" class="btn-3d studio-btn-sm">Next ▶</button>
             </div>
 
             <div class="studio-io-row">
-              <button type="button" id="studioToggleExportBtn" class="btn-3d studio-btn-sm studio-btn-io">📤 Export / Import JSON</button>
+              <button type="button" id="studioToggleExportBtn" class="btn-3d studio-btn-sm studio-btn-io" aria-expanded="${exportOpen}">📤 Export / Import JSON</button>
               <button type="button" id="studioClearLangBtn" class="btn-3d studio-btn-sm studio-btn-danger-soft"${savedCountLang ? '' : ' disabled'}>Clear ${langCfg.code.toUpperCase()}</button>
             </div>
 
@@ -281,6 +294,9 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
           const xh = g.lay.lines[2].y - g.lay.lines[1].y;
           fSize = Math.round(xh * 1.9);
           gy = g.lay.lines[2].y - xh * 0.45;
+        } else if (g.lay.kind === 'urdu-rtl') {
+          gy = (g.lay.topY + g.lay.baseY) / 2 + 2;
+          fSize = Math.round((g.lay.baseY - g.lay.topY) * 1.15);
         } else {
           gy = (g.lay.topY + g.lay.botY) / 2 + 2;
           fSize = Math.round((g.lay.botY - g.lay.topY) * 1.25);
@@ -417,11 +433,20 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
     canvas.addEventListener('pointerup', finishStroke);
     canvas.addEventListener('pointercancel', finishStroke);
 
+    if (isInitialOpen) {
+      isInitialOpen = false;
+      backdrop.querySelector('#studioCloseBtn')?.focus({ preventScroll: true });
+    }
+
     // Controls
     backdrop.querySelector('#studioCloseBtn')?.addEventListener('click', () => {
       stopPreview();
-      backdrop.classList.add('hidden');
-      if (onChanged) onChanged();
+      if (onClose) {
+        onClose();
+      } else {
+        backdrop.classList.add('hidden');
+        if (onChanged) onChanged();
+      }
     });
     backdrop.querySelector('#studioLangSel')?.addEventListener('change', (e) => {
       langCode = e.target.value;
@@ -504,6 +529,23 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
       loadCharDraft();
       render();
     });
+    backdrop.querySelector('#studioPracticeBtn')?.addEventListener('click', () => {
+      stopPreview();
+      if (recordedStrokes.length > 0) {
+        const existing = getCustomStrokes(langCode, tabKey, active.ch);
+        if (!existing || JSON.stringify(existing) !== JSON.stringify(recordedStrokes)) {
+          setCustomStrokes(langCode, tabKey, active.ch, recordedStrokes);
+          showToast?.(`Saved ${active.ch}! Opening for your child.`);
+        }
+      }
+      if (onPracticeChar) {
+        onPracticeChar({ lang: langCode, tab: tabKey, ch: active.ch });
+      } else {
+        if (onClose) onClose();
+        else backdrop.classList.add('hidden');
+        if (onChanged) onChanged();
+      }
+    });
     backdrop.querySelector('#studioPrevBtn')?.addEventListener('click', () => {
       charIdx = (charIdx - 1 + chars.length) % chars.length;
       loadCharDraft();
@@ -526,8 +568,9 @@ export function openStrokeStudioModal(backdrop, { initialLang = 'en', initialTab
     if (exportOpen && jsonBox) {
       jsonBox.value = exportCustomStrokesJson();
     }
-    backdrop.querySelector('#studioToggleExportBtn')?.addEventListener('click', () => {
+    backdrop.querySelector('#studioToggleExportBtn')?.addEventListener('click', (e) => {
       exportOpen = !exportOpen;
+      e.currentTarget.setAttribute('aria-expanded', String(exportOpen));
       const panel = backdrop.querySelector('#studioIoPanel');
       panel?.classList.toggle('hidden', !exportOpen);
       if (exportOpen && jsonBox) jsonBox.value = exportCustomStrokesJson();
